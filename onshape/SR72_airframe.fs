@@ -444,7 +444,7 @@ export const sr72Airframe = defineFeature(function(context is Context, id is Id,
             nameBody(context, parts[i][0], parts[i][1], parts[i][2]);
         }
 
-        // 10. Motor plates (printed, Ø39 x 4 on the firewall)
+        // 10. Motor plates (printed, 39 mm dia x 4 on the firewall)
         for (var side in [1, -1])
         {
             const s = side > 0 ? "R" : "L";
@@ -973,7 +973,7 @@ function elevonPt(p is map, side is number) returns Vector
     return vector(x, side * y, midZ(p, x, y));
 }
 
-/** Copy `body`, keep copy ∩ keepTool as a new part, and subtract cutTool from the original. */
+/** Copy `body`, keep (copy AND keepTool) as a new part, and subtract cutTool from the original. */
 function carveOut(context is Context, id is Id, body is Query, keepTool is Query, cutTool is Query)
 {
     opPattern(context, id + "copy", {
