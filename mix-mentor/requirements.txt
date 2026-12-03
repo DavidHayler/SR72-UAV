@@ -1,0 +1,11 @@
+streamlit>=1.36
+librosa>=0.10
+pyloudnorm>=0.1.1
+soundfile>=0.12
+scipy>=1.11
+numpy>=1.26
+pandas>=2.0
+plotly>=5.20
+anthropic>=0.75
+# Optional extra analysis (Linux/macOS only). Install separately with:
+#   pip install essentia
