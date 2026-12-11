@@ -7,5 +7,6 @@ numpy>=1.26
 pandas>=2.0
 plotly>=5.20
 anthropic>=0.75
+pywebview>=5.0  # desktop window (Windows: uses Edge WebView2)
 # Optional extra analysis (Linux/macOS only). Install separately with:
 #   pip install essentia

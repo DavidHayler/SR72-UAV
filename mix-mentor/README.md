@@ -1,18 +1,102 @@
-# 🎚️ Mix Mentor
+# 🎚️ Intelligent Vocal and Music Mixing Studio
 
-A local app that measures your mix (loudness, dynamics, tone, stereo, tempo, key, sections, vocal
-checks), compares it with reference tracks you love, and asks Claude for feedback in the voice of
-an experienced mix engineer and producer. Every session is saved so you can see how each version
-improves.
+One desktop app with two parts:
 
-It ships tuned for **90s alternative rock, stripped-back acoustic "unplugged" sessions**: warmth
-over loudness (−14 to −16 LUFS), real dynamics, a raw upfront vocal, natural room sound and
-period-appropriate arrangement ideas (cello, brushes, sparse percussion, harmonies). A "General"
-profile is there too.
+- **🎛️ Studio** — import your Suno stems (vocals, drums, bass, instruments), analyse each one,
+  apply **gentle, natural pitch correction** to the vocal (vibrato and expression kept), and
+  compare before/after with an instant **A/B player**. The original Suno bounce and stems are
+  stored read-only and fingerprinted, so they are never altered.
+- **🎧 Mix Mentor** — measures a finished mix and asks Claude for feedback like an experienced
+  engineer/producer, compares with your favourite references, and tracks progress across versions.
+  Tuned for 90s alternative rock, stripped-back acoustic "unplugged" sessions.
+
+> **Status:** the pitch engine is built and tested. The automatic **mixing engine** (context-aware
+> EQ, compression, balance and unmasking) is the next stage — it will be added once the pitch
+> engine has been checked on one of your real recordings (see *Test the pitch engine on your own
+> recording* below).
 
 ---
 
-## Setup, step by step
+## Setup on Windows (easiest)
+
+1. **Install Python 3.12** from https://www.python.org/downloads/. In the installer, tick
+   **"Add python.exe to PATH"**.
+2. **Download this project** (on GitHub: *Code → Download ZIP*) and unzip it, e.g. to
+   `Documents\Mixing Studio`.
+3. Open the `mix-mentor` folder and **double-click `install_windows.bat`**. It creates a private
+   Python environment, installs everything (a few minutes) and puts a **Mixing Studio** shortcut on
+   your desktop.
+4. *(For the AI feedback tab only)* set your Anthropic API key — see step 4 and 5 of the manual
+   setup below. On Windows the permanent way is to open PowerShell and run
+   `setx ANTHROPIC_API_KEY "sk-ant-..."`, then restart the studio.
+5. **Double-click "Mixing Studio"** on your desktop. It opens in its own window.
+
+The window uses Microsoft Edge WebView2, which is built into Windows 10 and 11. If you see an
+error about it, install the "Evergreen" runtime from Microsoft's WebView2 page.
+
+## Using the Studio
+
+1. **Create a project** (one per song).
+2. **Import**: drop the original Suno bounce (full song) in the first box and all the stems in the
+   second. Suno stem names like `Song (Vocals).wav` or `Song (Drums).wav` are recognised
+   automatically; fix any role in the table.
+3. **Analyse all stems** for loudness, peaks, tone and width per stem.
+4. **Gentle vocal pitch correction**:
+   - *Key*: leave on Auto. It is detected from the instrumental stems (more reliable than the
+     vocal). Set it by hand if it is wrong.
+   - *Strength* (default 60%): how far each off note moves toward pitch. 50–70% sounds natural;
+     100% is tight.
+   - *Leave alone if within* (12 cents): notes this close are not touched at all.
+   - *Ignore notes further off than* (70 cents): bigger deviations are usually deliberate (slides,
+     blue notes) and are left as sung.
+   - *Steady wandering pitch* (25%): evens out slow drift on held notes. **Vibrato is never
+     changed.**
+   - *Note-start ease-in* (70 ms): keeps natural scoops into notes. Lower = more "tuned" sound.
+   Click **Analyse vocal pitch**, look at the chart (grey = as sung, blue = corrected, orange =
+   target), adjust the sliders (they update instantly), then **Render corrected vocal**.
+5. **A/B**: press Play, then switch with the **A/B** buttons or the **Tab** key. Both play in sync,
+   so you hear only the difference. Keep *Loudness-match* on so neither version wins just by being
+   louder. *In the song* compares the untouched Suno bounce against the stems with your tuned vocal.
+
+### How the pitch engine works
+
+It follows the sung pitch every 12 ms (librosa pYIN, refined with YIN for cent-level accuracy),
+splits it into notes, and judges each note by a smoothed pitch line so vibrato doesn't fool it.
+It moves each **whole note** toward the nearest note in the key, which keeps vibrato and
+expression inside the note exactly as sung, and fades the correction in at the start of each note.
+The audio is shifted with PSOLA, which moves pitch without moving the formants, so the voice
+keeps its character. Parts that need no correction are passed through bit-for-bit.
+
+Tested on synthetic vocals with known errors (`python -m pytest tests -q`): out-of-tune notes
+land within ~1 cent at full strength, in-tune and deliberate notes are untouched, vibrato depth
+is kept, level is unchanged, and a 3-minute stereo vocal takes about 15 s.
+
+## Test the pitch engine on your own recording
+
+Before more features are added, try it on a real Suno vocal stem. From the `mix-mentor` folder,
+in PowerShell:
+
+```powershell
+.venv\Scripts\activate
+python test_my_vocal.py "C:\path\to\Song (Vocals).wav" --instrumental "C:\path\to\Song (Full Song).wav"
+```
+
+It never changes your file. It writes a `pitch_test_output` folder next to it containing:
+- the tuned vocal;
+- `-AB.wav`: alternating 8 s of original, then tuned;
+- a note-by-note report;
+- an interactive pitch chart.
+
+Listen to the A/B file, then paste the printed summary (and what you heard) back to Claude.
+
+### Where the Studio saves things
+
+`data/projects/<song>/originals/` (read-only copies of what you imported),
+`data/projects/<song>/renders/` (tuned vocals; later, mixes) and `project.json`.
+
+---
+
+## Manual setup (Mac, Linux, or Windows by hand)
 
 You only do steps 1–4 once. All commands are typed into a **terminal**:
 - **Mac:** open the *Terminal* app (Cmd+Space, type "Terminal").
@@ -107,6 +191,8 @@ new PowerShell window.
 
 ### 6. Start the app
 
+As a desktop window: `python desktop.py`. Or in your browser:
+
 ```bash
 streamlit run app.py
 ```
@@ -120,7 +206,7 @@ didn't make it permanent → `streamlit run app.py`.
 
 ---
 
-## Using it
+## Using Mix Mentor (AI feedback tab)
 
 1. **Song title + version label**: keep the song title the same for every version so the
    Progress tab can group them (e.g. "Rainwater", then "Mix v1", "Mix v2 – less vocal comp").

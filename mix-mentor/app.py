@@ -1,4 +1,6 @@
-"""Mix Mentor - Streamlit app.
+"""Intelligent Vocal and Music Mixing Studio (includes Mix Mentor).
+
+Desktop:    python desktop.py      (opens in its own window)
 
 Run with:   streamlit run app.py
 """
@@ -19,8 +21,9 @@ from mixmentor.analysis import HAS_ESSENTIA, analyse_file
 from mixmentor.compare import average_curve, compare
 from mixmentor.feedback import api_key_present, build_user_message, stream_feedback
 from mixmentor.genres import DEFAULT_PROFILE, PROFILES, check_targets
+from mixmentor.studio.ui import render_studio
 
-st.set_page_config(page_title="Mix Mentor", page_icon="🎚️", layout="wide")
+st.set_page_config(page_title="Intelligent Vocal and Music Mixing Studio", page_icon="🎚️", layout="wide")
 
 AUDIO_TYPES = ["wav", "mp3"]
 
@@ -68,7 +71,8 @@ def analyse_library_ref(path: Path, status) -> dict:
 # ---------------------------------------------------------------- sidebar
 
 with st.sidebar:
-    st.title("🎚️ Mix Mentor")
+    st.title("🎚️ Mixing Studio")
+    st.caption("Mix Mentor settings (used by the feedback tab):")
     if api_key_present():
         st.success("Anthropic API key found.")
     else:
@@ -103,7 +107,11 @@ with st.sidebar:
                 history.delete_reference(history.REFS_DIR / to_del)
                 st.rerun()
 
-tab_analyse, tab_progress = st.tabs(["🎧 Analyse a mix", "📈 Progress across versions"])
+tab_studio, tab_analyse, tab_progress = st.tabs(
+    ["🎛️ Studio (stems)", "🎧 Mix Mentor feedback", "📈 Progress across versions"])
+
+with tab_studio:
+    render_studio()
 
 # ---------------------------------------------------------------- analyse tab
 

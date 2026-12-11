@@ -1,4 +1,7 @@
 data/
+static/ab/*.wav
 __pycache__/
 .venv/
 *.pyc
+studio.log
+pitch_test_output/

@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
 import plotly.graph_objects as go
+
+from mixmentor.studio.pitch import midi_name
 
 MIX = "#257de0"
 REF = "#f47230"
@@ -93,3 +96,38 @@ def progress_chart(versions: list[str], values: list, title: str, unit: str, tar
     fig.update_yaxes(title=unit.strip())
     fig.update_layout(showlegend=False)
     return _layout(fig, title, height=280)
+
+
+def pitch_chart(pa) -> go.Figure:
+    fig = go.Figure()
+    after = pa.midi + pa.correction_cents / 100
+    fig.add_trace(go.Scatter(x=pa.times, y=pa.midi, name="As sung", line=dict(color=GUIDE_LINE, width=1.5),
+                             hovertemplate="%{x:.2f}s · %{customdata}<extra>As sung</extra>",
+                             customdata=[_cents_label(m) for m in pa.midi]))
+    fig.add_trace(go.Scatter(x=pa.times, y=after, name="After correction", line=dict(color=MIX, width=2),
+                             hovertemplate="%{x:.2f}s · %{customdata}<extra>After</extra>",
+                             customdata=[_cents_label(m) for m in after]))
+    xs, ys = [], []
+    for n in pa.notes:
+        xs += [n.start_s, n.end_s, None]
+        ys += [n.target_midi, n.target_midi, None]
+    fig.add_trace(go.Scatter(x=xs, y=ys, name="Target note", mode="lines",
+                             line=dict(color=REF, width=2, dash="dot"), hoverinfo="skip"))
+    v = pa.midi[~np.isnan(pa.midi)]
+    lo, hi = (int(np.floor(v.min())) - 1, int(np.ceil(v.max())) + 1) if v.size else (48, 72)
+    ticks = list(range(lo, hi + 1))
+    fig.update_yaxes(tickvals=ticks, ticktext=[midi_name(t) for t in ticks], range=[lo, hi],
+                     gridcolor="rgba(128,128,128,0.15)", title="Note")
+    fig.update_xaxes(title="Time (s)", rangeslider=dict(visible=True, thickness=0.06))
+    fig.update_layout(height=430, margin=dict(l=10, r=10, t=40, b=10), hovermode="closest",
+                      title=dict(text="Vocal pitch — zoom in by dragging; grey = as sung, blue = corrected", x=0,
+                                 font=dict(size=15)),
+                      legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1))
+    return fig
+
+
+def _cents_label(m: float) -> str:
+    if np.isnan(m):
+        return "–"
+    r = int(round(m))
+    return f"{midi_name(r)} {((m - r) * 100):+.0f}c"
