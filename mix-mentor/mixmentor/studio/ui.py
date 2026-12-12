@@ -1,4 +1,4 @@
-"""The Studio tab: import Suno stems, analyse them, tune the vocal, A/B the result."""
+"""The Studio tab: import stems (Audacity, Suno, any DAW), analyse them, tune the vocal, A/B the result."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -73,7 +73,7 @@ def _key_hint(project_folder: str, files: tuple[str, ...], bounce: str | None) -
 
 def render_studio():
     st.header("🎛️ Studio")
-    st.caption("Import your Suno stems, tune the vocal gently, and compare before and after. "
+    st.caption("Import your stems (exported from Audacity, Suno or any DAW), tune the vocal gently, and compare before and after. "
                "Your original files are stored read-only and never changed.")
 
     # ---------------- project
@@ -81,7 +81,7 @@ def render_studio():
     c1, c2 = st.columns([2, 1])
     choice = c1.selectbox("Project", ["➕ New project…"] + names, index=len(names) if names else 0)
     if choice == "➕ New project…":
-        new_name = c2.text_input("New project name", placeholder="e.g. Rainwater (Suno v4)")
+        new_name = c2.text_input("New project name", placeholder="e.g. Rainwater")
         if c2.button("Create"):
             if new_name.strip():
                 Project.create(new_name.strip())
@@ -92,10 +92,10 @@ def render_studio():
     proj = Project.open(choice)
 
     # ---------------- import
-    with st.expander("1 · Import stems and the original Suno bounce", expanded=not proj.meta["stems"]):
-        bounce_up = st.file_uploader("Original Suno bounce (the full song as Suno made it) — kept untouched",
-                                     type=["wav", "mp3", "flac"], key=f"bounce_{choice}")
-        stems_up = st.file_uploader("Stems (vocals, drums, bass, instruments…)", type=["wav", "flac", "mp3"],
+    with st.expander("1 · Import stems and the original mix", expanded=not proj.meta["stems"]):
+        bounce_up = st.file_uploader("Optional: the original full mix (e.g. your Audacity mixdown or Suno full song) — kept untouched as the reference",
+                                     type=["wav", "mp3", "flac", "aiff", "aif", "ogg"], key=f"bounce_{choice}")
+        stems_up = st.file_uploader("Stems — one file per track (in Audacity: File → Export Audio → Multiple files, split by track)", type=["wav", "flac", "mp3", "aiff", "aif", "ogg"],
                                     accept_multiple_files=True, key=f"stems_{choice}")
         if st.button("Import", type="primary", disabled=not (bounce_up or stems_up)):
             with st.spinner("Copying files into the project (read-only)…"):
@@ -118,6 +118,15 @@ def render_studio():
 
     # ---------------- stems table
     st.subheader("2 · Stems")
+    durs = [s["duration_s"] for s in proj.meta["stems"]]
+    rates = {s["sample_rate"] for s in proj.meta["stems"]}
+    if max(durs) - min(durs) > 0.05:
+        st.warning("The stems are different lengths, so some may be out of sync. Stems should all start at "
+                   "0:00 of the song. In Audacity, check every track starts at the very beginning (fill any gap "
+                   "with Generate → Silence) before exporting, then import again.")
+    if len(rates) > 1:
+        st.warning(f"The stems use different sample rates ({', '.join(map(str, sorted(rates)))} Hz). "
+                   "Export them all at the same rate (Audacity: Project Rate, bottom left).")
     rows = []
     for s in proj.meta["stems"]:
         a = s.get("analysis") or {}
@@ -247,7 +256,7 @@ def render_studio():
         song_b, sr_b = _sum_stems(proj, {vfile: y_tuned})
         if proj.meta["bounce"]:
             song_a, sr_a = proj.load(proj.meta["bounce"]["file"])
-            label_a = "original Suno bounce (untouched)"
+            label_a = "original mix (untouched)"
         else:
             song_a, sr_a = _sum_stems(proj)
             label_a = "stems as imported"

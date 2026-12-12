@@ -1,11 +1,11 @@
-"""Studio projects: imported Suno stems, the untouched original bounce, and renders.
+"""Studio projects: imported stems (Audacity, Suno, any DAW), the untouched original mix, and renders.
 
 Layout on disk:
     data/projects/<project>/project.json
     data/projects/<project>/originals/   <- copies of what you imported, set READ-ONLY, never written again
     data/projects/<project>/renders/     <- everything the studio creates (tuned vocals, mixes)
 
-The original Suno bounce is fingerprinted (SHA-256) on import and checked every time the
+The original mix/bounce and stems are fingerprinted (SHA-256) on import and checked every time the
 project opens, so you can be sure it has never been altered.
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import stat
 from datetime import datetime
 from pathlib import Path
@@ -24,25 +25,31 @@ from mixmentor.history import DATA_DIR, slug
 
 PROJECTS_DIR = DATA_DIR / "projects"
 
-# Suno stem names -> roles. Matched against the file name, first match wins.
+# Track/file names -> roles. Works with Suno names ("Song (Vocals).wav"), Audacity exports
+# named after your tracks ("Lead Vox.wav", "Ac Gtr L.wav") and common studio shorthand.
+# Checked in this order, so "Lead Gtr" is a guitar and "Bass Drum" is drums. Words are matched
+# at the start of each word in the name; Audacity defaults like "Audio 1" become "other".
 ROLE_KEYWORDS = [
-    ("backing_vocals", ["backing", "bgv", "harmony", "choir", "backup"]),
-    ("lead_vocal", ["vocal", "vox", "voice", "lead", "sing"]),
-    ("drums", ["drum", "kick", "snare", "perc", "beat"]),
-    ("bass", ["bass"]),
-    ("guitar", ["guitar", "gtr"]),
-    ("keys", ["key", "piano", "organ", "synth"]),
-    ("strings", ["string", "cello", "violin", "orch"]),
+    ("backing_vocals", ["backing", "bgv", "bv", "bvs", "harmony", "harmonies", "harms", "choir", "backup", "dbl", "double"]),
+    ("drums", ["drum", "kick", "kik", "snare", "snr", "hat", "hh", "tom", "overhead", "oh", "room", "perc",
+               "cajon", "shaker", "tamb", "brush", "cymbal", "ride", "beat"]),
+    ("bass", ["bass", "upright"]),
+    ("guitar", ["guitar", "gtr", "acoustic", "acous", "elec", "mandolin", "banjo", "uke", "ukulele", "dobro"]),
+    ("keys", ["key", "piano", "pno", "organ", "rhodes", "wurli", "synth", "harmonium", "pad"]),
+    ("strings", ["string", "str", "cello", "violin", "viola", "fiddle", "orch"]),
+    ("lead_vocal", ["vocal", "vox", "voice", "lead", "sing", "vocals", "vo"]),
     ("other", []),
 ]
 ROLES = [r for r, _ in ROLE_KEYWORDS]
 
 
 def guess_role(filename: str) -> str:
-    name = filename.lower()
+    tokens = re.findall(r"[a-z]+", Path(filename).stem.lower())
     for role, words in ROLE_KEYWORDS:
-        if any(w in name for w in words):
-            return role
+        for w in words:
+            # short shorthand ("oh", "bv", "vo") must be the whole word; longer words can start one
+            if any(t == w or (len(w) >= 3 and t.startswith(w)) for t in tokens):
+                return role
     return "other"
 
 

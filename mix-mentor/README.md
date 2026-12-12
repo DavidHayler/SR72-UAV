@@ -2,9 +2,9 @@
 
 One desktop app with two parts:
 
-- **🎛️ Studio** — import your Suno stems (vocals, drums, bass, instruments), analyse each one,
+- **🎛️ Studio** — import your stems from Audacity, Suno or any DAW (vocals, drums, bass, instruments), analyse each one,
   apply **gentle, natural pitch correction** to the vocal (vibrato and expression kept), and
-  compare before/after with an instant **A/B player**. The original Suno bounce and stems are
+  compare before/after with an instant **A/B player**. The original mix and stems are
   stored read-only and fingerprinted, so they are never altered.
 - **🎧 Mix Mentor** — measures a finished mix and asks Claude for feedback like an experienced
   engineer/producer, compares with your favourite references, and tracks progress across versions.
@@ -37,9 +37,14 @@ error about it, install the "Evergreen" runtime from Microsoft's WebView2 page.
 ## Using the Studio
 
 1. **Create a project** (one per song).
-2. **Import**: drop the original Suno bounce (full song) in the first box and all the stems in the
-   second. Suno stem names like `Song (Vocals).wav` or `Song (Drums).wav` are recognised
-   automatically; fix any role in the table.
+2. **Import**: drop all the stems in the second box, and optionally your original full mix in the
+   first (it is kept untouched as the "before" reference).
+   - **From Audacity:** File → Export Audio, set *Export Range* to *Multiple files* and split by
+     *Tracks* (older versions: File → Export → Export Multiple). Use WAV. Make sure every track
+     starts at 0:00 so the stems stay in sync — the studio warns you if their lengths differ.
+     Audacity project files (`.aup3`) can't be opened directly; export them first.
+   - Track names like `Lead Vox`, `Ac Gtr`, `BVs`, `Kick`, `Cello` or Suno's `Song (Vocals).wav` are
+     recognised automatically; anything else (e.g. `Audio 1`) shows as *other* — fix it in the table.
 3. **Analyse all stems** for loudness, peaks, tone and width per stem.
 4. **Gentle vocal pitch correction**:
    - *Key*: leave on Auto. It is detected from the instrumental stems (more reliable than the
@@ -73,12 +78,12 @@ is kept, level is unchanged, and a 3-minute stereo vocal takes about 15 s.
 
 ## Test the pitch engine on your own recording
 
-Before more features are added, try it on a real Suno vocal stem. From the `mix-mentor` folder,
+Before more features are added, try it on a real vocal stem (an Audacity export is fine). From the `mix-mentor` folder,
 in PowerShell:
 
 ```powershell
 .venv\Scripts\activate
-python test_my_vocal.py "C:\path\to\Song (Vocals).wav" --instrumental "C:\path\to\Song (Full Song).wav"
+python test_my_vocal.py "C:\path\to\Lead Vox.wav" --instrumental "C:\path\to\Full Mix.wav"
 ```
 
 It never changes your file. It writes a `pitch_test_output` folder next to it containing:

@@ -53,6 +53,11 @@ def test_renders_never_touch_originals(proj):
     ("Song (Vocals).wav", "lead_vocal"), ("Song (Backing Vocals).wav", "backing_vocals"),
     ("Song (Drums).wav", "drums"), ("Song (Bass).wav", "bass"), ("Song (Guitar).wav", "guitar"),
     ("Song (Keyboard).wav", "keys"), ("Song (Other).wav", "other"),
+    # Audacity exports named after the user's tracks
+    ("Lead Vox.wav", "lead_vocal"), ("Lead Gtr.wav", "guitar"), ("Ac Gtr L.wav", "guitar"),
+    ("Acoustic DI.wav", "guitar"), ("BVs.wav", "backing_vocals"), ("Vox Double.wav", "backing_vocals"),
+    ("OH L.wav", "drums"), ("Bass Drum.wav", "drums"), ("Upright.wav", "bass"), ("Cello.wav", "strings"), ("Harmonium.wav", "keys"), ("Harms.wav", "backing_vocals"),
+    ("Audio 1.wav", "other"), ("Track 3.wav", "other"), ("Vocals-01.wav", "lead_vocal"),
 ])
 def test_suno_stem_roles(name, role):
     assert P.guess_role(name) == role
