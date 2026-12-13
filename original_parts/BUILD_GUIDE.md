@@ -1,0 +1,226 @@
+# SR-72 Lifting-Body UAV: build guide
+
+Printer: Original Prusa i3 MK3/MK3S/MK3S+ (250 × 210 × 210 mm). Two part sets:
+**ABS/ASA hybrid** (`abs_asa/stl/`, `print_jobs/abs_asa/`) or **LW-PLA** (`stl/`, `print_jobs/lwpla/`).
+Positions in this guide are measured from the nose tip (x, aft) and the centreline (y, outboard).
+
+---
+
+## 1. Design facts you'll need
+
+### Servos
+The pocket in each outer wing takes a "9 g class" servo **lying flat**: output shaft pointing sideways (spanwise), arm swinging fore-aft below the wing.
+
+| Limit | Value |
+|---|---|
+| Body length (chordwise) | ≤ 24 mm (pocket gives 24.3 mm at its tightest) |
+| Body thickness (vertical) | ≤ 12.5 mm (pocket depth 13 mm) |
+| Body height (spanwise, incl. shaft boss) | ≤ 24.5 mm (pocket 25 mm) |
+| Mounting tabs (overall length) | ≤ 33 mm |
+| Torque | ≥ 1.5 kg·cm |
+
+The estimated elevon hinge moment at 200 km/h is about 0.13 kg·cm, so any metal-gear 9 g servo has a large margin.
+
+Suggested servos (check the datasheet dimensions against the limits above before buying):
+- **KST X08 (V5/Plus)**: slim 8 mm wing servo, metal gears, very precise. Best choice.
+- **EMAX ES08MA II**: budget metal-gear 9 g servo, about 23 × 11.5 × 24 mm (a tight fit).
+- **Corona DS-843MG**, or any digital metal-gear 9 g servo within the limits.
+
+Avoid nylon-gear SG90-type servos: they strip on a hard landing.
+
+### Camera
+The nose is built around a **19 × 19 mm micro FPV camera**, the Walksnail Avatar HD (Pro) camera form factor. These are the parameters in `build.py`:
+
+| Parameter | Value |
+|---|---|
+| Body cross-section | 19 × 19 mm (pocket 19.5 × 19.5) |
+| Body depth behind the lens mount | up to 22 mm |
+| Lens barrel | ≤ 14.5 mm diameter (bore); front of lens flush with the flat nose face at x = 12 mm |
+| Camera face (lens-mount face) | x = 21 mm, so 9 mm of lens barrel sits in the bore |
+| Fixing | 2 × M2 side screws, 7 mm behind the camera face, through holes in the nose sides |
+| Lens axis | 6 mm above the wing-tip chord line, 0° tilt; set uptilt by rotating before tightening |
+
+I couldn't check these against a physical Avatar Pro camera. **Measure yours** and change `CAM_W`, `CAM_DEPTH`, `LENS_D`, `CAM_SCREW_DX` in `build.py` if they differ, then rerun `build.py`.
+
+### Battery compartment
+The bay is built around one maximum pack size: **150 × 48 × 36 mm** (length × width × height). It sits on three rails, with two 20 mm strap slots.
+
+| | ABS/ASA set | LW-PLA set |
+|---|---|---|
+| Pack front stop | x = 71 mm (front of pack slides under the nose skin) | x = 97 mm |
+| Pack centre with a 150 mm pack | x = 146 mm | x = 171 mm |
+| Strap slots | x = 105 and 205 mm | x = 135 and 230 mm |
+
+- Typical 4S 4000–5000 mAh LiPos (430–520 g) fit. Check your pack's length **including** the wire exit and its height **including** the balance lead.
+- Shorter packs are fine; slide them fully forward.
+- The hatch opening is 60 mm wide from x = 100 to 330 mm, with pointed ends. Insert the pack **nose-first at a slight angle**, slide it forward until it stops, then lower the rear end onto the rails.
+- The ledge's magnet bosses sit outside the pack's 48 mm width, so the pack can't catch on them.
+
+### Elevons
+- The elevons are separate printed parts hinged with **tape along the top surface** (top-hinge). There are no pins.
+- The underside of each elevon's leading edge is bevelled at 28°, so it deflects up to 25° up and 25° down without binding. A 2.5 mm gap at each end lets the swept hinge rotate (checked through ±25°).
+- A **solid hardpoint rib** inside each elevon, at the servo station (y = 152 mm), takes the control horn's screws or glue.
+
+### Servo access
+**No separate hatch is needed.** The servo pocket is open on the underside of the wing, so the servo goes in and comes out from below. To keep it replaceable:
+1. Plug each servo into a **300 mm servo extension inside the pocket**. The extension runs through the diamond-shaped hole in the pocket's inboard wall to the centre bay, and is fitted before the outer wing is glued on.
+2. Hold the servo with a strip of double-sided foam tape or a few dabs of hot glue, not CA.
+3. Cover the pocket with clear tape for a smooth underside.
+
+---
+
+## 2. Printing (in order)
+
+### Before you start
+- **Slicer files:** load `print_jobs/<set>/prusaslicer_<set>.ini` in PrusaSlicer for the exact settings I estimated with. It is built from Prusa's own Original Prusa i3 MK3S & MK3S+ / 0.20mm QUALITY profile with these changes:
+  - 1 perimeter (0.45 mm for ABS/ASA, 0.6 mm for LW-PLA), Arachne perimeter generator.
+  - 10 % gyroid infill, 3 top and 3 bottom layers.
+  - **Supports off.**
+  - Outer-only brim: 8 mm for ABS/ASA, 6 mm for LW-PLA.
+- **ABS/ASA:**
+  - Use an enclosure at 35–45 °C, away from drafts. Preheat it 10 min.
+  - Nozzle 255 °C, bed 105 °C. Textured PEI, or smooth PEI with glue stick.
+  - Fan 10–15 %, 35 % on bridges.
+  - Shrinkage compensation 0.6 % (Filament → Advanced).
+  - Ventilate the room (styrene).
+- **LW-PLA:** print at the filament's foaming temperature (~240 °C) with flow reduced to ~50 %. Tune both on a test cube first.
+
+### Print order
+
+**No print job takes longer than 7.5 hours.**
+- C2 and C3 are split into smaller pieces: C2a/C2b and C3a/C3b/C3c.
+- The plates are packed with a 7.5 h cap, so most jobs fit an overnight or working-day run.
+- Every piece on its own prints in 7.4 h or less. The longest single piece, C4, takes 6.7 h in ABS/ASA and 7.4 h in LW-PLA, against 14.9 h for the old C3.
+
+Order: print the shortest job first as a calibration run (motor-plate holes vs your motor screws, tube holes vs your 3 mm tube, shrinkage). Then print in any order.
+
+**ABS/ASA set** (`print_jobs/abs_asa/job_NN.3mf`):
+
+| Job | Parts | Time | Filament |
+|---|---|---|---|
+| 1 | C4 tail + nacelles, Motor plate (M3), Motor plate (M3) | 7.3 h | 15.6 m / 40 g |
+| 2 | R1 outer front R, Hatch front | 7.3 h | 12.1 m / 31 g |
+| 3 | C2a battery bay front, Sharklet root R | 7.0 h | 12.1 m / 31 g |
+| 4 | C3a avionics bay front, Hatch rear | 7.1 h | 13.9 m / 36 g |
+| 5 | C3c avionics bay rear, C1 nose / camera | 7.0 h | 15.7 m / 40 g |
+| 6 | C3b avionics bay mid, Elevon R | 6.7 h | 13.3 m / 34 g |
+| 7 | R2 outer rear R, Elevon L | 6.3 h | 11.9 m / 31 g |
+| 8 | C2b battery bay rear | 6.6 h | 12.1 m / 31 g |
+| 9 | L2 outer rear L, Sharklet blade R | 6.4 h | 12.6 m / 32 g |
+| 10 | L1 outer front L, Sharklet blade L | 6.4 h | 12.2 m / 32 g |
+| 11 | Sharklet root L | 2.9 h | 4.0 m / 10 g |
+
+**Total: 71.0 h, 135.5 m (349 g) of 1.75 mm filament**, brims included.
+
+**LW-PLA set** (`print_jobs/lwpla/job_NN.3mf`; job 11 is the motor plates in PLA/PETG):
+
+| Job | Parts | Time | Filament |
+|---|---|---|---|
+| 1 | R1 outer front R, Sharklet root R | 6.8 h | 8.5 m / 25 g |
+| 2 | C2a battery bay front, C1 nose / camera | 7.5 h | 9.7 m / 29 g |
+| 3 | C4 tail + nacelles | 7.4 h | 10.0 m / 30 g |
+| 4 | L1 outer front L, Sharklet root L | 6.7 h | 8.5 m / 25 g |
+| 5 | C2b battery bay rear, Hatch rear | 7.2 h | 8.7 m / 26 g |
+| 6 | C3a avionics bay front, Sharklet blade L | 7.2 h | 10.2 m / 30 g |
+| 7 | C3b avionics bay mid, Elevon R | 6.9 h | 9.3 m / 28 g |
+| 8 | C3c avionics bay rear, Hatch front | 7.3 h | 8.8 m / 26 g |
+| 9 | R2 outer rear R, Elevon L | 6.1 h | 7.4 m / 22 g |
+| 10 | L2 outer rear L, Sharklet blade R | 6.2 h | 7.6 m / 23 g |
+| 11 | Motor plate (M3), Motor plate (M3) | 0.6 h | 0.9 m / 3 g |
+
+**Total: 69.9 h, 89.6 m (267 g)** of filament weight (LW-PLA foams as it prints).
+
+Times come from PrusaSlicer 2.7 using the shipped `prusaslicer_<set>.ini`, brims included.
+- **Single parts:** every part is also an individual STL in `abs_asa/stl/` or `stl/`, already oriented with its bed face down. Load any one into PrusaSlicer to print it alone.
+- **Other combinations:** to combine parts differently, use PrusaSlicer's Arrange and keep an eye on the time estimate.
+
+### After printing
+- Remove brims carefully, especially on the trailing edges.
+- Sand every glue face flat on 240-grit paper taped to glass.
+- Don't fill or paint the whole airframe: that adds 30–60 g, behind the CG.
+
+---
+
+## 3. Assembly (in order)
+
+Glue: medium CA + activator, or (ABS/ASA) acetone solvent welding, for printed-to-printed joints. **5-minute epoxy** for every carbon tube, the sharklet joints and the motor plates. Dry-fit every step before gluing.
+
+1. **Prepare the electronics bench-top first.**
+   - Flash and set up the FC.
+   - Bind the receiver and set up the Walksnail link.
+   - Solder the ESCs, XT60 and power leads.
+   - Spin up the motors and check their direction (the props must counter-rotate, top blades moving inboard).
+2. **Nose (C1).**
+   - Feed the camera in from the rear: lens into the bore, flush with the nose face. Fix it with 2 × M2 screws through the side holes.
+   - LW-PLA: screw the VTX to the nose deck.
+   - ABS/ASA: if you fly a 4S 4000 pack, pour ~50 g of lead shot mixed with epoxy into the ballast compartment behind the camera now.
+   - Route the camera cable aft.
+3. **Centre body, nose to tail.** Glue on a flat surface, checking alignment from above and the side at each joint. Seven pieces in a row will bow if one joint is glued twisted.
+   - C1 + C2a at x = 92 mm.
+   - C2a + C2b at x = 182 mm.
+   - C2b + C3a at x = 272 mm. ABS/ASA: first mount the VTX on its deck in C2b (x ≈ 247 mm) and connect the long camera cable.
+   - C3a + C3b at x = 332 mm.
+   - C3b + C3c at x = 392 mm.
+   - C3c + C4 at x = 452 mm.
+4. **Battery strap.** Thread the 20 mm Velcro strap through the rail slots now, while the bay is easy to reach.
+5. **Main spars.** Epoxy a 6 mm × 250 mm tube into each side of the centre body through the y = ±110 mm faces of C3a/C3b, pushed fully home (about 95 mm sits inside).
+6. **Servo extensions.** Pull a 300 mm servo extension through each outer panel before gluing: from the servo pocket's diamond hole, through the joint rings, to the y = 110 face. A drinking straw or a piece of stiff wire helps.
+7. **Outer panels.**
+   - Glue R1 + R2 and L1 + L2 at x = 425 mm.
+   - Slide each panel over its main spar, with epoxy on the spar, and glue it to the centre body at y = ±110 mm. Carry the extension into the bay.
+8. **Rear spars.** Slide a 3 mm × 261 mm tube in from each wing tip until it bottoms out in C3, with epoxy on the tube. About 8 mm stays proud of the tip face for the sharklet.
+9. **Sharklets.**
+   - Epoxy an 80 mm × 3 mm tube into each blade, leaving 14 mm proud of the split face. Then epoxy the blade onto its root.
+   - Epoxy each sharklet to the wing tip: rear spar into the root socket, root face to the tip face, the small leading-edge nub on R1/L1 completing the nose, and the 12 mm wrap overlapping the skin.
+10. **Elevons.**
+    - Lay each elevon in place with the 2.5 mm end gaps. Run hinge tape along the top surface (3M Blenderm or 25 mm clear packing tape), with the elevon held fully down so the tape isn't stretched.
+    - Fit a control horn under the elevon on the hardpoint rib at y = 152 mm (pilot holes 1.5 mm for M2 horn screws, or glue a twin horn).
+11. **Servos.**
+    - Centre each servo electrically, fit the arm pointing straight down, plug in the extension, and tape or hot-glue the servo into its pocket.
+    - Connect a 1.2 mm pushrod (about 60 mm, Z-bend at the servo, clevis or EZ-connector at the horn).
+    - Tape over the pocket.
+12. **Motors.**
+    - Screw each motor to its motor plate with the motor's own M3 screws from the counterbored side.
+    - Screw the plate to the pod's firewall with 4 × M2 × 8 self-tappers.
+    - Run the motor wires through the hole under the pod into the wing, and forward to the ESCs: beside the battery (ABS/ASA set) or beside the FC (LW-PLA set). Use 18 AWG extensions twisted together.
+13. **Bay.**
+    - Mount the FC on the C3 deck. It has 30.5 × 30.5 M3 and 25.5 × 25.5 / 20 × 20 M2 holes; boards with other patterns go on foam tape.
+    - Fit the receiver, the GPS (on the top skin under the hatch, or on top of C4 behind the hatch), and the ESCs.
+    - The VTX antenna exits through the hole at x = 466 mm on the top centreline.
+14. **Hatch.** Press the 8 magnets (5 × 2 mm) into the hull bosses (just outside the battery width, at y = ±26.5 mm) and the hatch bosses with a drop of CA. **Check the polarity:** each hatch magnet must attract its hull magnet. If you want a one-piece hatch, glue H1 and H2 together at x = 272 mm.
+15. **Balance.**
+    - Mark the CG at **261 mm** from the nose tip on the underside, ±60 mm either side of the centreline.
+    - With the pack fully forward, the aircraft should balance level on your fingertips between **255 and 272 mm**.
+    - Expected with a 4S 5000: 265 mm (LW-PLA) or 266 mm (ABS/ASA).
+16. **Control checks.**
+    - Elevons ±20° with ~30 % expo, 1–2 mm reflex (trailing edges up) at neutral.
+    - Stick back → both up. Roll right → right elevon up.
+    - In stabilised mode, tilt the nose down → both elevons go up.
+
+---
+
+## 4. Flight controller and firmware
+
+**Recommended: INAV** (current stable release) on a wing FC. It is purpose-built for fixed-wing FPV and gives the most stability help for the least setup:
+- **Platform "Flying Wing"** preset: elevon mixing, plus 2-motor differential thrust for yaw (INAV mixer).
+- **ANGLE / HORIZON** self-levelling for launch and recovery; **AUTO LAUNCH** for hand launching.
+- **AUTOTUNE** for the stabilisation gains, and turn coordination.
+- With a GPS: **failsafe Return-to-Home**, position hold / loiter, cruise mode. Use a GPS like a Matek M10Q-5883 (GPS + compass).
+- Walksnail supports INAV's OSD over MSP DisplayPort, so you get the full OSD in the goggles.
+
+Suggested boards:
+- **Matek F405-WTE**: popular INAV wing FC, built-in high-current power board and current sensor, servo BEC, plenty of PWM outputs.
+- **Matek H743-WING V3**: more processing and outputs; the best choice if you might move to ArduPilot.
+- **SpeedyBee F405 WING**: good value, Bluetooth configuration from a phone.
+
+**Alternative: ArduPilot (ArduPlane)** on the H743-WING V3. It is more capable (QuickTune, flight logging, sophisticated autonomous modes) but takes more setup. Choose it if you want waypoint missions or detailed log analysis.
+
+Wing FCs vary in size and mounting holes. If yours doesn't match the deck, tell me the model and I'll add its exact pattern.
+
+---
+
+## 5. First flight
+- **Check the CG twice.** A tail-heavy flying wing is unflyable.
+- **Launch:** use ANGLE mode with auto launch (or a firm overhand throw at 60–70 % throttle, nose 10° up). Expect a stall around 13 m/s at 1.1 kg.
+- **Autotune:** run it in the first calm flight.
+- **Landing:** belly-land with the motors stopped (enable motor stop). The props sweep below the belly.
