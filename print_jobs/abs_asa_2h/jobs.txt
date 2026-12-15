@@ -1,0 +1,122 @@
+ABS/ASA 2-hour set: 58 print jobs on a Prusa MK3 (250 x 210 x 210 mm)
+
+Job 01  [ABS/ASA]  tallest 13 mm  ≈9 g  ≈1.9 h
+    C21 x363-376                 on front face x363          h  13.0  brim 3  ≈  7.7 g  centre (100.8, 84.8) rot 0°
+    Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.3 g  centre ( 21.0, 21.0) rot 0°
+Job 02  [ABS/ASA]  tallest 16 mm  ≈9 g  ≈1.9 h
+    C30 x498-514                 on front face x498          h  16.0  brim 3  ≈  7.6 g  centre ( 88.9, 74.7) rot 0°
+    Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.3 g  centre ( 21.0, 21.0) rot 0°
+Job 03  [ABS/ASA]  tallest 18 mm  ≈11 g  ≈1.9 h
+    C32 x530-600                 on front face x530          h  18.0  brim 3  ≈ 10.8 g  centre ( 84.7, 72.2) rot 0°
+Job 04  [ABS/ASA]  tallest 16 mm  ≈8 g  ≈1.9 h
+    C29 x482-498                 on front face x482          h  16.0  brim 3  ≈  8.3 g  centre ( 94.5, 75.2) rot 0°
+Job 05  [ABS/ASA]  tallest 202 mm  ≈8 g  ≈1.9 h
+    Hatch front                  on split face x272          h 201.6  brim 8  ≈  7.6 g  centre ( 28.9, 31.2) rot 0°
+Job 06  [ABS/ASA]  tallest 13 mm  ≈8 g  ≈1.8 h
+    C19 x338-351                 on front face x338          h  13.0  brim 3  ≈  8.2 g  centre (101.2, 85.3) rot 0°
+Job 07  [ABS/ASA]  tallest 11 mm  ≈8 g  ≈1.8 h
+    C17 x315-326                 on front face x315          h  11.0  brim 3  ≈  8.4 g  centre (101.5, 85.6) rot 0°
+Job 08  [ABS/ASA]  tallest 97 mm  ≈7 g  ≈1.8 h
+    L08 x493-620                 on front face x493          h  97.0  brim 8  ≈  6.7 g  centre ( 69.2, 39.2) rot 0°
+Job 09  [ABS/ASA]  tallest 12 mm  ≈9 g  ≈1.8 h
+    C18 x326-338                 on front face x326          h  12.0  brim 3  ≈  8.8 g  centre (101.6, 85.8) rot 0°
+Job 10  [ABS/ASA]  tallest 97 mm  ≈7 g  ≈1.8 h
+    R08 x493-620                 on front face x493          h  97.0  brim 8  ≈  6.7 g  centre ( 44.5, 39.2) rot 0°
+Job 11  [ABS/ASA]  tallest 16 mm  ≈8 g  ≈1.8 h
+    C28 x466-482                 on front face x466          h  16.0  brim 3  ≈  8.2 g  centre ( 94.7, 75.2) rot 0°
+Job 12  [ABS/ASA]  tallest 14 mm  ≈8 g  ≈1.7 h
+    C12 x258-272                 on rear face x272           h  14.0  brim 3  ≈  8.1 g  centre ( 95.5, 82.6) rot 0°
+Job 13  [ABS/ASA]  tallest 11 mm  ≈8 g  ≈1.7 h
+    C15 x294-305                 on front face x294          h  11.0  brim 3  ≈  8.4 g  centre (100.5, 84.2) rot 0°
+Job 14  [ABS/ASA]  tallest 17 mm  ≈8 g  ≈1.7 h
+    C27 x449-466                 on front face x449          h  17.0  brim 3  ≈  8.4 g  centre ( 94.6, 77.5) rot 0°
+Job 15  [ABS/ASA]  tallest 13 mm  ≈8 g  ≈1.7 h
+    C11 x245-258                 on rear face x258           h  13.0  brim 3  ≈  7.9 g  centre ( 94.6, 79.7) rot 0°
+Job 16  [ABS/ASA]  tallest 16 mm  ≈8 g  ≈1.7 h
+    C26 x433-449                 on front face x433          h  16.0  brim 3  ≈  7.7 g  centre ( 94.1, 80.3) rot 0°
+Job 17  [ABS/ASA]  tallest 12 mm  ≈8 g  ≈1.7 h
+    C20 x351-363                 on front face x351          h  12.0  brim 3  ≈  7.7 g  centre (101.1, 85.1) rot 0°
+Job 18  [ABS/ASA]  tallest 14 mm  ≈8 g  ≈1.7 h
+    C10 x231-245                 on rear face x245           h  14.0  brim 3  ≈  8.1 g  centre ( 92.0, 76.8) rot 0°
+Job 19  [ABS/ASA]  tallest 15 mm  ≈8 g  ≈1.7 h
+    C24 x403-418                 on front face x403          h  15.0  brim 3  ≈  8.1 g  centre ( 98.4, 84.5) rot 0°
+Job 20  [ABS/ASA]  tallest 93 mm  ≈5 g  ≈1.7 h
+    R01 x000-338                 on rear face x338           h  93.0  brim 8  ≈  5.4 g  centre ( 39.8, 31.2) rot 0°
+Job 21  [ABS/ASA]  tallest 10 mm  ≈8 g  ≈1.7 h
+    C14 x284-294                 on front face x284          h  10.0  brim 3  ≈  7.8 g  centre ( 95.8, 84.6) rot 0°
+Job 22  [ABS/ASA]  tallest 10 mm  ≈8 g  ≈1.7 h
+    C16 x305-315                 on front face x305          h  10.0  brim 3  ≈  7.6 g  centre (101.3, 85.4) rot 0°
+Job 23  [ABS/ASA]  tallest 15 mm  ≈7 g  ≈1.6 h
+    C25 x418-433                 on front face x418          h  15.0  brim 3  ≈  7.3 g  centre ( 97.5, 83.5) rot 0°
+Job 24  [ABS/ASA]  tallest 15 mm  ≈7 g  ≈1.6 h
+    C09 x216-231                 on rear face x231           h  15.0  brim 3  ≈  7.2 g  centre ( 86.5, 72.9) rot 0°
+Job 25  [ABS/ASA]  tallest 93 mm  ≈5 g  ≈1.6 h
+    L01 x000-338                 on rear face x338           h  93.0  brim 8  ≈  5.4 g  centre ( 36.8, 31.2) rot 0°
+Job 26  [ABS/ASA]  tallest 91 mm  ≈6 g  ≈1.6 h
+    Sharklet root upper R        on front face x500          h  90.6  brim 8  ≈  5.6 g  centre ( 25.9, 26.4) rot 0°
+Job 27  [ABS/ASA]  tallest 96 mm  ≈7 g  ≈1.6 h
+    Elevon R                     on inboard end              h  96.0  brim 8  ≈  6.6 g  centre ( 39.3, 38.8) rot 0°
+Job 28  [ABS/ASA]  tallest 12 mm  ≈7 g  ≈1.6 h
+    C13 x272-284                 on front face x272          h  12.0  brim 3  ≈  7.3 g  centre ( 96.4, 81.0) rot 0°
+Job 29  [ABS/ASA]  tallest 14 mm  ≈8 g  ≈1.6 h
+    C23 x389-403                 on front face x389          h  14.0  brim 3  ≈  8.1 g  centre ( 94.9, 85.2) rot 0°
+Job 30  [ABS/ASA]  tallest 18 mm  ≈7 g  ≈1.6 h
+    C07 x182-200                 on rear face x200           h  18.0  brim 3  ≈  6.7 g  centre ( 78.7, 65.0) rot 0°
+Job 31  [ABS/ASA]  tallest 24 mm  ≈8 g  ≈1.6 h
+    L04 x401-425                 on rear face x425           h  24.0  brim 8  ≈  8.4 g  centre ( 60.3, 55.2) rot 0°
+Job 32  [ABS/ASA]  tallest 51 mm  ≈12 g  ≈1.6 h
+    C01 x000-063                 on lens face (nose down)    h  51.0  brim 8  ≈ 11.7 g  centre ( 32.1, 30.2) rot 0°
+Job 33  [ABS/ASA]  tallest 75 mm  ≈6 g  ≈1.6 h
+    Sharklet root lower R        on front face x425          h  75.0  brim 8  ≈  6.0 g  centre ( 18.5, 18.3) rot 0°
+Job 34  [ABS/ASA]  tallest 13 mm  ≈8 g  ≈1.6 h
+    C22 x376-389                 on front face x376          h  13.0  brim 3  ≈  7.7 g  centre ( 95.3, 85.8) rot 0°
+Job 35  [ABS/ASA]  tallest 24 mm  ≈8 g  ≈1.6 h
+    R04 x401-425                 on rear face x425           h  24.0  brim 8  ≈  8.4 g  centre ( 63.2, 55.2) rot 0°
+Job 36  [ABS/ASA]  tallest 96 mm  ≈7 g  ≈1.6 h
+    Elevon L                     on inboard end              h  96.0  brim 8  ≈  6.6 g  centre ( 51.0, 38.7) rot 0°
+Job 37  [ABS/ASA]  tallest 91 mm  ≈6 g  ≈1.6 h
+    Sharklet root upper L        on front face x500          h  90.6  brim 8  ≈  5.6 g  centre ( 30.3, 26.4) rot 0°
+Job 38  [ABS/ASA]  tallest 75 mm  ≈6 g  ≈1.5 h
+    Sharklet root lower L        on front face x425          h  75.0  brim 8  ≈  6.0 g  centre ( 32.2, 18.3) rot 0°
+Job 39  [ABS/ASA]  tallest 27 mm  ≈7 g  ≈1.5 h
+    R03 x374-401                 on rear face x401           h  27.0  brim 8  ≈  7.1 g  centre ( 54.4, 47.5) rot 0°
+Job 40  [ABS/ASA]  tallest 36 mm  ≈6 g  ≈1.5 h
+    R02 x338-374                 on rear face x374           h  36.0  brim 8  ≈  6.3 g  centre ( 49.7, 41.5) rot 0°
+Job 41  [ABS/ASA]  tallest 24 mm  ≈6 g  ≈1.5 h
+    C04 x117-141                 on rear face x141           h  24.0  brim 8  ≈  6.4 g  centre ( 65.1, 53.9) rot 0°
+Job 42  [ABS/ASA]  tallest 20 mm  ≈7 g  ≈1.5 h
+    C06 x162-182                 on rear face x182           h  20.0  brim 3  ≈  6.8 g  centre ( 71.8, 59.5) rot 0°
+Job 43  [ABS/ASA]  tallest 27 mm  ≈7 g  ≈1.5 h
+    L03 x374-401                 on rear face x401           h  27.0  brim 8  ≈  7.1 g  centre ( 57.0, 47.4) rot 0°
+Job 44  [ABS/ASA]  tallest 22 mm  ≈8 g  ≈1.5 h
+    R06 x445-467                 on front face x445          h  22.0  brim 8  ≈  7.7 g  centre ( 56.2, 51.0) rot 0°
+Job 45  [ABS/ASA]  tallest 16 mm  ≈7 g  ≈1.5 h
+    C08 x200-216                 on rear face x216           h  16.0  brim 3  ≈  6.6 g  centre ( 79.2, 69.4) rot 0°
+Job 46  [ABS/ASA]  tallest 16 mm  ≈7 g  ≈1.4 h
+    C31 x514-530                 on front face x514          h  16.0  brim 3  ≈  7.0 g  centre ( 87.0, 74.4) rot 0°
+Job 47  [ABS/ASA]  tallest 22 mm  ≈8 g  ≈1.4 h
+    L06 x445-467                 on front face x445          h  22.0  brim 8  ≈  7.7 g  centre ( 60.9, 51.0) rot 0°
+Job 48  [ABS/ASA]  tallest 26 mm  ≈7 g  ≈1.4 h
+    R07 x467-493                 on front face x467          h  26.0  brim 8  ≈  6.8 g  centre ( 58.2, 48.7) rot 0°
+Job 49  [ABS/ASA]  tallest 26 mm  ≈7 g  ≈1.4 h
+    L07 x467-493                 on front face x467          h  26.0  brim 8  ≈  6.8 g  centre ( 58.3, 48.7) rot 0°
+Job 50  [ABS/ASA]  tallest 20 mm  ≈8 g  ≈1.4 h
+    L05 x425-445                 on front face x425          h  20.0  brim 3  ≈  7.7 g  centre ( 55.2, 45.7) rot 0°
+Job 51  [ABS/ASA]  tallest 36 mm  ≈6 g  ≈1.4 h
+    L02 x338-374                 on rear face x374           h  36.0  brim 8  ≈  6.3 g  centre ( 47.6, 41.5) rot 0°
+Job 52  [ABS/ASA]  tallest 25 mm  ≈6 g  ≈1.4 h
+    C03 x092-117                 on rear face x117           h  25.0  brim 8  ≈  6.1 g  centre ( 59.9, 50.4) rot 0°
+Job 53  [ABS/ASA]  tallest 21 mm  ≈6 g  ≈1.4 h
+    C05 x141-162                 on rear face x162           h  21.0  brim 8  ≈  6.4 g  centre ( 69.2, 58.9) rot 0°
+Job 54  [ABS/ASA]  tallest 20 mm  ≈8 g  ≈1.4 h
+    R05 x425-445                 on front face x425          h  20.0  brim 3  ≈  7.7 g  centre ( 51.3, 45.7) rot 0°
+Job 55  [ABS/ASA]  tallest 50 mm  ≈9 g  ≈1.3 h
+    Sharklet blade R             on split face, spine up     h  50.0  brim 8  ≈  9.2 g  centre ( 70.1, 47.3) rot 0°
+Job 56  [ABS/ASA]  tallest 50 mm  ≈9 g  ≈1.3 h
+    Sharklet blade L             on split face, spine up     h  50.0  brim 8  ≈  9.2 g  centre ( 51.3, 47.2) rot 0°
+Job 57  [ABS/ASA]  tallest 29 mm  ≈7 g  ≈1.3 h
+    C02 x063-092                 on front face x63           h  29.0  brim 8  ≈  7.0 g  centre ( 40.0, 38.0) rot 0°
+Job 58  [ABS/ASA]  tallest 88 mm  ≈3 g  ≈1.0 h
+    Hatch rear                   on split face x272          h  87.6  brim 8  ≈  2.9 g  centre ( 35.3, 31.1) rot 0°
+
+Total ≈ 430 g of filament in parts (add ~5-10 % for brims and purge).

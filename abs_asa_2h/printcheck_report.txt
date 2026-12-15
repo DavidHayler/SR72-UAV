@@ -1,0 +1,109 @@
+C01_x000-063                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C02_x063-092                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C03_x092-117                   unsupported    26.0 mm2 in   7 features; widest unsupported span  1.0 mm
+      z=   8.1  area    5.2 mm2  span<=  1.0 mm  length   2.9 mm  at (-6,34)
+      z=   8.1  area    5.2 mm2  span<=  1.0 mm  length   3.4 mm  at (37,4)
+      z=  18.1  area    4.3 mm2  span<=  1.0 mm  length   2.8 mm  at (-11,-19)
+      z=  18.1  area    3.2 mm2  span<=  1.0 mm  length   2.7 mm  at (3,-29)
+      z=  18.1  area    3.2 mm2  span<=  1.0 mm  length   2.5 mm  at (-25,-9)
+      z=  16.5  area    2.4 mm2  span<=  1.0 mm  length   2.2 mm  at (39,6)
+C04_x117-141                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C05_x141-162                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C06_x162-182                   unsupported    12.9 mm2 in   3 features; widest unsupported span  1.0 mm
+      z=   3.1  area    4.3 mm2  span<=  1.0 mm  length   2.7 mm  at (-25,-6)
+      z=   3.1  area    4.3 mm2  span<=  1.0 mm  length   2.7 mm  at (-12,-17)
+      z=   3.1  area    4.3 mm2  span<=  1.0 mm  length   2.7 mm  at (2,-27)
+C07_x182-200                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C08_x200-216                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C09_x216-231                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C10_x231-245                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C11_x245-258                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C12_x258-272                   unsupported   109.2 mm2 in   3 features; widest unsupported span  2.0 mm
+      z=   6.1  area   95.9 mm2  span<=  2.0 mm  length  32.0 mm  at (9,-12)
+      z=   2.7  area    6.7 mm2  span<=  2.0 mm  length   3.1 mm  at (9,31)
+      z=   2.7  area    6.7 mm2  span<=  2.0 mm  length   3.1 mm  at (-32,-3)
+C13_x272-284                   unsupported   115.8 mm2 in   3 features; widest unsupported span  2.0 mm
+      z=  10.1  area  105.9 mm2  span<=  2.0 mm  length  35.1 mm  at (-11,14)
+      z=   1.7  area    5.0 mm2  span<=  2.0 mm  length   2.7 mm  at (-10,-29)
+      z=   1.7  area    5.0 mm2  span<=  2.0 mm  length   2.7 mm  at (31,4)
+C14_x284-294                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C15_x294-305                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C16_x305-315                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C17_x315-326                   unsupported    13.9 mm2 in   4 features; widest unsupported span  1.0 mm
+      z=   1.1  area    4.5 mm2  span<=  1.0 mm  length   2.7 mm  at (-27,8)
+      z=   1.1  area    4.5 mm2  span<=  1.0 mm  length   2.7 mm  at (15,-24)
+      z=   9.5  area    2.4 mm2  span<=  1.0 mm  length   1.8 mm  at (-28,7)
+      z=   9.5  area    2.4 mm2  span<=  1.0 mm  length   1.8 mm  at (13,-26)
+C18_x326-338                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C19_x338-351                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C20_x351-363                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C21_x363-376                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C22_x376-389                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C23_x389-403                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C24_x403-418                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C25_x418-433                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C26_x433-449                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C27_x449-466                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C28_x466-482                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C29_x482-498                   unsupported    33.7 mm2 in   4 features; widest unsupported span  1.0 mm
+      z=  14.9  area   12.4 mm2  span<=  1.0 mm  length   8.4 mm  at (-11,-4)
+      z=  14.9  area   12.3 mm2  span<=  1.0 mm  length   8.5 mm  at (8,12)
+      z=  14.9  area    4.5 mm2  span<=  1.0 mm  length   2.0 mm  at (-32,-21)
+      z=  14.9  area    4.5 mm2  span<=  1.0 mm  length   2.0 mm  at (27,27)
+C30_x498-514                   unsupported    36.2 mm2 in   3 features; widest unsupported span  1.0 mm
+      z=  13.7  area   30.5 mm2  span<=  1.0 mm  length  22.7 mm  at (1,4)
+      z=  13.7  area    2.8 mm2  span<=  1.0 mm  length   2.5 mm  at (-31,29)
+      z=  13.7  area    2.8 mm2  span<=  1.0 mm  length   2.5 mm  at (33,-21)
+C31_x514-530                   unsupported   122.0 mm2 in   7 features; widest unsupported span  1.0 mm
+      z=  12.9  area   35.1 mm2  span<=  1.0 mm  length  25.7 mm  at (0,4)
+      z=  12.9  area   32.0 mm2  span<=  1.0 mm  length  22.5 mm  at (33,-22)
+      z=  12.9  area   31.8 mm2  span<=  1.0 mm  length  22.9 mm  at (-33,30)
+      z=  12.9  area    8.6 mm2  span<=  1.0 mm  length   6.5 mm  at (-17,18)
+      z=  12.9  area    8.6 mm2  span<=  1.0 mm  length   6.5 mm  at (18,-10)
+      z=  12.9  area    3.1 mm2  span<=  1.0 mm  length   2.7 mm  at (81,-59)
+C32_x530-600                   unsupported    24.5 mm2 in   2 features; widest unsupported span  1.0 mm
+      z=  12.5  area   12.3 mm2  span<=  1.0 mm  length   7.9 mm  at (-66,50)
+      z=  12.5  area   12.3 mm2  span<=  1.0 mm  length   7.9 mm  at (60,-49)
+E_elevon_L                     unsupported    56.6 mm2 in   1 features; widest unsupported span  2.0 mm
+      z=  95.1  area   56.6 mm2  span<=  2.0 mm  length  18.3 mm  at (-15,15)
+E_elevon_R                     unsupported    56.5 mm2 in   1 features; widest unsupported span  2.0 mm
+      z=  95.1  area   56.5 mm2  span<=  2.0 mm  length  18.2 mm  at (14,15)
+H1_hatch_front                 unsupported    18.8 mm2 in   6 features; widest unsupported span  1.0 mm
+      z= 187.1  area    3.9 mm2  span<=  1.0 mm  length   3.0 mm  at (-5,6)
+      z=   5.1  area    3.8 mm2  span<=  1.0 mm  length   3.0 mm  at (4,-5)
+      z=   3.9  area    3.5 mm2  span<=  1.0 mm  length   2.2 mm  at (25,12)
+      z=   3.9  area    3.5 mm2  span<=  1.0 mm  length   2.2 mm  at (-18,-20)
+      z= 164.3  area    2.1 mm2  span<=  1.0 mm  length   2.0 mm  at (20,18)
+      z= 164.3  area    2.1 mm2  span<=  1.0 mm  length   1.9 mm  at (-23,-14)
+H2_hatch_rear                  unsupported    11.1 mm2 in   3 features; widest unsupported span  1.0 mm
+      z=   5.1  area    3.9 mm2  span<=  1.0 mm  length   3.0 mm  at (-1,-1)
+      z=   2.9  area    3.6 mm2  span<=  1.0 mm  length   2.3 mm  at (-22,14)
+      z=   2.9  area    3.6 mm2  span<=  1.0 mm  length   2.3 mm  at (19,-18)
+L01_x000-338                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+L02_x338-374                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+L03_x374-401                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+L04_x401-425                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+L05_x425-445                   unsupported    23.3 mm2 in   1 features; widest unsupported span  1.0 mm
+      z=  18.1  area   23.3 mm2  span<=  1.0 mm  length  11.5 mm  at (43,33)
+L06_x445-467                   unsupported    23.2 mm2 in   1 features; widest unsupported span  1.0 mm
+      z=  20.1  area   23.2 mm2  span<=  1.0 mm  length  11.4 mm  at (43,32)
+L07_x467-493                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+L08_x493-620                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+M_motor_plate_M2_12x12_16x16   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+M_motor_plate_M3_16x16_16x19   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+R01_x000-338                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+R02_x338-374                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+R03_x374-401                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+R04_x401-425                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+R05_x425-445                   unsupported    23.3 mm2 in   1 features; widest unsupported span  1.0 mm
+      z=  18.1  area   23.3 mm2  span<=  1.0 mm  length  11.5 mm  at (-43,33)
+R06_x445-467                   unsupported    23.2 mm2 in   1 features; widest unsupported span  1.0 mm
+      z=  20.1  area   23.2 mm2  span<=  1.0 mm  length  11.3 mm  at (-43,32)
+R07_x467-493                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+R08_x493-620                   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+S1_sharklet_root_lower_L       unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+S1_sharklet_root_lower_R       unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+S2_sharklet_root_upper_L       unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+S2_sharklet_root_upper_R       unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+T_sharklet_blade_L             unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+T_sharklet_blade_R             unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm

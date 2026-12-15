@@ -1,0 +1,210 @@
+{
+ "C01_x000-063": {
+  "label": "C01 x000-063",
+  "stands": "lens face (nose down)"
+ },
+ "C02_x063-092": {
+  "label": "C02 x063-092",
+  "stands": "front face x63"
+ },
+ "C03_x092-117": {
+  "label": "C03 x092-117",
+  "stands": "rear face x117"
+ },
+ "C04_x117-141": {
+  "label": "C04 x117-141",
+  "stands": "rear face x141"
+ },
+ "C05_x141-162": {
+  "label": "C05 x141-162",
+  "stands": "rear face x162"
+ },
+ "C06_x162-182": {
+  "label": "C06 x162-182",
+  "stands": "rear face x182"
+ },
+ "C07_x182-200": {
+  "label": "C07 x182-200",
+  "stands": "rear face x200"
+ },
+ "C08_x200-216": {
+  "label": "C08 x200-216",
+  "stands": "rear face x216"
+ },
+ "C09_x216-231": {
+  "label": "C09 x216-231",
+  "stands": "rear face x231"
+ },
+ "C10_x231-245": {
+  "label": "C10 x231-245",
+  "stands": "rear face x245"
+ },
+ "C11_x245-258": {
+  "label": "C11 x245-258",
+  "stands": "rear face x258"
+ },
+ "C12_x258-272": {
+  "label": "C12 x258-272",
+  "stands": "rear face x272"
+ },
+ "C13_x272-284": {
+  "label": "C13 x272-284",
+  "stands": "front face x272"
+ },
+ "C14_x284-294": {
+  "label": "C14 x284-294",
+  "stands": "front face x284"
+ },
+ "C15_x294-305": {
+  "label": "C15 x294-305",
+  "stands": "front face x294"
+ },
+ "C16_x305-315": {
+  "label": "C16 x305-315",
+  "stands": "front face x305"
+ },
+ "C17_x315-326": {
+  "label": "C17 x315-326",
+  "stands": "front face x315"
+ },
+ "C18_x326-338": {
+  "label": "C18 x326-338",
+  "stands": "front face x326"
+ },
+ "C19_x338-351": {
+  "label": "C19 x338-351",
+  "stands": "front face x338"
+ },
+ "C20_x351-363": {
+  "label": "C20 x351-363",
+  "stands": "front face x351"
+ },
+ "C21_x363-376": {
+  "label": "C21 x363-376",
+  "stands": "front face x363"
+ },
+ "C22_x376-389": {
+  "label": "C22 x376-389",
+  "stands": "front face x376"
+ },
+ "C23_x389-403": {
+  "label": "C23 x389-403",
+  "stands": "front face x389"
+ },
+ "C24_x403-418": {
+  "label": "C24 x403-418",
+  "stands": "front face x403"
+ },
+ "C25_x418-433": {
+  "label": "C25 x418-433",
+  "stands": "front face x418"
+ },
+ "C26_x433-449": {
+  "label": "C26 x433-449",
+  "stands": "front face x433"
+ },
+ "C27_x449-466": {
+  "label": "C27 x449-466",
+  "stands": "front face x449"
+ },
+ "C28_x466-482": {
+  "label": "C28 x466-482",
+  "stands": "front face x466"
+ },
+ "C29_x482-498": {
+  "label": "C29 x482-498",
+  "stands": "front face x482"
+ },
+ "C30_x498-514": {
+  "label": "C30 x498-514",
+  "stands": "front face x498"
+ },
+ "C31_x514-530": {
+  "label": "C31 x514-530",
+  "stands": "front face x514"
+ },
+ "C32_x530-600": {
+  "label": "C32 x530-600",
+  "stands": "front face x530"
+ },
+ "R01_x000-338": {
+  "label": "R01 x000-338",
+  "stands": "rear face x338"
+ },
+ "L01_x000-338": {
+  "label": "L01 x000-338",
+  "stands": "rear face x338"
+ },
+ "R02_x338-374": {
+  "label": "R02 x338-374",
+  "stands": "rear face x374"
+ },
+ "L02_x338-374": {
+  "label": "L02 x338-374",
+  "stands": "rear face x374"
+ },
+ "R03_x374-401": {
+  "label": "R03 x374-401",
+  "stands": "rear face x401"
+ },
+ "L03_x374-401": {
+  "label": "L03 x374-401",
+  "stands": "rear face x401"
+ },
+ "R04_x401-425": {
+  "label": "R04 x401-425",
+  "stands": "rear face x425"
+ },
+ "L04_x401-425": {
+  "label": "L04 x401-425",
+  "stands": "rear face x425"
+ },
+ "R05_x425-445": {
+  "label": "R05 x425-445",
+  "stands": "front face x425"
+ },
+ "L05_x425-445": {
+  "label": "L05 x425-445",
+  "stands": "front face x425"
+ },
+ "R06_x445-467": {
+  "label": "R06 x445-467",
+  "stands": "front face x445"
+ },
+ "L06_x445-467": {
+  "label": "L06 x445-467",
+  "stands": "front face x445"
+ },
+ "R07_x467-493": {
+  "label": "R07 x467-493",
+  "stands": "front face x467"
+ },
+ "L07_x467-493": {
+  "label": "L07 x467-493",
+  "stands": "front face x467"
+ },
+ "R08_x493-620": {
+  "label": "R08 x493-620",
+  "stands": "front face x493"
+ },
+ "L08_x493-620": {
+  "label": "L08 x493-620",
+  "stands": "front face x493"
+ },
+ "S1_sharklet_root_lower_R": {
+  "label": "Sharklet root lower R",
+  "stands": "front face x425"
+ },
+ "S2_sharklet_root_upper_R": {
+  "label": "Sharklet root upper R",
+  "stands": "front face x500"
+ },
+ "S1_sharklet_root_lower_L": {
+  "label": "Sharklet root lower L",
+  "stands": "front face x425"
+ },
+ "S2_sharklet_root_upper_L": {
+  "label": "Sharklet root upper L",
+  "stands": "front face x500"
+ }
+}

@@ -2,6 +2,7 @@
 Bed layouts / print jobs for the Prusa MK3 (250 x 210 mm, 210 mm tall).
 
     python3 layout.py            -> print_jobs/lwpla/ and print_jobs/abs_asa/
+    python3 layout.py abs2h      -> print_jobs/abs_asa_2h/ (2-hour split, every job <= 2 h)
         job_NN.3mf   all parts of the job placed on the bed (open in PrusaSlicer)
         job_NN.stl   same, single file
         job_NN.png   printable layout sheet
@@ -44,7 +45,14 @@ SETS = {
                 settings="0.2 mm layers · 1 perimeter (0.45 mm) · Arachne · 10 % gyroid · supports OFF · "
                          "enclosure 35-45 °C · nozzle 250-260 °C · bed 100-110 °C · fan 0-15 % · "
                          "shrinkage comp. 0.5-0.7 %"),
+    # 2-hour split (build with SR72_SPLIT=2h SR72_OUT=abs_asa_2h): every job <= 2 h
+    "abs2h": dict(src="abs_asa_2h/stl", out="print_jobs/abs_asa_2h", label="ABS/ASA 2-hour set",
+                  brim_tall=8.0, density={"ABS/ASA": 1.06}, cap=1.95, info="abs_asa_2h/parts_info.json",
+                  settings="0.2 mm layers · 1 perimeter (0.45 mm) · Arachne · 10 % gyroid · supports OFF · "
+                           "enclosure 35-45 °C · nozzle 250-260 °C · bed 100-110 °C · fan 0-15 % · "
+                           "shrinkage comp. 0.5-0.7 %"),
 }
+DEFAULT_SETS = ("lwpla", "abs")
 
 STANDS_ON = {
     "C2a": "rear face x182", "C2b": "rear face x272", "C3a": "front face x272",
@@ -141,16 +149,17 @@ def try_place(ko, placed_union):
     return ang, dx, dy
 
 
-def pack(parts):
+def pack(parts, cap=None):
     """First-fit decreasing over plates, each plate capped at TIME_CAP_H of
     print time (per-part times from PrusaSlicer). parts: dicts with 'ko'."""
+    cap = cap or TIME_CAP_H
     jobs = []
     for p in sorted(parts, key=lambda q: (-q.get("hours", 0), -q["ko"].area)):
         placed = False
         for job in jobs:
             if job["material"] != p["material"]:
                 continue
-            if sum(q.get("hours", 0) for q in job["parts"]) + p.get("hours", 0) > TIME_CAP_H:
+            if sum(q.get("hours", 0) for q in job["parts"]) + p.get("hours", 0) > cap:
                 continue
             union = unary_union([q["ko_placed"] for q in job["parts"]])
             res = try_place(p["ko"], union)
@@ -269,7 +278,7 @@ def draw_sheet(fig, job, idx, njobs, cfg, set_key):
     if any(n.startswith("T_") for n in names):
         tips.append("Sharklet blades stand on their split face and grow along the span; "
                     "the curved-back tip prints as a <= 42 deg overhang.")
-    if set_key == "abs" and hmax > 100:
+    if set_key.startswith("abs") and hmax > 100:
         tips.append("ABS/ASA: close the enclosure and let it heat for 10 min before starting.")
     ytip = 0.88 - 0.033 * (len(rows) + 1)
     fig.text(0.62, ytip, "Notes", fontsize=8.5, weight="bold")
@@ -283,7 +292,11 @@ def main():
     import matplotlib.pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
     summary_all = {}
-    for set_key, cfg in SETS.items():
+    want = [a for a in sys.argv[1:] if a in SETS] or list(DEFAULT_SETS)
+    for set_key in want:
+        cfg = SETS[set_key]
+        info = json.load(open(os.path.join(HERE, cfg["info"]))) if cfg.get("info") else {}
+        NICE.update({k: v["label"] for k, v in info.items()})
         src = os.path.join(HERE, cfg["src"])
         out = os.path.join(HERE, cfg["out"])
         os.makedirs(out, exist_ok=True)
@@ -305,13 +318,14 @@ def main():
             for c in range(copies):
                 parts.append(dict(name=name, label=name + (f" #{c+1}" if copies > 1 else ""), tm=tm,
                                   proj=proj, base=base, brim=brim, height=height, material=mat,
-                                  stands=next(v for k, v in STANDS_ON.items() if name.startswith(k)),
+                                  stands=(info[name]["stands"] if name in info else
+                                          next(v for k, v in STANDS_ON.items() if name.startswith(k))),
                                   mass=vol / 1e3 * cfg["density"][mat],
                                   fil_m=vol / (np.pi * 0.875 ** 2) / 1e3,
                                   hours=times.get(name, 0.0),
                                   ko=keepout(proj, base, brim)))
             print(f"  {set_key}: {name} h={height:.0f} brim={brim}", flush=True)
-        jobs = pack(parts)
+        jobs = pack(parts, cfg.get("cap"))
         # order: big modules first, small-part plates last
         jobs.sort(key=lambda j: (j["material"] != list(cfg["density"])[0],
                                  -sum(p.get("hours", 0) for p in j["parts"])))

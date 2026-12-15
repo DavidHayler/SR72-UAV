@@ -126,6 +126,46 @@ MOTOR_PLATE_ATTACH_R = 15.6
 ANTENNA_XY = (466.0, 0.0)
 
 
+# ------------------------------------------------------------- split mode
+# SR72_SPLIT=2h: every piece and every print job <= 2 h on a Prusa MK3
+# (cut positions from plan_cuts.py, calibrated to PrusaSlicer times).
+# Every joint gets a glue flange on BOTH faces: a flat flange where the face
+# is a piece's bed face, a 45-deg stepped flange where it is a top face.
+SPLIT = os.environ.get("SR72_SPLIT", "7.5h")
+SPLIT_2H = dict(
+    centre=[63, 92, 117, 141, 162, 182, 200, 216, 231, 245, 258, 272, 284, 294, 305, 315,
+            326, 338, 351, 363, 376, 389, 403, 418, 433, 449, 466, 482, 498, 514, 530],
+    outer=[338, 374, 401, 425, 445, 467, 493],
+    shark=500.0,
+)
+if SPLIT == "2h":
+    # keep features clear of the extra cuts: each sits mid-piece
+    MAGNETS = [(104.5, MAG_Y), (104.5, -MAG_Y), (265, MAG_Y), (265, -MAG_Y),
+               (278, MAG_Y), (278, -MAG_Y), (320.5, MAG_Y), (320.5, -MAG_Y)]
+    if MATERIAL == "abs":
+        STRAP_X = (110.0, 190.0)      # strap tunnels cut through rails + flanges (skin kept)
+    ANTENNA_XY = (474.0, 0.0)
+
+
+def split_segments(cuts, front_rule):
+    """[(x0, x1, bed_x, up)] for the pieces between successive cuts.
+    front_rule(x0, x1) -> (bed_x, up) says which face each piece stands on."""
+    edges = [-BIG] + sorted(cuts) + [BIG]
+    return [(a, b_) + front_rule(a, b_) for a, b_ in zip(edges[:-1], edges[1:])]
+
+
+def centre_rule(a, b_):
+    if b_ <= 92.0 + 1e-6:                 # nose pieces print nose-down, growing aft
+        return (X_NOSE if a <= -BIG + 1 else a), +1
+    if b_ <= 272.0 + 1e-6:                # converge toward the nose: stand on the rear face
+        return b_, -1
+    return a, +1                          # aft of max thickness: stand on the front face
+
+
+def outer_rule(a, b_):
+    return (b_, -1) if b_ <= OUTER_CUT_X + 1e-6 else (a, +1)
+
+
 # ================================================================== helpers
 def box(x0, x1, y0, y1, z0, z1):
     return Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
@@ -251,7 +291,20 @@ def build():
     OUTR = box(-BIG, BIG, g.Y_JOINT, BIG, -BIG, BIG) + box(-BIG, BIG, -BIG, -g.Y_JOINT, -BIG, BIG)
     X1, X2, X3 = g.X_CUTS
     XO = OUTER_CUT_X
-    adds += [top_flange(X1, -1, CEN),           # C1 top (prints nose-down)
+    no_hatch = prism_xy(HATCH_P.buffer(1.5, join_style=2), HATCH_ZCUT - 4, 200)
+    if SPLIT == "2h":
+        for cuts, rule, region, is_centre in ((SPLIT_2H["centre"], centre_rule, CEN, True),
+                                              (SPLIT_2H["outer"], outer_rule, OUTR, False)):
+            segs = split_segments(cuts, rule)
+            for i, x in enumerate(sorted(cuts)):
+                A_, B_ = segs[i], segs[i + 1]
+                fa = bed_flange(x, -1, region) if abs(A_[2] - x) < 1e-6 else top_flange(x, -1, region)
+                fb = bed_flange(x, +1, region) if abs(B_[2] - x) < 1e-6 else top_flange(x, +1, region)
+                if is_centre and 92.0 < x < 360.0 and x != 272.0:   # keep the battery window open
+                    fa, fb = fa - no_hatch, fb - no_hatch
+                adds += [fa, fb]
+    else:
+      adds += [top_flange(X1, -1, CEN),           # C1 top (prints nose-down)
              top_flange(X1, +1, CEN),           # C2 top (front face)
              bed_flange(X2, -1, CEN),           # C2 bed
              bed_flange(X2, +1, CEN),           # C3 bed
@@ -259,10 +312,9 @@ def build():
              bed_flange(X3, +1, CEN),           # C4 bed
              bed_flange(XO, -1, OUTR),          # OF bed
              bed_flange(XO, +1, OUTR)]          # OR bed
-    # extra joints: no flange under the hatch opening at x 182 (keeps the
-    # battery window open; the hatch spans it), 45-deg stepped top faces
-    no_hatch = prism_xy(HATCH_P.buffer(1.5, join_style=2), HATCH_ZCUT - 4, 200)
-    adds += [bed_flange(C2_SPLIT_X, -1, CEN) - no_hatch,     # C2a bed (prints nose-up)
+      # extra joints: no flange under the hatch opening at x 182 (keeps the
+      # battery window open; the hatch spans it), 45-deg stepped top faces
+      adds += [bed_flange(C2_SPLIT_X, -1, CEN) - no_hatch,     # C2a bed (prints nose-up)
              top_flange(C2_SPLIT_X, +1, CEN) - no_hatch,     # C2b top
              top_flange(C3_SPLITS[0], -1, CEN) - no_hatch,   # C3a top
              bed_flange(C3_SPLITS[0], +1, CEN) - no_hatch,   # C3b bed
@@ -508,6 +560,13 @@ def build():
     env = box(bx0, bx0 + BATT_LEN + 2, -BATT_W / 2 - 0.8, BATT_W / 2 + 0.8,
               BATT_FLOOR_Z, BATT_FLOOR_Z + BATT_H + 0.5)
     frame = frame - (env - (OUT - cav(WALL)))
+    if SPLIT == "2h":
+        # short pieces leave no 22 mm gap between flanges, so the battery strap
+        # runs through a tunnel cut across rails and joint flanges (skin kept)
+        for sx in STRAP_X:
+            tun = box(sx - 11, sx + 11, -BATT_W / 2 - 4, BATT_W / 2 + 4,
+                      BATT_FLOOR_Z - 4.5, BATT_FLOOR_Z - 2.0)
+            frame = frame - (tun - (OUT - cav(WALL)))
     rep["battery_envelope_x"] = (bx0, bx0 + BATT_LEN + 2)
 
     # -------------------------------------------------- elevon parts
@@ -549,6 +608,22 @@ def build():
     t_in = 14.0                                                 # tube length inside the root
     sleeve = teardrop_cyl(tA - t_in * tdir - 2 * tdir, tA + 2 * tdir, r_t + 0.8, dn_r) ^ root_o
     root = ((root + sleeve) ^ box(SAD_X0, BIG, -BIG, BIG, -BIG, BIG)) + wrap + collar
+    if SPLIT == "2h":
+        # root split at x = SPLIT_2H["shark"]: flat flange on the upper piece's
+        # bed face, 45-deg stepped flange under the lower piece's top face
+        xs_ = SPLIT_2H["shark"]
+        rows_s = sharklet_rows()[0]
+        n_ = (rows_s.shape[1] + 1) // 2
+        U_ = [n_ - 1 - k for k in range(n_)]
+        L_ = [n_ - 1] + [n_ - 1 + k for k in range(1, n_)]
+
+        def s_in(t):
+            m = skin.inner_from_rows(rows_s, U_, L_, float(t))
+            return m if m is not None else Manifold()
+        fl = [(root_o - s_in(FLANGE)) ^ box(xs_, xs_ + PRO["BED_FL"], -BIG, BIG, -BIG, BIG)]
+        for k, t in enumerate(np.arange(FLANGE, 1.19, -0.4)):
+            fl.append((root_o - s_in(t)) ^ box(xs_ - (k + 1) * 0.4, xs_ - k * 0.4, -BIG, BIG, -BIG, BIG))
+        root = root + union(fl)
     root = root - el_clear - teardrop_cyl(tA - t_in * tdir, tA + 3 * tdir, r_t, -dn_r) \
         - cyl(B - 2 * d, B + 10 * d, TUBE_D / 2 + TUBE_CLR + HOLE, 24)
     # --- blade (printed standing on the split face, spine up): solid, thin
@@ -877,6 +952,17 @@ def motor_plate(kind):
 
 # ================================================================== modules
 def module_defs():
+    if SPLIT == "2h":
+        Y = g.Y_JOINT
+        d = {}
+        for i, (a, b_, bed, up) in enumerate(split_segments(SPLIT_2H["centre"], centre_rule), 1):
+            lo, hi = max(a, 0.0), min(b_, 600.0)
+            d[f"C{i:02d}_x{lo:03.0f}-{hi:03.0f}"] = (a, b_, -Y, Y, "x", bed, up)
+        for i, (a, b_, bed, up) in enumerate(split_segments(SPLIT_2H["outer"], outer_rule), 1):
+            lo, hi = max(a, 0.0), min(b_, 620.0)
+            d[f"R{i:02d}_x{lo:03.0f}-{hi:03.0f}"] = (a, b_, Y, BIG, "x", bed, up)
+            d[f"L{i:02d}_x{lo:03.0f}-{hi:03.0f}"] = (a, b_, -BIG, -Y, "x", bed, up)
+        return d
     X1, X2, X3 = g.X_CUTS
     XO = OUTER_CUT_X
     Y = g.Y_JOINT
@@ -967,7 +1053,11 @@ if __name__ == "__main__":
 
     parts_ac = {}     # aircraft-frame parts (for preview/mass)
     parts_pr = {}     # print-frame parts
+    info = {}
     for name, (x0, x1, y0, y1, ax, val, up) in module_defs().items():
+        side_ = "front" if abs(val - x0) < 1e-6 or (x0 < -100 and up > 0) else "rear"
+        info[name] = dict(label=name.replace("_", " "), stands=(
+            "lens face (nose down)" if x0 < -100 and up > 0 else f"{side_} face x{val:.0f}"))
         mm = frame ^ box(x0, x1, y0, y1, -BIG, BIG)
         parts_ac[name] = mm
         parts_pr[name] = to_print(mm, ax, val, up)
@@ -984,11 +1074,27 @@ if __name__ == "__main__":
     tn_, P0_ = np.array(tn_), np.array(P0_)
     for sy, rt, bl in sharklets:
         side = "R" if sy > 0 else "L"
-        parts_ac["S_sharklet_root_" + side] = rt
-        parts_pr["S_sharklet_root_" + side] = to_print(rt, "x", SAD_X0, +1)
+        if SPLIT == "2h":
+            xs_ = SPLIT_2H["shark"]
+            lo_ = rt ^ box(-BIG, xs_, -BIG, BIG, -BIG, BIG)
+            hi_ = rt ^ box(xs_, BIG, -BIG, BIG, -BIG, BIG)
+            parts_ac["S1_sharklet_root_lower_" + side] = lo_
+            parts_pr["S1_sharklet_root_lower_" + side] = to_print(lo_, "x", SAD_X0, +1)
+            parts_ac["S2_sharklet_root_upper_" + side] = hi_
+            parts_pr["S2_sharklet_root_upper_" + side] = to_print(hi_, "x", xs_, +1)
+        else:
+            parts_ac["S_sharklet_root_" + side] = rt
+            parts_pr["S_sharklet_root_" + side] = to_print(rt, "x", SAD_X0, +1)
         parts_ac["T_sharklet_blade_" + side] = bl
         mt = np.array([1, sy, 1.0])
         parts_pr["T_sharklet_blade_" + side] = blade_to_print(bl, tn_ * mt, P0_ * mt)
+    if SPLIT == "2h":
+        for side in ("R", "L"):
+            info["S1_sharklet_root_lower_" + side] = dict(label=f"Sharklet root lower {side}", stands="front face x425")
+            info["S2_sharklet_root_upper_" + side] = dict(label=f"Sharklet root upper {side}",
+                                                          stands=f"front face x{SPLIT_2H['shark']:.0f}")
+        with open(os.path.join(OUT_DIR, "parts_info.json"), "w") as fh:
+            json.dump(info, fh, indent=1)
     with open(os.path.join(OUT_DIR, "tubes.json"), "w") as fh:
         json.dump(rep, fh, default=float)
     for kind in ("M3_16x16_16x19", "M2_12x12_16x16"):

@@ -224,3 +224,61 @@ Wing FCs vary in size and mounting holes. If yours doesn't match the deck, tell 
 - **Launch:** use ANGLE mode with auto launch (or a firm overhand throw at 60–70 % throttle, nose 10° up). Expect a stall around 13 m/s at 1.1 kg.
 - **Autotune:** run it in the first calm flight.
 - **Landing:** belly-land with the motors stopped (enable motor stop). The props sweep below the belly.
+
+---
+
+## 6. 2-hour ABS/ASA print set (`abs_asa_2h/`)
+
+This is the same aircraft cut into short pieces, so **every print job takes 2 hours or less** on a Prusa MK3/MK3S (ASA profile, 0.2 mm layers). **Every joint has a glue flange on both faces**, so each piece glues to the pieces on both sides of it.
+
+### What's different from the 7.5 h set
+
+| | 7.5 h ABS/ASA set | 2 h ABS/ASA set |
+|---|---|---|
+| Centre body | 7 pieces | 32 pieces, `C01`–`C32` (cut at x = 63, 92, 117 … 530 mm) |
+| Each outer panel | 2 pieces | 8 pieces, `R01`–`R08` / `L01`–`L08` (cut at x = 338, 374, 401, 425, 445, 467, 493 mm) |
+| Sharklet root | 1 piece per side | 2 per side: `S1` lower and `S2` upper (cut at x = 500 mm) |
+| Longest single print | 6.7 h | **1 h 58 min** (job 01) |
+| Print jobs | 11 | 58 (`print_jobs/abs_asa_2h/`) |
+| Total print time | 71 h | 92 h |
+| Filament (incl. brims) | 135 m / 349 g | 206 m / 530 g |
+| Printed airframe | 347 g | 430 g (+83 g: the second flange on 46 joints) |
+
+### The joint flanges
+- Each cut has two flanges, one on each face, of matching size: 520–1,940 mm² of glue area per face, against 60–240 mm² for the bare skin edge.
+- **The face a piece stands on** has a flat 2 mm × 4 mm flange that prints directly on the bed.
+- **The top face** has a 45° stepped flange (0.4 mm steps). It grows out of the skin at 45°, so it needs **no support**.
+- Under the hatch opening (x 92–360 mm) the flanges stop at the hatch ledge, so the battery window stays open.
+- The y = ±110 mm wing-root joint already has rings on both faces, as before. The sharklet blade glues with its solid root face (≈ 910 mm²) to the root's end ring (≈ 625 mm²), plus the 3 mm tube.
+- Support check (`abs_asa_2h/printcheck_report.txt`): no piece needs support. The worst overhangs are a few 1–2 mm bridges inside C12/C13, which print cleanly.
+
+### Printing
+- Each piece stands on one cut face: C01–C12 on their rear face, C13–C32 on their front face, R/L01–04 on their rear face, R/L05–08 on their front face. The pieces are mostly short rings (11–29 mm tall); the plate sheets show each one.
+- Jobs are sorted longest first. Open `print_jobs/abs_asa_2h/job_NN.3mf` in PrusaSlicer with `prusaslicer_abs_asa_2h.ini`, or use the ready-sliced `job_NN.gcode` files in `sr72_abs_asa_2h_print_order.zip` (G-code is not stored on GitHub).
+- Use the brim as given (3 mm on short rings, 8 mm on tall parts). Short rings in ASA warp at the corners without it.
+- Sand each flange flat on 240-grit paper taped to glass before gluing.
+
+### Assembly changes (follow section 3, with these differences)
+1. **Centre body: glue in strict order, C01 → C32.** Glue on a flat surface against a straight edge, and check the joint every 3–4 pieces from above and from the side: 31 joints can add up to a visible bow. Glue sub-assemblies of 4–5 pieces, then join those.
+   - ABS/ASA solvent welding (acetone) works well on these flanges. Clamp each joint lightly for 2 minutes.
+2. **Nose ballast.** The ballast compartment (x 43–97 mm, open on top) now spans C01–C03. Pour lead shot + epoxy into it through the hatch opening once C01–C04 are glued.
+3. **Battery strap.** The strap runs through **tunnels at x = 110 mm (C03) and x = 190 mm (C07)**, cut through the rails and flanges under the battery floor. Thread it before gluing on C08.
+4. **VTX.** Mount it on its deck (x ≈ 247 mm, C10/C11) before you glue C12 on. It's also reachable through the hatch afterwards.
+5. **Magnets.** The hull bosses are at **x = 104.5, 265, 278 and 320.5 mm** (y = ±26.5 mm), so none lies on a joint.
+6. **VTX antenna** exits at x = 474 mm (C28) on the top centreline.
+7. **Main spars.** As in section 3: epoxy each 6 mm tube into the centre body through its y = ±110 mm face. Inside, the bore runs through C13–C19 (x 280–351 mm). Glue each outer panel (R01 → R08) into one piece first, then slide it over the spar.
+8. **Outer panels.** Glue R01 → R08 and L01 → L08 in order on a flat surface, threading the servo extension through each piece as you go. **Sharklets:** glue S1 + S2 at x = 500 mm, then the blade, as in section 3.
+
+### Balance with the 2 h set
+The 83 g of extra flanges sit at x ≈ 369 mm, behind the CG, so the 2 h aircraft is more tail-heavy:
+
+| Pack (centre at x = 146 mm) | CG | Static margin | AUW | Nose ballast for 8 % margin |
+|---|---|---|---|---|
+| 4S 6000 (600 g) | 264.6 mm | 8.3 % | 1.28 kg | none |
+| 4S 5000 (520 g) | 272.5 mm | 6.1 % | 1.20 kg | **≈ 45 g** |
+| 4S 4500 (470 g) | 278.0 mm | 4.6 % | 1.15 kg | ≈ 75 g |
+| 4S 4000 (430 g) | 282.7 mm | 3.3 % | 1.11 kg | ≈ 100 g, not recommended |
+
+- With a 4S 5000, put about **45 g of lead shot + epoxy** in the nose compartment. That brings the CG to 261–264 mm.
+- Or fly a heavier pack, up to 150 × 48 × 36 mm.
+- Always check the balance on your fingertips (section 3, step 15).

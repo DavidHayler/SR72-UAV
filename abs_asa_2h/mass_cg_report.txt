@@ -1,0 +1,76 @@
+Printed parts (aircraft frame):
+  C01_x000-063                   11.1 cm3 printed  ( 13.7 g PLA)  x_cg   36.0
+  C02_x063-092                    6.6 cm3 printed  (  8.2 g PLA)  x_cg   77.4
+  C03_x092-117                    5.7 cm3 printed  (  7.1 g PLA)  x_cg  104.1
+  C04_x117-141                    6.1 cm3 printed  (  7.5 g PLA)  x_cg  129.8
+  C05_x141-162                    6.1 cm3 printed  (  7.5 g PLA)  x_cg  151.9
+  C06_x162-182                    6.4 cm3 printed  (  7.9 g PLA)  x_cg  172.1
+  C07_x182-200                    6.3 cm3 printed  (  7.9 g PLA)  x_cg  191.2
+  C08_x200-216                    6.2 cm3 printed  (  7.7 g PLA)  x_cg  208.3
+  C09_x216-231                    6.8 cm3 printed  (  8.4 g PLA)  x_cg  224.0
+  C10_x231-245                    7.7 cm3 printed  (  9.5 g PLA)  x_cg  238.2
+  C11_x245-258                    7.4 cm3 printed  (  9.2 g PLA)  x_cg  251.6
+  C12_x258-272                    7.7 cm3 printed  (  9.5 g PLA)  x_cg  265.0
+  C13_x272-284                    6.9 cm3 printed  (  8.5 g PLA)  x_cg  278.1
+  C14_x284-294                    7.4 cm3 printed  (  9.1 g PLA)  x_cg  289.0
+  C15_x294-305                    7.9 cm3 printed  (  9.8 g PLA)  x_cg  299.4
+  C16_x305-315                    7.2 cm3 printed  (  8.9 g PLA)  x_cg  310.0
+  C17_x315-326                    8.0 cm3 printed  (  9.9 g PLA)  x_cg  320.4
+  C18_x326-338                    8.3 cm3 printed  ( 10.2 g PLA)  x_cg  332.0
+  C19_x338-351                    7.7 cm3 printed  (  9.6 g PLA)  x_cg  344.3
+  C20_x351-363                    7.3 cm3 printed  (  9.0 g PLA)  x_cg  356.9
+  C21_x363-376                    7.2 cm3 printed  (  9.0 g PLA)  x_cg  369.4
+  C22_x376-389                    7.2 cm3 printed  (  9.0 g PLA)  x_cg  382.4
+  C23_x389-403                    7.7 cm3 printed  (  9.5 g PLA)  x_cg  395.9
+  C24_x403-418                    7.7 cm3 printed  (  9.5 g PLA)  x_cg  410.3
+  C25_x418-433                    6.9 cm3 printed  (  8.6 g PLA)  x_cg  425.4
+  C26_x433-449                    7.2 cm3 printed  (  9.0 g PLA)  x_cg  440.9
+  C27_x449-466                    7.9 cm3 printed  (  9.9 g PLA)  x_cg  457.4
+  C28_x466-482                    7.7 cm3 printed  (  9.6 g PLA)  x_cg  473.9
+  C29_x482-498                    7.9 cm3 printed  (  9.7 g PLA)  x_cg  489.9
+  C30_x498-514                    7.2 cm3 printed  (  8.9 g PLA)  x_cg  505.7
+  C31_x514-530                    6.6 cm3 printed  (  8.2 g PLA)  x_cg  521.7
+  C32_x530-600                   10.2 cm3 printed  ( 12.6 g PLA)  x_cg  540.9
+  E_elevon_L                      6.3 cm3 printed  (  7.8 g PLA)  x_cg  519.8
+  E_elevon_R                      6.3 cm3 printed  (  7.8 g PLA)  x_cg  519.8
+  H1_hatch_front                  7.2 cm3 printed  (  8.9 g PLA)  x_cg  178.2
+  H2_hatch_rear                   2.8 cm3 printed  (  3.4 g PLA)  x_cg  308.3
+  L01_x000-338                    5.1 cm3 printed  (  6.3 g PLA)  x_cg  307.7
+  L02_x338-374                    6.0 cm3 printed  (  7.4 g PLA)  x_cg  358.5
+  L03_x374-401                    6.7 cm3 printed  (  8.3 g PLA)  x_cg  388.4
+  L04_x401-425                    7.9 cm3 printed  (  9.8 g PLA)  x_cg  414.1
+  L05_x425-445                    7.3 cm3 printed  (  9.0 g PLA)  x_cg  434.9
+  L06_x445-467                    7.3 cm3 printed  (  9.0 g PLA)  x_cg  455.8
+  L07_x467-493                    6.4 cm3 printed  (  7.9 g PLA)  x_cg  479.2
+  L08_x493-620                    6.3 cm3 printed  (  7.8 g PLA)  x_cg  514.5
+  M_motor_plate_L                 1.2 cm3 printed  (  1.5 g PLA)  x_cg  550.1
+  M_motor_plate_R                 1.2 cm3 printed  (  1.5 g PLA)  x_cg  550.1
+  R01_x000-338                    5.1 cm3 printed  (  6.3 g PLA)  x_cg  307.7
+  R02_x338-374                    6.0 cm3 printed  (  7.4 g PLA)  x_cg  358.5
+  R03_x374-401                    6.7 cm3 printed  (  8.3 g PLA)  x_cg  388.4
+  R04_x401-425                    7.9 cm3 printed  (  9.8 g PLA)  x_cg  414.1
+  R05_x425-445                    7.3 cm3 printed  (  9.0 g PLA)  x_cg  434.9
+  R06_x445-467                    7.3 cm3 printed  (  9.0 g PLA)  x_cg  455.8
+  R07_x467-493                    6.4 cm3 printed  (  7.9 g PLA)  x_cg  479.2
+  R08_x493-620                    6.3 cm3 printed  (  7.8 g PLA)  x_cg  514.5
+  S1_sharklet_root_lower_L        5.7 cm3 printed  (  7.0 g PLA)  x_cg  468.0
+  S1_sharklet_root_lower_R        5.7 cm3 printed  (  7.0 g PLA)  x_cg  468.0
+  S2_sharklet_root_upper_L        5.3 cm3 printed  (  6.6 g PLA)  x_cg  536.6
+  S2_sharklet_root_upper_R        5.3 cm3 printed  (  6.6 g PLA)  x_cg  536.6
+  T_sharklet_blade_L              8.7 cm3 printed  ( 10.7 g PLA)  x_cg  531.3
+  T_sharklet_blade_R              8.7 cm3 printed  ( 10.7 g PLA)  x_cg  531.3
+
+=== PLA: printed airframe 503 g (CG x=369 mm), components 249 g
+  battery 250 g -> centre it at x =   -63 mm  | AUW 1002 g  wing loading   67 g/dm2
+  battery 330 g -> centre it at x =    15 mm  | AUW 1082 g  wing loading   73 g/dm2
+  battery 450 g -> centre it at x =    81 mm  | AUW 1202 g  wing loading   81 g/dm2
+
+=== LW-PLA (foamed): printed airframe 252 g (CG x=369 mm), components 249 g
+  battery 250 g -> centre it at x =    45 mm  | AUW  751 g  wing loading   50 g/dm2
+  battery 330 g -> centre it at x =    97 mm  | AUW  831 g  wing loading   56 g/dm2
+  battery 450 g -> centre it at x =   141 mm  | AUW  951 g  wing loading   64 g/dm2
+
+=== ABS/ASA: printed airframe 430 g (CG x=369 mm), components 249 g
+  battery 250 g -> centre it at x =   -32 mm  | AUW  929 g  wing loading   62 g/dm2
+  battery 330 g -> centre it at x =    39 mm  | AUW 1009 g  wing loading   68 g/dm2
+  battery 450 g -> centre it at x =    98 mm  | AUW 1129 g  wing loading   76 g/dm2

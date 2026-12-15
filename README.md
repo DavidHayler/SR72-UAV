@@ -13,6 +13,7 @@ Length 607 mm · wing span 450 mm (517 mm over the sharklets) · body height 70 
 |---|---|
 | `stl/` | **Print-ready STLs for LW-PLA**, already oriented: bed face at z = 0, footprint rotated to fit the MK3 bed |
 | `abs_asa/stl/` | **Print-ready STLs for ABS/ASA hybrid** (see the ABS/ASA section), with their own reports |
+| `abs_asa_2h/stl/` | **ABS/ASA 2-hour set**: 60 pieces, every print job ≤ 2 h on the MK3, a glue flange on both faces of every joint (BUILD_GUIDE section 6; jobs in `print_jobs/abs_asa_2h/`). Build: `SR72_MATERIAL=abs SR72_SPLIT=2h SR72_OUT=abs_asa_2h python3 build.py`, then `python3 layout.py abs2h` and `python3 slice_jobs.py abs_asa_2h` |
 | `print_jobs/` | **Bed layouts per print job**: placed 3MF/STL per plate + printable A4 layout sheets |
 | `assembly/`, `abs_asa/assembly/` | Same parts in aircraft coordinates (x aft from the nose tip, y right, z up) |
 | `geom.py` | All dimensions: planform, airfoils, thickness, washout, blended pods, module cuts |

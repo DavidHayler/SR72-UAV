@@ -9,6 +9,7 @@ Profiles come from the PrusaResearch vendor bundle that ships with PrusaSlicer
 import configparser
 import glob
 import os
+import sys
 import re
 import subprocess
 
@@ -36,6 +37,9 @@ SETS = {
         temperature="240", first_layer_temperature="240", extrusion_multiplier="0.5",
         filament_settings_id="LW-PLA (Generic PLA base, foaming)")),
 }
+
+
+SETS["abs_asa_2h"] = SETS["abs_asa"]      # 2-hour split: same ASA profile
 
 
 def load_vendor():
@@ -98,7 +102,9 @@ def to_hours(s):
 def main():
     cp = load_vendor()
     lines = []
-    for set_key in ("abs_asa", "lwpla"):
+    want = [a for a in sys.argv[1:] if a in SETS] or ["abs_asa", "lwpla"]
+    report = "slicing_report.txt" if want == ["abs_asa", "lwpla"] else f"slicing_report_{'_'.join(want)}.txt"
+    for set_key in want:
         jdir = os.path.join(HERE, "print_jobs", set_key)
         cfg_path = os.path.join(jdir, f"prusaslicer_{set_key}.ini")
         write_config(cp, set_key, cfg_path)
@@ -123,7 +129,7 @@ def main():
         lines.append("")
     rep = "\n".join(lines)
     print(rep)
-    open(os.path.join(HERE, "print_jobs", "slicing_report.txt"), "w").write(rep + "\n")
+    open(os.path.join(HERE, "print_jobs", report), "w").write(rep + "\n")
 
 
 if __name__ == "__main__":
