@@ -1,0 +1,6 @@
+# large or regenerable outputs (GitHub rejects files > 100 MB)
+*.zip
+*.gcode
+__pycache__/
+viewer/local.html
+viewer/three.min.js

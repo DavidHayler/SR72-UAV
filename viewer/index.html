@@ -1,0 +1,405 @@
+<title>SR-72 Lifting-Body UAV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: engineering datasheet — spec strip, 3-D model with a control rail, then dense reference tables. */
+:root {
+  --paper: #eef1f4;
+  --panel: #ffffff;
+  --ink: #17212c;
+  --muted: #5b6876;
+  --rule: #cfd6de;
+  --accent: #2157c4;
+  --cg: #d9822b;
+  --np: #2157c4;
+  --ok: #2b8a4b;
+  --scene: #dfe5eb;
+  --f-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161d; --panel: #18212b; --ink: #dde4ec; --muted: #93a1b0; --rule: #2a3643;
+    --accent: #79a2ff; --cg: #f0a04b; --np: #79a2ff; --ok: #5cc27e; --scene: #141c25; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161d; --panel: #18212b; --ink: #dde4ec; --muted: #93a1b0; --rule: #2a3643;
+  --accent: #79a2ff; --cg: #f0a04b; --np: #79a2ff; --ok: #5cc27e; --scene: #141c25; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: grid; gap: 10px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 6vw, 54px); line-height: 1; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 26px; margin: 0 0 10px; letter-spacing: .02em; text-wrap: balance; }
+p { margin: 0; max-width: 70ch; }
+.lede { color: var(--muted); }
+.spec { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.spec div { padding: 8px 18px 8px 0; margin-right: 18px; display: grid; }
+.spec b { font-family: var(--f-mono); font-weight: 500; font-size: 17px; font-variant-numeric: tabular-nums; }
+.spec span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+#view { position: relative; min-height: 460px; background: var(--scene); }
+#view canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#view canvas:active { cursor: grabbing; }
+#hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-mono); color: var(--muted); }
+.rail { border-left: 1px solid var(--rule); padding: 14px; display: grid; gap: 16px; align-content: start; }
+.rail h3 { font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: 500 13px var(--f-text); color: var(--ink); background: transparent; border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.tog { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.legend { display: grid; gap: 4px; font-size: 13px; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: -1px; }
+.marks { font-family: var(--f-mono); font-size: 12px; display: grid; gap: 2px; }
+.marks .cg { color: var(--cg); } .marks .np { color: var(--np); }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+section { min-width: 0; }
+.tbl { overflow-x: auto; border-top: 2px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-mono); font-weight: 500; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td code, p code, li code { font-family: var(--f-mono); font-size: 12.5px; }
+.pill { font-family: var(--f-mono); font-size: 11px; padding: 1px 6px; border: 1px solid var(--ok); color: var(--ok); white-space: nowrap; }
+ol, ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+.note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.callout { border-left: 3px solid var(--cg); padding: 8px 12px; background: var(--panel); }
+.jobs { display: grid; gap: 12px; }
+.jobgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.job { margin: 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.job figcaption { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.job figcaption .n, .joblist .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.job svg { width: 100%; height: auto; display: block; }
+.job .bed { fill: var(--panel); stroke: var(--ink); stroke-width: 0.8; }
+.job .grid { stroke: var(--rule); stroke-width: 0.4; }
+.job .outline { fill: var(--accent); fill-opacity: 0.22; stroke: var(--accent); stroke-width: 0.5; }
+.job .contact { fill: var(--accent); stroke: none; }
+.job .tag { fill: var(--panel); stroke: var(--cg); stroke-width: 0.8; }
+.job .tagt { fill: var(--cg); font: 600 9px var(--f-mono); text-anchor: middle; }
+.joblist { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 2px; font-size: 13px; }
+.joblist b { display: inline-block; min-width: 1.4em; color: var(--cg); font-family: var(--f-mono); }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; }
+  .rail { border-left: 0; border-top: 1px solid var(--rule); }
+  #view { min-height: 340px; }
+  .cols { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Prusa MK3 · ABS/ASA hybrid · glued modules · no supports</div>
+    <h1>SR-72 Lifting-Body FPV UAV</h1>
+    <p class="lede">Twin-pusher blended-wing FPV aircraft in 18 printed parts, shown in its ABS/ASA hybrid layout. The motor pods are part of the skin and flow into the centre body, A350-style sharklets curve up and back to a rounded point, and there is no tail spike. Thin skins carry a geodesic rib lattice, and 3 mm carbon tubes stiffen the wing and sharklets. A 4S 5000 mAh pack balances with no ballast.</p>
+    <div class="spec">
+      <div><b>607 mm</b><span>Length</span></div>
+      <div><b>450 / 517 mm</b><span>Span · wing / over sharklets</span></div>
+      <div><b>70 / 90 mm</b><span>Height · body / to sharklet tips</span></div>
+      <div><b>14.9 dm²</b><span>Wing area</span></div>
+      <div><b>MH78 → S5010</b><span>Airfoils</span></div>
+      <div><b>261 mm</b><span>CG from nose</span></div>
+      <div><b>1.11 kg</b><span>AUW · ABS/ASA · 4S 5000</span></div>
+      <div><b>≈ 190 km/h</b><span>Top speed · 4S · 5.1×4.6</span></div>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div id="view"><div id="loading">Loading model…</div><div id="hint">drag to orbit · shift-drag or two fingers to pan · scroll or pinch to zoom</div></div>
+    <div class="rail">
+      <div>
+        <h3>View</h3>
+        <div class="btns" id="views">
+          <button type="button" data-v="iso" aria-pressed="true">3/4</button>
+          <button type="button" data-v="top">Top</button>
+          <button type="button" data-v="side">Side</button>
+          <button type="button" data-v="front">Front</button>
+        </div>
+      </div>
+      <div>
+        <h3>Explode modules</h3>
+        <input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Explode modules">
+      </div>
+      <div class="legend" id="toggles">
+        <h3>Show</h3>
+        <label class="tog"><input type="checkbox" id="t-air" checked> Airframe modules</label>
+        <label class="tog"><input type="checkbox" id="t-hatch" checked> Hatch</label>
+        <label class="tog"><input type="checkbox" id="t-xray"> X-ray skin</label>
+        <label class="tog"><input type="checkbox" id="t-comp" checked> Electronics</label>
+        <label class="tog"><input type="checkbox" id="t-mark" checked> CG / NP markers</label>
+      </div>
+      <div class="legend">
+        <h3>Key</h3>
+        <div><i style="background:#3d4654"></i>Centre body C1–C4</div>
+        <div><i style="background:#4a5566"></i>Outer wing panels</div>
+        <div><i style="background:#c0392b"></i>Elevons</div>
+        <div><i style="background:#2f80ed"></i>Hatch (magnetic)</div>
+        <div><i style="background:#e0a030"></i>Motor plates</div>
+        <div><i style="background:#4f5b6b"></i>Sharklets</div>
+        <div><i style="background:#111111"></i>Carbon tubes 6 mm · 3 mm</div>
+        <div><i style="background:#1f6fd1"></i>Battery · <i style="background:#d64545;margin-left:6px"></i>VTX</div>
+        <div><i style="background:#2fa84f"></i>FC · <i style="background:#e6b91e;margin-left:6px"></i>ESCs</div>
+      </div>
+      <div class="marks">
+        <span class="cg">● CG target 261 mm</span>
+        <span class="np">○ Neutral point 295 mm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <section>
+      <h2>Printed parts</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Part</th><th>Bed face</th><th>Size on bed (mm)</th><th>Support</th></tr></thead>
+        <tbody>
+          <tr><td>C1 nose / camera</td><td>Flat lens face, nose down</td><td class="n">84 × 71 × 80</td><td><span class="pill">none</span></td></tr>
+          <tr><td>C2 battery bay</td><td>Rear glue face (x 272)</td><td class="n">185 × 156 × 180</td><td><span class="pill">none</span></td></tr>
+          <tr><td>C3 avionics bay</td><td>Front glue face (x 272)</td><td class="n">192 × 159 × 180</td><td><span class="pill">none</span></td></tr>
+          <tr><td>C4 tail + motor pods</td><td>Front glue face (x 452)</td><td class="n">180 × 151 × 96</td><td><span class="pill">none</span></td></tr>
+          <tr><td>R1 / L1 outer front</td><td>Rear glue face (x 425)</td><td class="n">104 × 87 × 180</td><td><span class="pill">none</span></td></tr>
+          <tr><td>R2 / L2 outer rear</td><td>Front glue face (x 425)</td><td class="n">103 × 86 × 165</td><td><span class="pill">none</span></td></tr>
+          <tr><td>Elevons ×2</td><td>Inboard end</td><td class="n">81 × 68 × 96</td><td><span class="pill">none</span></td></tr>
+          <tr><td>Hatch front / rear</td><td>Split face (x 272)</td><td class="n">55 × 45 × 202 · 52 × 44 × 88</td><td><span class="pill">none</span></td></tr>
+          <tr><td>Sharklet roots ×2</td><td>Front face (x 425)</td><td class="n">42 × 35 × 166</td><td><span class="pill">none</span></td></tr>
+          <tr><td>Sharklet blades ×2</td><td>Split face, span up</td><td class="n">113 × 94 × 50</td><td><span class="pill">none</span></td></tr>
+          <tr><td>Motor plates ×2</td><td>Motor face</td><td class="n">Ø39 × 4</td><td><span class="pill">none</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Checked by slicing every part at 0.2 mm and flagging any layer area not held by the layer below within 45°. Nothing anywhere spans more than 2 mm. The servo pockets are parallelograms whose end walls run parallel to the swept spars, so they need no bridge.</p>
+      <p class="note">ABS/ASA set: 0.45 mm skins (1 perimeter), 0.6 mm lattice ribs, 4 mm glue flanges, +0.1 mm hole clearance for shrink. Print in an enclosure (35–45 °C) with 0.5–0.7 % shrinkage compensation and an 8–10 mm brim. Glue with acetone or CA, and use epoxy at the spars.</p>
+    </section>
+
+    <section>
+      <h2>Balance</h2>
+      <p>Pusher motors sit 300 mm behind the CG, and solid ABS/ASA is heavier than foamed LW-PLA. So the battery slides 26 mm further forward, under the nose skin. The VTX sits on a deck behind it and the ESCs either side of it.</p>
+      <div class="tbl" style="margin-top:12px"><table>
+        <thead><tr><th>Airframe</th><th>Battery</th><th>Pack centre</th><th>CG · static margin</th><th>AUW</th></tr></thead>
+        <tbody id="cgtable"></tbody>
+      </table></div>
+      <p class="note">Pack centre is measured from the nose tip; 146 mm is the pack pushed fully forward on the tray. Target CG is 261 mm (9 % static margin). Anything from 255 to 272 mm is flyable. Check by balancing on fingertips under the wing at y = ±60 mm. A 4S 4000 pack needs about 40 g of lead shot in epoxy in the nose ballast compartment (capacity about 60 g).</p>
+      <p class="callout note" style="margin-top:10px">With the VTX behind the battery, the camera-to-VTX cable must be about 230 mm long. The stock short Walksnail cable will not reach.</p>
+    </section>
+
+    <section>
+      <h2>Aerodynamics</h2>
+      <ul>
+        <li><b>Centre body:</b> MH78 reflexed root section at 11.5 % thickness (positive Cm0 holds trim on the large body).</li>
+        <li><b>Outer wing:</b> S5010 at 9.8 %. It gave the best L/D of twelve flying-wing sections in a NeuralFoil comparison at Re 150k–300k.</li>
+        <li>Spanwise blend from y 60 to 120 mm, 3° linear washout outboard of the panel joint.</li>
+        <li>Vortex-lattice: neutral point 295 mm, MAC 374 mm, CL<sub>α</sub> 1.8 /rad. Trimmed CL 0.19 with elevons neutral at a 9 % static margin.</li>
+        <li>Cruise about 25 m/s and stall about 13 m/s at 1.09 kg (74 g/dm²). Printed trailing edge 0.8 mm.</li>
+        <li><b>Top speed</b> is about 186–197 km/h with 2207 2450KV motors on 4S and 5.1×4.6 tri-blade props. The limit is prop pitch speed, not drag: thrust fades out near 62 m/s. Two-blade 5×5.5 props give about 205–220 km/h on the same motors. 6S at 1950KV with 5×5.5 props gives about 235–255 km/h, which needs stiffer elevons and metal-gear servos.</li>
+        <li>Lens sits flush in a truncated nose. There is no external camera pod.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Structure</h2>
+      <ul>
+        <li><b>Geodesic skin lattice:</b> diagonal 0.6 mm ribs, 2.5 mm deep at a 36 mm pitch, line the inside of every skin, like the trabecular struts inside a bird's wing bone. Ribs run at ±35° to the chord, which is the print axis, so none overhangs more than 35°.</li>
+        <li>Compared with a plain 0.6 mm skin, the 0.45 mm ribbed skin is 25 g lighter overall. Panel bending stiffness is 1.8–5.7× higher and the local buckling load about 5.5× higher. Skin shear (torsion) stiffness is about 17 % lower, and the carbon spars carry the main loads.</li>
+        <li><b>Truss spar webs:</b> diamond lightening holes elongated along the spar axis, so every roof stays at or below 45°.</li>
+        <li><b>3 mm carbon tubes:</b> a rear spar each side, from the centre body out through the tip into a socket in the sharklet root, plus an 80 mm tube in each sharklet that crosses the root/blade joint.</li>
+        <li><b>Blended motor pods:</b> compact 35 mm pods, just over a 2207 bell, are part of the skin surface. Each rises out of the wing from 400 mm aft of the nose, and a 38 mm inboard fillet runs into the centre body. The fillet narrows toward the trailing edge, so only the motor-sized pod end is blunt. A solid 45° block closes each pod and doubles as the firewall.</li>
+        <li><b>Sharklets:</b> the wing-tip airfoil continues through a 24 mm-radius bend to an 80° cant. On the blade the leading-edge sweep grows from 55° to 75° while the trailing edge sweeps back to 42°, and the chord rounds off elliptically into a point at the rear top, like the A350. Two parts: the hollow root and bend prints chordwise, so the bend lies in every layer, and the solid blade prints standing on its root, so the curved-back tip is a supportable overhang of 42° or less.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Hardware</h2>
+      <ul>
+        <li>2 × carbon tube 6 mm OD × 250 mm (main spars, run C3 → outer panels)</li>
+        <li>2 × carbon tube 3 mm OD × 261 mm (rear spars) and 2 × 3 mm × 80 mm (sharklets)</li>
+        <li>2 × 2207 / 2306 motors, 5.1″ props (counter-rotating), 2 × 30–35 A ESC</li>
+        <li>Motor plates: M3 16×16 + 16×19, or M2 12×12 + 16×16. Each fixes to the firewall with 4 × M2 × 8 self-tapping screws.</li>
+        <li>Decks take 30.5 × 30.5 (M3), 25.5 × 25.5 and 20 × 20 (M2) stacks</li>
+        <li>8 × 5 × 2 mm disc magnets (hatch), 2 × 9 g servos (12 mm thick)</li>
+        <li>2 × M2 screws for the camera, 20 mm Velcro strap for the battery</li>
+        <li>Long Walksnail camera cable (≈230 mm) to reach the VTX behind the battery</li>
+        <li>Acetone (solvent weld) or medium CA for the flanges, 5-minute epoxy for spars and motor plates</li>
+      </ul>
+    </section>
+  </div>
+<!-- JOBS:START -->
+  <section class="jobs">
+    <h2>Print jobs</h2>
+    <p>The ABS/ASA set fits on 3 plates of the 250 × 210 mm MK3 bed, about 339 g in parts. Dark areas are first-layer contact, light areas the outline seen from above, and the bed's front edge is at the bottom of each drawing. Each plate has a ready-placed <code>job_NN.3mf</code> and a printable A4 sheet in <code>print_jobs/abs_asa/</code>.</p>
+    <div class="jobgrid">
+      <figure class="job">
+        <figcaption><b>Job 1</b><span class="n">ABS/ASA · tallest 202 mm · ≈ 182 g</span></figcaption>
+        <svg viewBox="-6 -6 262 222" role="img" aria-label="Bed layout for print job 1"><rect x="0" y="0" width="250" height="210" class="bed"/><line x1="50" y1="0" x2="50" y2="210" class="grid"/><line x1="100" y1="0" x2="100" y2="210" class="grid"/><line x1="150" y1="0" x2="150" y2="210" class="grid"/><line x1="200" y1="0" x2="200" y2="210" class="grid"/><line x1="0" y1="50" x2="250" y2="50" class="grid"/><line x1="0" y1="100" x2="250" y2="100" class="grid"/><line x1="0" y1="150" x2="250" y2="150" class="grid"/><line x1="0" y1="200" x2="250" y2="200" class="grid"/><path d="M178.4,205.9 L150.9,190.0 L121.8,169.3 L111.6,161.5 L112.3,160.6 L88.8,142.0 L65.0,123.7 L64.3,124.6 L58.4,119.9 L31.4,97.2 L24.1,90.3 L5.1,70.4 L23.4,46.9 L35.3,54.4 L62.9,70.3 L81.5,81.7 L102.4,95.3 L117.1,105.7 L130.8,117.5 L149.0,134.5 L164.3,149.5 L186.6,172.6 L196.8,182.4 L178.4,205.9 Z" class="outline" fill-rule="evenodd"/><path d="M193.3,186.9 L175.6,167.3 L159.6,150.4 L134.6,126.4 L124.7,117.5 L114.6,108.9 L103.8,101.1 L92.8,93.7 L63.4,75.3 L43.2,63.9 L19.9,51.4 L22.4,48.2 L46.7,61.2 L65.8,72.1 L94.9,90.3 L106.1,97.9 L117.1,105.7 L128.5,115.5 L140.7,126.6 L161.3,146.5 L170.3,155.8 L195.8,183.7 L193.3,186.9 Z M181.9,201.5 L173.8,200.0 L164.7,197.2 L157.3,193.8 L149.0,188.8 L129.6,175.0 L116.6,165.3 L111.6,161.5 L112.3,160.6 L88.8,142.0 L65.0,123.7 L64.3,124.5 L54.2,116.5 L28.8,94.8 L23.2,89.4 L18.3,83.7 L13.0,75.5 L8.5,66.1 L11.5,62.1 L13.3,67.0 L16.6,73.6 L19.6,78.6 L24.2,84.5 L31.3,91.7 L54.9,111.8 L117.7,161.1 L132.3,172.0 L151.4,185.6 L159.6,190.4 L167.0,193.7 L174.9,196.1 L181.6,197.4 L184.9,197.6 L181.9,201.5 Z" class="contact" fill-rule="evenodd"/><path d="M241.8,153.8 L241.2,158.2 L239.3,163.6 L237.6,166.9 L233.2,173.1 L233.4,174.2 L241.0,182.2 L229.4,191.5 L197.0,157.3 L156.3,109.2 L117.7,59.4 L91.0,20.5 L102.5,11.2 L108.8,20.3 L109.6,20.8 L116.8,17.6 L120.4,16.7 L126.1,15.9 L132.3,16.7 L136.7,18.9 L139.7,22.3 L142.5,27.7 L144.5,33.8 L145.7,40.6 L146.1,46.0 L145.8,52.1 L144.1,59.2 L141.9,64.4 L142.5,66.3 L168.7,99.2 L195.4,131.6 L197.0,132.6 L205.3,131.3 L212.1,131.6 L219.5,133.3 L227.5,136.4 L234.4,140.5 L238.9,144.6 L241.2,148.6 L241.8,153.8 Z M126.3,31.8 L124.8,33.0 L123.6,31.5 L125.0,30.3 L126.3,31.8 Z M225.5,157.4 L224.2,155.8 L225.7,154.6 L227.0,156.2 L225.5,157.4 Z" class="outline" fill-rule="evenodd"/><path d="M240.9,182.2 L237.8,184.7 L231.5,178.0 L231.5,176.6 L231.0,175.6 L230.2,175.3 L229.8,175.6 L230.0,174.0 L229.1,172.6 L230.2,163.7 L229.9,159.8 L228.5,156.1 L225.6,152.5 L220.2,147.2 L213.1,142.1 L206.7,139.2 L195.1,136.1 L192.8,134.7 L165.5,101.7 L140.3,70.0 L139.0,68.2 L138.0,65.7 L137.8,56.4 L137.0,51.1 L135.9,46.8 L134.0,42.0 L131.7,37.6 L129.5,34.0 L126.2,29.7 L123.5,27.4 L119.8,25.9 L116.6,25.3 L109.5,24.9 L106.2,23.4 L106.8,23.1 L106.5,22.2 L104.6,21.3 L99.3,13.8 L102.5,11.2 L108.8,20.3 L109.3,20.7 L110.8,21.1 L119.2,21.5 L122.8,22.5 L127.1,24.8 L130.3,28.0 L133.0,31.6 L136.1,36.8 L138.1,40.9 L139.9,45.8 L141.4,53.0 L141.9,64.9 L142.5,66.3 L168.6,99.2 L195.4,131.6 L196.7,132.5 L209.3,135.8 L215.3,138.6 L219.3,141.2 L223.0,144.0 L229.5,150.5 L231.3,152.7 L232.8,155.3 L234.2,160.0 L234.3,163.8 L233.0,172.5 L233.4,174.2 L240.9,182.2 Z M232.6,189.0 L229.5,191.5 L198.0,158.4 L168.5,124.0 L146.6,97.1 L118.6,60.6 L91.0,20.5 L94.1,18.0 L100.2,26.5 L120.9,57.0 L140.9,83.2 L159.4,106.7 L177.8,128.8 L199.0,153.5 L207.1,162.3 L225.6,181.3 L232.2,188.5 L232.6,189.0 Z M229.8,175.7 L229.8,176.0 L229.8,176.0 L229.8,175.7 Z" class="contact" fill-rule="evenodd"/><path d="M97.0,201.5 L47.7,165.7 L5.5,131.5 L10.2,124.6 L13.2,120.1 L14.2,118.6 L16.2,115.7 L32.7,127.7 L64.3,152.5 L62.7,154.9 L63.0,154.4 L83.8,168.4 L84.2,167.8 L108.0,185.2 L97.0,201.5 Z" class="outline" fill-rule="evenodd"/><path d="M97.0,201.5 L44.7,163.3 L31.6,152.6 L19.7,141.3 L13.9,134.7 L8.5,127.1 L9.2,126.1 L8.7,125.3 L16.2,115.7 L32.6,127.7 L64.3,152.5 L55.8,165.2 L76.5,179.2 L84.2,167.8 L108.0,185.2 L105.8,188.5 L98.6,183.4 L98.4,183.7 L99.6,185.4 L99.8,186.9 L99.5,187.5 L98.4,188.3 L97.6,188.4 L95.6,187.9 L92.0,193.2 L99.3,198.2 L97.0,201.5 Z" class="contact" fill-rule="evenodd"/><path d="M215.3,55.5 L221.0,58.3 L228.5,63.0 L235.0,67.8 L239.5,74.4 L243.9,82.1 L246.4,87.3 L247.3,91.1 L248.0,97.0 L247.9,102.4 L247.3,107.5 L245.6,114.3 L243.1,120.3 L240.0,125.4 L236.3,129.7 L232.7,131.9 L228.8,132.0 L224.8,131.1 L214.1,126.6 L202.9,119.6 L191.2,110.1 L183.8,100.5 L178.0,91.4 L173.6,82.4 L170.9,74.3 L170.5,69.6 L171.6,66.0 L174.5,63.0 L177.5,60.7 L184.6,56.9 L193.3,54.4 L200.8,53.6 L209.1,54.0 L215.3,55.5 Z M234.1,65.8 L235.7,67.1 L235.5,67.2 L234.1,65.8 Z" class="outline" fill-rule="evenodd"/><path d="M218.9,83.2 L218.8,88.1 L217.5,93.7 L215.5,98.3 L214.3,100.3 L211.2,103.9 L208.9,105.5 L206.3,106.1 L202.0,105.1 L198.1,103.3 L196.5,99.4 L195.7,95.1 L196.3,92.5 L198.0,90.3 L201.7,87.3 L203.7,86.2 L208.4,84.3 L214.1,83.2 L218.9,83.2 Z" class="contact" fill-rule="evenodd"/><path d="M56.2,200.3 L49.0,209.5 L38.2,204.3 L22.5,195.1 L12.9,185.5 L2.1,172.9 L9.4,163.7 L14.3,167.2 L15.2,168.3 L14.7,169.0 L15.5,169.6 L17.6,166.9 L30.6,181.2 L31.9,182.1 L34.0,179.4 L34.9,180.2 L32.8,182.9 L50.5,192.6 L51.1,193.0 L48.9,195.7 L49.8,196.4 L50.3,195.7 L51.6,196.4 L56.2,200.3 Z" class="outline" fill-rule="evenodd"/><path d="M32.4,182.5 L55.7,201.0 L55.4,201.4 L32.1,182.9 L8.5,164.7 L8.8,164.4 L32.4,182.5 Z" class="contact" fill-rule="evenodd"/><path d="M154.5,62.1 L157.4,59.3 L159.0,56.9 L160.3,54.3 L161.2,50.6 L161.2,47.0 L160.4,43.5 L158.9,40.4 L158.2,40.5 L157.2,38.7 L175.4,29.4 L176.3,31.3 L175.7,31.6 L177.7,38.3 L178.1,45.7 L177.0,52.9 L175.8,56.3 L173.4,61.1 L167.8,67.8 L161.9,72.0 L154.5,62.1 Z M151.6,29.8 L157.0,27.0 L158.9,30.5 L165.1,27.3 L163.2,23.8 L170.3,20.2 L175.0,28.7 L156.7,38.1 L151.6,29.8 Z" class="outline" fill-rule="evenodd"/><path d="M163.0,38.1 L162.0,36.3 L163.2,37.3 L175.5,31.0 L174.8,29.7 L175.3,29.4 L176.3,31.3 L175.7,31.6 L176.8,35.3 L177.4,39.7 L177.2,43.9 L176.4,46.2 L175.5,47.0 L173.5,46.4 L171.4,44.7 L164.3,38.1 L163.8,37.7 L163.0,38.1 Z M174.4,29.0 L172.0,24.5 L169.8,20.5 L170.3,20.2 L172.6,24.3 L175.0,28.7 L174.4,29.0 Z M160.9,36.1 L153.5,28.8 L154.1,28.5 L161.5,35.8 L160.9,36.1 Z" class="contact" fill-rule="evenodd"/><path d="M236.6,32.9 L216.6,28.6 L218.9,19.2 L226.7,20.8 L225.7,24.7 L232.6,26.1 L233.5,22.3 L239.4,23.5 L236.6,32.9 Z M245.0,55.6 L240.4,67.0 L233.7,64.5 L226.5,59.4 L222.9,55.4 L220.9,52.4 L217.9,45.8 L216.5,38.5 L216.6,31.5 L215.9,31.4 L216.4,29.3 L236.3,33.6 L235.9,35.6 L235.1,35.7 L234.5,39.1 L234.6,42.6 L235.6,46.2 L237.4,49.4 L239.3,51.7 L241.5,53.6 L245.0,55.6 Z" class="outline" fill-rule="evenodd"/><path d="M236.9,23.0 L237.4,23.1 L234.6,28.2 L232.1,32.1 L231.5,31.9 L236.9,23.0 Z M217.2,28.7 L216.6,28.6 L217.8,23.6 L218.9,19.2 L219.5,19.3 L217.2,28.7 Z M230.6,34.5 L229.7,34.3 L229.4,34.8 L224.2,43.1 L222.6,45.3 L220.9,46.4 L219.8,45.9 L218.4,43.8 L217.1,39.8 L216.5,35.4 L216.7,31.6 L216.0,31.4 L216.4,29.4 L217.0,29.5 L216.7,30.9 L230.1,33.8 L231.0,32.5 L230.6,34.5 Z" class="contact" fill-rule="evenodd"/><path d="M64.0,54.0 L60.6,53.8 L57.3,52.9 L54.2,51.4 L51.5,49.3 L49.2,46.7 L47.5,43.7 L46.4,40.4 L46.0,37.0 L46.2,33.6 L47.1,30.3 L48.6,27.2 L50.7,24.5 L53.3,22.3 L56.3,20.6 L59.6,19.5 L63.0,19.0 L66.4,19.2 L69.7,20.1 L72.8,21.7 L75.5,23.8 L77.7,26.3 L79.4,29.3 L80.5,32.6 L81.0,36.0 L80.8,39.4 L79.9,42.7 L78.3,45.8 L76.2,48.5 L73.7,50.8 L70.7,52.5 L67.4,53.6 L64.0,54.0 Z" class="outline" fill-rule="evenodd"/><path d="M57.3,52.9 L54.2,51.4 L51.5,49.3 L49.2,46.7 L47.5,43.7 L46.4,40.4 L46.0,37.0 L46.2,33.6 L47.1,30.3 L48.6,27.2 L50.7,24.5 L53.3,22.3 L56.3,20.6 L59.6,19.5 L63.0,19.0 L66.4,19.2 L69.7,20.1 L72.8,21.7 L75.5,23.8 L77.7,26.3 L79.4,29.3 L80.5,32.6 L81.0,36.0 L80.8,39.4 L79.9,42.7 L78.3,45.8 L76.2,48.5 L73.7,50.8 L70.7,52.5 L67.4,53.6 L64.0,54.0 L60.6,53.8 L57.3,52.9 Z" class="contact" fill-rule="evenodd"/><circle cx="101.0" cy="126.4" r="7" class="tag"/><text x="101.0" y="129.6" class="tagt">1</text><circle cx="166.4" cy="101.3" r="7" class="tag"/><text x="166.4" y="104.5" class="tagt">2</text><circle cx="56.8" cy="158.6" r="7" class="tag"/><text x="56.8" y="161.8" class="tagt">3</text><circle cx="209.2" cy="92.8" r="7" class="tag"/><text x="209.2" y="96.0" class="tagt">4</text><circle cx="29.2" cy="186.6" r="7" class="tag"/><text x="29.2" y="189.8" class="tagt">5</text><circle cx="164.8" cy="46.1" r="7" class="tag"/><text x="164.8" y="49.3" class="tagt">6</text><circle cx="230.4" cy="43.1" r="7" class="tag"/><text x="230.4" y="46.3" class="tagt">7</text><circle cx="63.5" cy="36.5" r="7" class="tag"/><text x="63.5" y="39.7" class="tagt">8</text></svg>
+        <ol class="joblist"><li><b>1</b> C3 avionics bay <span class="n">180 mm · brim 8</span></li><li><b>2</b> C4 tail + nacelles <span class="n">96 mm · brim 8</span></li><li><b>3</b> R2 outer rear R <span class="n">165 mm · brim 8</span></li><li><b>4</b> C1 nose / camera <span class="n">80 mm · brim 8</span></li><li><b>5</b> Hatch front <span class="n">202 mm · brim 8</span></li><li><b>6</b> Sharklet root L <span class="n">166 mm · brim 8</span></li><li><b>7</b> Sharklet root R <span class="n">166 mm · brim 8</span></li><li><b>8</b> Motor plate (M3) <span class="n">4 mm · brim 3</span></li></ol>
+      </figure><figure class="job">
+        <figcaption><b>Job 2</b><span class="n">ABS/ASA · tallest 180 mm · ≈ 147 g</span></figcaption>
+        <svg viewBox="-6 -6 262 222" role="img" aria-label="Bed layout for print job 2"><rect x="0" y="0" width="250" height="210" class="bed"/><line x1="50" y1="0" x2="50" y2="210" class="grid"/><line x1="100" y1="0" x2="100" y2="210" class="grid"/><line x1="150" y1="0" x2="150" y2="210" class="grid"/><line x1="200" y1="0" x2="200" y2="210" class="grid"/><line x1="0" y1="50" x2="250" y2="50" class="grid"/><line x1="0" y1="100" x2="250" y2="100" class="grid"/><line x1="0" y1="150" x2="250" y2="150" class="grid"/><line x1="0" y1="200" x2="250" y2="200" class="grid"/><path d="M22.7,201.5 L8.5,184.0 L14.0,172.4 L18.9,165.0 L34.4,146.1 L56.8,116.5 L57.5,117.3 L58.4,118.5 L57.5,117.4 L60.4,113.8 L62.2,116.0 L70.8,102.7 L77.7,94.7 L87.0,89.5 L101.8,83.9 L100.0,81.7 L104.2,79.6 L103.4,78.7 L137.0,63.0 L158.3,51.9 L168.2,48.1 L179.5,45.5 L193.7,63.1 L164.1,96.4 L127.1,134.2 L117.1,143.3 L106.1,151.2 L60.2,180.3 L22.7,201.5 Z M79.1,92.5 L78.6,92.6 L80.3,91.5 L79.1,92.5 Z M77.1,93.9 L77.1,93.9 L77.3,93.7 L77.1,93.9 Z" class="outline" fill-rule="evenodd"/><path d="M22.7,201.5 L20.1,198.4 L43.3,185.5 L63.2,173.7 L92.4,154.7 L103.2,147.2 L113.8,139.3 L123.8,130.5 L133.4,121.5 L158.1,96.9 L173.7,79.9 L191.1,59.9 L193.7,63.1 L168.6,91.5 L159.9,100.8 L139.6,121.1 L127.6,132.4 L116.3,142.4 L105.5,150.4 L94.4,158.2 L65.8,176.9 L46.9,188.0 L22.7,201.5 Z M11.6,187.8 L8.5,184.0 L12.9,174.4 L18.1,166.0 L22.8,160.3 L28.3,154.7 L53.4,132.7 L63.2,124.5 L63.9,125.3 L87.4,106.6 L110.6,87.6 L109.9,86.7 L114.8,82.8 L127.5,73.0 L146.7,58.8 L154.9,53.7 L162.3,50.2 L171.3,47.2 L179.5,45.5 L182.6,49.4 L179.2,49.7 L174.8,50.6 L164.6,53.6 L157.3,57.0 L149.2,62.0 L130.3,75.9 L115.8,87.1 L54.1,137.3 L30.9,157.8 L23.1,166.1 L19.5,171.1 L16.5,176.2 L13.4,182.8 L11.6,187.8 Z" class="contact" fill-rule="evenodd"/><path d="M74.5,198.6 L71.1,195.6 L71.0,194.7 L72.3,193.3 L89.9,185.6 L99.7,182.3 L115.0,178.9 L165.0,171.1 L199.1,163.5 L200.1,193.3 L86.2,201.5 L79.7,200.6 L74.5,198.6 Z" class="outline" fill-rule="evenodd"/><path d="M73.6,198.0 L71.6,196.4 L71.0,195.0 L71.9,193.7 L73.8,192.5 L93.6,184.2 L102.0,181.7 L109.5,179.9 L123.7,177.5 L138.7,175.9 L190.4,171.9 L199.3,171.6 L199.5,175.6 L190.9,176.0 L191.1,182.3 L193.1,183.0 L194.1,184.1 L194.2,184.8 L193.8,186.1 L193.2,186.6 L191.3,187.4 L191.3,187.7 L199.9,187.2 L200.0,191.2 L170.6,193.4 L170.1,179.7 L145.1,180.5 L145.7,195.8 L105.7,200.0 L85.3,201.5 L79.5,200.6 L76.2,199.4 L73.6,198.0 Z" class="contact" fill-rule="evenodd"/><path d="M231.8,199.3 L228.1,194.5 L225.6,188.4 L204.0,76.3 L233.1,69.6 L234.6,104.4 L239.9,154.8 L240.6,170.5 L240.0,180.8 L237.1,199.7 L235.5,201.6 L233.8,201.0 L231.8,199.3 Z" class="outline" fill-rule="evenodd"/><path d="M231.2,198.8 L228.1,194.5 L226.4,191.1 L225.5,188.3 L221.9,169.2 L215.7,129.5 L230.6,126.1 L224.9,101.7 L211.5,104.8 L206.0,75.8 L209.9,74.9 L211.7,83.4 L211.9,83.3 L212.2,81.2 L212.6,80.5 L213.8,79.8 L214.5,79.8 L215.8,80.4 L216.9,82.2 L223.1,80.7 L221.2,72.3 L225.2,71.4 L227.1,80.1 L237.1,133.3 L239.3,148.5 L240.5,163.0 L240.6,170.4 L240.2,178.8 L237.2,199.1 L236.5,200.7 L235.5,201.5 L233.8,200.9 L231.2,198.8 Z" class="contact" fill-rule="evenodd"/><path d="M74.9,35.2 L89.8,48.1 L71.3,71.1 L70.3,70.3 L70.8,70.6 L54.3,89.5 L56.0,91.0 L31.9,123.1 L19.1,139.0 L8.5,131.0 L8.7,130.0 L4.7,126.5 L36.6,82.6 L74.9,35.2 Z" class="outline" fill-rule="evenodd"/><path d="M78.0,37.9 L72.3,44.6 L77.1,48.7 L78.9,47.7 L80.4,47.7 L81.0,48.1 L81.6,49.3 L81.7,50.1 L80.9,52.1 L81.1,52.3 L86.8,45.5 L89.8,48.1 L71.3,71.1 L60.9,62.1 L44.5,81.0 L56.0,91.0 L31.8,123.2 L19.1,139.0 L8.5,130.7 L12.0,121.3 L18.3,109.1 L25.5,97.7 L34.3,85.7 L70.6,40.2 L75.0,35.2 L78.0,37.9 Z" class="contact" fill-rule="evenodd"/><path d="M234.2,35.9 L231.6,36.5 L225.3,36.2 L205.5,33.3 L136.4,19.6 L104.4,13.6 L92.9,11.9 L90.5,11.1 L90.6,10.3 L105.8,11.5 L109.0,11.4 L125.7,13.8 L176.3,17.4 L198.0,20.2 L213.0,23.6 L224.6,27.6 L231.8,31.8 L234.0,34.2 L234.2,35.9 Z" class="outline" fill-rule="evenodd"/><path d="M234.2,35.7 L232.6,36.4 L230.0,36.5 L221.4,35.8 L209.0,33.9 L193.6,31.1 L163.3,24.7 L122.1,15.4 L108.9,12.2 L109.0,11.4 L118.8,13.0 L128.7,14.1 L167.2,16.6 L180.7,17.8 L191.7,19.2 L201.9,21.0 L214.5,24.0 L220.5,26.0 L225.6,28.1 L229.5,30.2 L232.3,32.3 L234.0,34.6 L234.2,35.7 Z" class="contact" fill-rule="evenodd"/><path d="M187.9,127.1 L186.0,138.5 L166.6,146.0 L133.5,160.2 L93.3,172.0 L93.0,171.2 L115.8,162.0 L134.7,152.8 L168.2,138.0 L187.9,127.1 Z" class="outline" fill-rule="evenodd"/><path d="M187.9,127.1 L185.9,138.5 L147.3,151.9 L125.9,158.8 L125.6,158.1 L141.5,151.3 L157.1,143.8 L187.9,127.1 Z" class="contact" fill-rule="evenodd"/><path d="M34.0,21.5 L45.4,19.6 L33.8,40.8 L19.7,72.8 L10.4,91.8 L1.3,114.5 L0.5,114.2 L12.3,74.0 L26.5,40.9 L34.0,21.5 Z" class="outline" fill-rule="evenodd"/><path d="M45.3,19.7 L28.7,50.4 L21.2,66.0 L14.4,81.9 L13.7,81.6 L20.6,60.2 L34.0,21.6 L45.3,19.7 Z" class="contact" fill-rule="evenodd"/><path d="M138.8,40.7 L91.3,76.5 L85.9,69.3 L88.1,66.9 L91.8,64.8 L93.0,63.5 L91.4,61.4 L91.7,61.0 L99.4,57.1 L107.2,49.2 L105.5,47.0 L106.0,46.6 L106.5,46.3 L108.2,48.5 L117.9,43.2 L124.2,36.6 L125.8,38.8 L127.3,38.0 L130.5,35.1 L133.3,33.5 L138.8,40.7 Z" class="outline" fill-rule="evenodd"/><path d="M138.8,40.7 L114.9,58.4 L91.3,76.5 L91.0,76.1 L114.6,58.1 L138.5,40.3 L138.8,40.7 Z" class="contact" fill-rule="evenodd"/><circle cx="101.1" cy="123.5" r="7" class="tag"/><text x="101.1" y="126.7" class="tagt">1</text><circle cx="135.6" cy="182.5" r="7" class="tag"/><text x="135.6" y="185.7" class="tagt">2</text><circle cx="222.3" cy="135.6" r="7" class="tag"/><text x="222.3" y="138.8" class="tagt">3</text><circle cx="47.2" cy="87.1" r="7" class="tag"/><text x="47.2" y="90.3" class="tagt">4</text><circle cx="162.3" cy="23.4" r="7" class="tag"/><text x="162.3" y="26.6" class="tagt">5</text><circle cx="140.4" cy="149.6" r="7" class="tag"/><text x="140.4" y="152.8" class="tagt">6</text><circle cx="22.9" cy="67.1" r="7" class="tag"/><text x="22.9" y="70.3" class="tagt">7</text><circle cx="112.4" cy="55.0" r="7" class="tag"/><text x="112.4" y="58.2" class="tagt">8</text></svg>
+        <ol class="joblist"><li><b>1</b> C2 battery bay <span class="n">180 mm · brim 8</span></li><li><b>2</b> R1 outer front R <span class="n">180 mm · brim 8</span></li><li><b>3</b> L1 outer front L <span class="n">180 mm · brim 8</span></li><li><b>4</b> L2 outer rear L <span class="n">165 mm · brim 8</span></li><li><b>5</b> Sharklet blade R <span class="n">50 mm · brim 8</span></li><li><b>6</b> Elevon R <span class="n">96 mm · brim 8</span></li><li><b>7</b> Elevon L <span class="n">96 mm · brim 8</span></li><li><b>8</b> Hatch rear <span class="n">88 mm · brim 8</span></li></ol>
+      </figure><figure class="job">
+        <figcaption><b>Job 3</b><span class="n">ABS/ASA · tallest 50 mm · ≈ 10 g</span></figcaption>
+        <svg viewBox="-6 -6 262 222" role="img" aria-label="Bed layout for print job 3"><rect x="0" y="0" width="250" height="210" class="bed"/><line x1="50" y1="0" x2="50" y2="210" class="grid"/><line x1="100" y1="0" x2="100" y2="210" class="grid"/><line x1="150" y1="0" x2="150" y2="210" class="grid"/><line x1="200" y1="0" x2="200" y2="210" class="grid"/><line x1="0" y1="50" x2="250" y2="50" class="grid"/><line x1="0" y1="100" x2="250" y2="100" class="grid"/><line x1="0" y1="150" x2="250" y2="150" class="grid"/><line x1="0" y1="200" x2="250" y2="200" class="grid"/><path d="M9.4,201.7 L8.8,201.6 L8.4,200.6 L8.7,197.7 L10.6,193.6 L13.2,189.7 L21.2,180.4 L32.4,170.0 L49.8,156.7 L91.9,128.3 L105.1,117.8 L108.0,116.4 L120.5,107.8 L121.0,108.4 L119.3,110.2 L110.2,117.5 L85.5,138.7 L34.0,183.9 L17.8,196.8 L12.8,200.2 L9.4,201.7 Z" class="outline" fill-rule="evenodd"/><path d="M10.6,201.3 L8.9,201.5 L8.5,200.5 L8.9,197.6 L10.2,194.4 L12.5,190.6 L15.8,186.3 L20.1,181.6 L29.5,172.6 L37.5,165.9 L46.2,159.3 L57.3,151.5 L89.4,130.1 L97.5,124.1 L105.1,117.8 L105.6,118.5 L95.8,127.9 L64.7,156.6 L41.7,177.2 L29.8,187.4 L20.0,195.2 L12.9,200.1 L10.6,201.3 Z" class="contact" fill-rule="evenodd"/><path d="M74.0,206.5 L70.6,206.3 L67.3,205.4 L64.2,203.9 L61.5,201.8 L59.2,199.2 L57.5,196.2 L56.4,192.9 L56.0,189.5 L56.2,186.1 L57.1,182.8 L58.6,179.7 L60.7,177.0 L63.3,174.8 L66.3,173.1 L69.6,172.0 L73.0,171.5 L76.4,171.7 L79.7,172.6 L82.8,174.2 L85.5,176.3 L87.7,178.8 L89.4,181.8 L90.5,185.1 L91.0,188.5 L90.8,191.9 L89.9,195.2 L88.3,198.3 L86.2,201.0 L83.7,203.3 L80.7,205.0 L77.4,206.1 L74.0,206.5 Z" class="outline" fill-rule="evenodd"/><path d="M67.3,205.4 L64.2,203.9 L61.5,201.8 L59.2,199.2 L57.5,196.2 L56.4,192.9 L56.0,189.5 L56.2,186.1 L57.1,182.8 L58.6,179.7 L60.7,177.0 L63.3,174.8 L66.3,173.1 L69.6,172.0 L73.0,171.5 L76.4,171.7 L79.7,172.6 L82.8,174.2 L85.5,176.3 L87.7,178.8 L89.4,181.8 L90.5,185.1 L91.0,188.5 L90.8,191.9 L89.9,195.2 L88.3,198.3 L86.2,201.0 L83.7,203.3 L80.7,205.0 L77.4,206.1 L74.0,206.5 L70.6,206.3 L67.3,205.4 Z" class="contact" fill-rule="evenodd"/><circle cx="64.7" cy="154.8" r="7" class="tag"/><text x="64.7" y="157.9" class="tagt">1</text><circle cx="73.5" cy="189.0" r="7" class="tag"/><text x="73.5" y="192.2" class="tagt">2</text></svg>
+        <ol class="joblist"><li><b>1</b> Sharklet blade L <span class="n">50 mm · brim 8</span></li><li><b>2</b> Motor plate (M3) <span class="n">4 mm · brim 3</span></li></ol>
+      </figure>
+    </div>
+  </section>
+  <!-- JOBS:END -->
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  // ---------------- CG table (from mass_cg.py, LW-PLA airframe 241 g, components 245 g)
+  var rows = [
+    ["ABS/ASA", "4S 5000 · 520 g", "146 mm", "266 mm · 7.9 %", "1108 g"],
+    ["ABS/ASA", "4S 4500 · 470 g", "146 mm", "272 mm · 6.3 %", "1058 g"],
+    ["ABS/ASA", "4S 4000 · 430 g", "146 mm", "277 mm · 5.0 % (add ~50 g ballast)", "1018 g"]
+  ];
+  var tb = document.getElementById("cgtable");
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    r.forEach(function (c, i) { var td = document.createElement("td"); td.textContent = c; if (i > 1) td.className = "n"; tr.appendChild(td); });
+    tb.appendChild(tr);
+  });
+
+  var host = document.getElementById("view");
+  if (!window.THREE || !window.UAV_PARTS) { document.getElementById("loading").textContent = "3-D model could not load."; return; }
+  var THREE = window.THREE;
+  var css = getComputedStyle(document.documentElement);
+  var renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  host.insertBefore(renderer.domElement, host.firstChild);
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(30, 1, 5, 6000);
+  camera.up.set(0, 0, 1);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8090a0, 1.1));
+  var key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-400, -500, 900); scene.add(key);
+  var rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(800, 600, 300); scene.add(rim);
+
+  function setBg() { scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--scene").trim() || "#dfe5eb"); }
+  setBg();
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", setBg); } catch (e) {}
+  new MutationObserver(setBg).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ---------------- decode meshes
+  var bin = atob(window.UAV_BLOB); var buf = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  var off = 0, meshes = [];
+  window.UAV_PARTS.forEach(function (p) {
+    var v = new Float32Array(buf.buffer, off, p.nv * 3); off += p.nv * 12;
+    var f = new Uint32Array(buf.buffer, off, p.nf * 3); off += p.nf * 12;
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(v, 3));
+    g.setIndex(new THREE.BufferAttribute(f, 1));
+    g.computeVertexNormals();
+    var isProp = p.name.indexOf("Prop") === 0;
+    var mat = new THREE.MeshStandardMaterial({ color: p.color, metalness: 0.25, roughness: 0.55,
+      transparent: isProp, opacity: isProp ? 0.22 : 1, side: THREE.DoubleSide, depthWrite: !isProp });
+    var m = new THREE.Mesh(g, mat);
+    m.userData = p; scene.add(m); meshes.push(m);
+  });
+  document.getElementById("loading").remove();
+
+  // markers
+  var markers = new THREE.Group();
+  function marker(x, color, hollow) {
+    var s = new THREE.Mesh(new THREE.SphereGeometry(6, 24, 16), new THREE.MeshBasicMaterial({ color: color, wireframe: !!hollow }));
+    s.position.set(x, 0, 62); markers.add(s);
+    var l = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 90, 8), new THREE.MeshBasicMaterial({ color: color }));
+    l.rotation.x = Math.PI / 2; l.position.set(x, 0, 17); markers.add(l);
+  }
+  marker(261, css.getPropertyValue("--cg").trim() || "#d9822b", false);
+  marker(295, css.getPropertyValue("--np").trim() || "#2157c4", true);
+  scene.add(markers);
+
+  // ---------------- camera controls (orbit / pan / zoom)
+  var target = new THREE.Vector3(300, 0, 5), rad = 1100, th = -2.25, ph = 0.95;
+  var views = { iso: [-2.25, 0.95, 1100], top: [-Math.PI / 2, 0.001, 1150], side: [-Math.PI / 2, Math.PI / 2 - 0.001, 1050], front: [Math.PI, Math.PI / 2 - 0.12, 900] };
+  function place() {
+    camera.position.set(target.x + rad * Math.sin(ph) * Math.cos(th), target.y + rad * Math.sin(ph) * Math.sin(th), target.z + rad * Math.cos(ph));
+    camera.lookAt(target); draw();
+  }
+  var ptrs = {}, last = null;
+  var cv = renderer.domElement;
+  cv.addEventListener("pointerdown", function (e) { cv.setPointerCapture(e.pointerId); ptrs[e.pointerId] = [e.clientX, e.clientY]; });
+  cv.addEventListener("pointerup", function (e) { delete ptrs[e.pointerId]; last = null; });
+  cv.addEventListener("pointercancel", function (e) { delete ptrs[e.pointerId]; last = null; });
+  cv.addEventListener("pointermove", function (e) {
+    if (!ptrs[e.pointerId]) return;
+    var ids = Object.keys(ptrs);
+    var p0 = ptrs[e.pointerId], dx = e.clientX - p0[0], dy = e.clientY - p0[1];
+    ptrs[e.pointerId] = [e.clientX, e.clientY];
+    if (ids.length >= 2) {
+      var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (last) rad = Math.min(3000, Math.max(250, rad * last / d));
+      last = d; pan(dx / 2, dy / 2);
+    } else if (e.shiftKey || e.button === 2) { pan(dx, dy); }
+    else { th -= dx * 0.008; ph = Math.min(Math.PI - 0.01, Math.max(0.01, ph - dy * 0.008)); }
+    place();
+  });
+  function pan(dx, dy) {
+    var s = rad / 900;
+    var right = new THREE.Vector3().subVectors(camera.position, target).cross(camera.up).normalize();
+    var up = new THREE.Vector3().copy(camera.up);
+    target.addScaledVector(right, dx * s).addScaledVector(up, dy * s);
+  }
+  cv.addEventListener("wheel", function (e) { e.preventDefault(); rad = Math.min(3000, Math.max(250, rad * Math.exp(e.deltaY * 0.001))); place(); }, { passive: false });
+  cv.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  document.getElementById("views").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var v = views[b.dataset.v]; th = v[0]; ph = v[1]; rad = v[2]; target.set(300, 0, 5);
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    place();
+  });
+
+  function apply() {
+    var t = +document.getElementById("explode").value;
+    var air = document.getElementById("t-air").checked, hat = document.getElementById("t-hatch").checked;
+    var xr = document.getElementById("t-xray").checked, comp = document.getElementById("t-comp").checked;
+    meshes.forEach(function (m) {
+      var p = m.userData, e = p.explode;
+      m.position.set(e[0] * t * 1.6, e[1] * t * 1.6, e[2] * t * 1.6);
+      if (p.kind === "component") { m.visible = comp; return; }
+      var isHatch = p.name[0] === "H";
+      m.visible = isHatch ? hat : air;
+      m.material.transparent = xr; m.material.opacity = xr ? 0.18 : 1; m.material.depthWrite = !xr;
+      m.material.needsUpdate = true;
+    });
+    markers.visible = document.getElementById("t-mark").checked;
+    draw();
+  }
+  ["explode", "t-air", "t-hatch", "t-xray", "t-comp", "t-mark"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", apply);
+  });
+
+  function resize() {
+    var w = host.clientWidth, h = Math.max(host.clientHeight, 340);
+    renderer.setSize(w, h, false); cv.style.height = h + "px"; camera.aspect = w / h; camera.updateProjectionMatrix(); draw();
+  }
+  function draw() { renderer.render(scene, camera); }
+  new ResizeObserver(resize).observe(host);
+  window.UAV_VIEW = { set: function (n, explode, xray, comp) {
+    var v = views[n]; th = v[0]; ph = v[1]; rad = v[2];
+    document.getElementById("explode").value = explode || 0;
+    document.getElementById("t-xray").checked = !!xray;
+    document.getElementById("t-comp").checked = comp !== false;
+    apply(); place();
+  } };
+  resize(); apply(); place();
+})();
+</script>

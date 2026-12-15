@@ -1,0 +1,12 @@
+== abs_asa  (PrusaSlicer, Original Prusa i3 MK3S/MK3S+, 0.20mm QUALITY base, Prusament ASA base)
+  job_01.3mf: 1d 12h 11m 48s  ( 36.2 h)  filament   69.5 m   178.8 g
+  job_02.3mf:  1d 5h 53m 41s  ( 29.9 h)  filament   55.2 m   142.1 g
+  job_03.3mf:      1h 37m 9s  (  1.6 h)  filament    4.0 m    10.2 g
+  TOTAL:  67.7 h    128.6 m of 1.75 mm filament    331.1 g (includes brims; LW-PLA grams are filament weight before foaming)
+
+== lwpla  (PrusaSlicer, Original Prusa i3 MK3S/MK3S+, 0.20mm QUALITY base, Generic PLA base)
+  job_01.3mf: 1d 11h 45m 47s  ( 35.8 h)  filament   44.6 m   133.0 g
+  job_02.3mf:  1d 5h 53m 19s  ( 29.9 h)  filament   38.9 m   116.0 g
+  job_03.3mf:        36m 29s  (  0.6 h)  filament    0.9 m     2.6 g
+  TOTAL:  66.3 h     84.4 m of 1.75 mm filament    251.6 g (includes brims; LW-PLA grams are filament weight before foaming)
+

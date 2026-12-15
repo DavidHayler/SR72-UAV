@@ -1,0 +1,25 @@
+LW-PLA set: 3 print jobs on a Prusa MK3 (250 x 210 x 210 mm)
+
+Job 01  [LW-PLA]  tallest 180 mm  ≈125 g
+    C3 avionics bay              on front face x272          h 180.0  brim 6  ≈ 53.0 g  centre ( 99.6, 82.4) rot 0°
+    L1 outer front L             on rear face x425           h 180.0  brim 6  ≈ 16.6 g  centre ( 57.0, 52.7) rot 0°
+    L2 outer rear L              on front face x425          h 165.0  brim 6  ≈ 16.5 g  centre (197.0, 58.5) rot 90°
+    R2 outer rear R              on front face x425          h 165.0  brim 6  ≈ 16.5 g  centre (204.8,105.9) rot 165°
+    Sharklet blade R             on split face, spine up     h  50.0  brim 6  ≈  5.4 g  centre ( 97.6,140.3) rot 0°
+    Sharklet root L              on front face x425          h 165.6  brim 6  ≈  7.4 g  centre ( 27.7, 19.4) rot 0°
+    Sharklet root R              on front face x425          h 165.6  brim 6  ≈  7.4 g  centre (229.7,126.9) rot 60°
+    Hatch rear                   on split face x272          h  87.6  brim 6  ≈  2.2 g  centre (138.8,141.1) rot 345°
+Job 02  [LW-PLA]  tallest 202 mm  ≈108 g
+    C2 battery bay               on rear face x272           h 180.0  brim 6  ≈ 34.0 g  centre ( 96.7, 87.5) rot 0°
+    C4 tail + nacelles           on front face x452          h  96.0  brim 6  ≈ 24.8 g  centre (129.3,174.0) rot 330°
+    C1 nose / camera             on lens face                h  80.0  brim 6  ≈ 12.6 g  centre (133.9, 34.4) rot 60°
+    R1 outer front R             on rear face x425           h 180.0  brim 6  ≈ 16.6 g  centre (203.8, 60.8) rot 210°
+    Sharklet blade L             on split face, spine up     h  50.0  brim 6  ≈  5.4 g  centre ( 49.3,107.7) rot 0°
+    Elevon R                     on inboard end              h  96.0  brim 6  ≈  4.5 g  centre (232.5, 49.0) rot 45°
+    Elevon L                     on inboard end              h  96.0  brim 6  ≈  4.5 g  centre (198.8,113.8) rot 105°
+    Hatch front                  on split face x272          h 201.6  brim 6  ≈  5.5 g  centre ( 32.0,193.4) rot 345°
+Job 03  [PLA/PETG]  tallest 4 mm  ≈3 g
+    Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.5 g  centre ( 21.0, 21.0) rot 0°
+    Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.5 g  centre ( 63.5, 21.0) rot 0°
+
+Total ≈ 236 g of filament in parts (add ~5-10 % for brims and purge).
