@@ -2,11 +2,11 @@
 
 Quantities are for one aircraft. "Where to buy" names typical retailers that stock the part; prices and stock change, so compare. Model names are suggestions; the **spec column is what matters**.
 
-## Printed parts (18)
+## Printed parts (21)
 
 | Part | Qty | ABS/ASA set | LW-PLA set |
 |---|---|---|---|
-| C1 nose / camera, C2 battery bay, C3 avionics bay, C4 tail + motor pods | 1 each | `abs_asa/stl/` | `stl/` |
+| C1 nose / camera; C2a + C2b battery bay; C3a + C3b + C3c avionics bay; C4 tail + motor pods | 1 each | `abs_asa/stl/` | `stl/` |
 | R1, R2, L1, L2 outer wing panels | 1 each | 〃 | 〃 |
 | E_elevon R / L | 1 each | 〃 | 〃 |
 | H1 hatch front, H2 hatch rear | 1 each | 〃 | 〃 |

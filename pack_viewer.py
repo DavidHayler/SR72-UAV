@@ -16,8 +16,11 @@ os.makedirs(OUT, exist_ok=True)
 COL = {"C": "#3d4654", "R": "#4a5566", "L": "#4a5566", "E": "#c0392b", "H": "#2f80ed",
        "F": "#56606e", "M": "#e0a030", "W": "#8a6fd1", "S": "#4f5b6b", "T": "#4f5b6b"}
 EXPLODE = {
-    "C1_nose_camera": (-60, 0, 0), "C2_battery_bay": (-25, 0, 0), "C3_avionics_bay": (25, 0, 0),
-    "C4_tail_nacelles": (60, 0, 0), "R1_outer_front_R": (-10, 70, 0), "R2_outer_rear_R": (30, 70, 0),
+    "C1_nose_camera": (-60, 0, 0),
+    "C2a_battery_bay_front": (-40, 0, 0), "C2b_battery_bay_rear": (-15, 0, 0),
+    "C3a_avionics_bay_front": (15, 0, 0), "C3b_avionics_bay_mid": (35, 0, 0),
+    "C3c_avionics_bay_rear": (55, 0, 0), "C2_battery_bay": (-25, 0, 0), "C3_avionics_bay": (25, 0, 0),
+    "C4_tail_nacelles": (80, 0, 0), "R1_outer_front_R": (-10, 70, 0), "R2_outer_rear_R": (30, 70, 0),
     "L1_outer_front_L": (-10, -70, 0), "L2_outer_rear_L": (30, -70, 0),
     "E_elevon_R": (60, 100, -10), "E_elevon_L": (60, -100, -10),
     "H1_hatch_front": (-10, 0, 70), "H2_hatch_rear": (20, 0, 70),

@@ -1,25 +1,36 @@
-LW-PLA set: 3 print jobs on a Prusa MK3 (250 x 210 x 210 mm)
+LW-PLA set: 11 print jobs on a Prusa MK3 (250 x 210 x 210 mm)
 
-Job 01  [LW-PLA]  tallest 180 mm  ≈125 g
-    C3 avionics bay              on front face x272          h 180.0  brim 6  ≈ 53.0 g  centre ( 99.6, 82.4) rot 0°
+Job 01  [LW-PLA]  tallest 180 mm  ≈24 g  ≈7.5 h
+    R1 outer front R             on rear face x425           h 180.0  brim 6  ≈ 16.6 g  centre ( 65.8, 52.7) rot 0°
+    Sharklet root R              on front face x425          h 165.6  brim 6  ≈  7.4 g  centre ( 74.4, 19.7) rot 330°
+Job 02  [LW-PLA]  tallest 90 mm  ≈28 g  ≈7.4 h
+    C2a battery bay front        on rear face x182           h  90.0  brim 6  ≈ 14.9 g  centre ( 77.1, 65.5) rot 0°
+    C1 nose / camera             on lens face                h  80.0  brim 6  ≈ 12.6 g  centre (176.1, 46.4) rot 150°
+Job 03  [LW-PLA]  tallest 96 mm  ≈25 g  ≈7.4 h
+    C4 tail + nacelles           on front face x452          h  96.0  brim 6  ≈ 24.8 g  centre ( 98.7, 79.0) rot 0°
+Job 04  [LW-PLA]  tallest 180 mm  ≈24 g  ≈7.4 h
     L1 outer front L             on rear face x425           h 180.0  brim 6  ≈ 16.6 g  centre ( 57.0, 52.7) rot 0°
-    L2 outer rear L              on front face x425          h 165.0  brim 6  ≈ 16.5 g  centre (197.0, 58.5) rot 90°
-    R2 outer rear R              on front face x425          h 165.0  brim 6  ≈ 16.5 g  centre (204.8,105.9) rot 165°
-    Sharklet blade R             on split face, spine up     h  50.0  brim 6  ≈  5.4 g  centre ( 97.6,140.3) rot 0°
     Sharklet root L              on front face x425          h 165.6  brim 6  ≈  7.4 g  centre ( 27.7, 19.4) rot 0°
-    Sharklet root R              on front face x425          h 165.6  brim 6  ≈  7.4 g  centre (229.7,126.9) rot 60°
-    Hatch rear                   on split face x272          h  87.6  brim 6  ≈  2.2 g  centre (138.8,141.1) rot 345°
-Job 02  [LW-PLA]  tallest 202 mm  ≈108 g
-    C2 battery bay               on rear face x272           h 180.0  brim 6  ≈ 34.0 g  centre ( 96.7, 87.5) rot 0°
-    C4 tail + nacelles           on front face x452          h  96.0  brim 6  ≈ 24.8 g  centre (129.3,174.0) rot 330°
-    C1 nose / camera             on lens face                h  80.0  brim 6  ≈ 12.6 g  centre (133.9, 34.4) rot 60°
-    R1 outer front R             on rear face x425           h 180.0  brim 6  ≈ 16.6 g  centre (203.8, 60.8) rot 210°
-    Sharklet blade L             on split face, spine up     h  50.0  brim 6  ≈  5.4 g  centre ( 49.3,107.7) rot 0°
-    Elevon R                     on inboard end              h  96.0  brim 6  ≈  4.5 g  centre (232.5, 49.0) rot 45°
-    Elevon L                     on inboard end              h  96.0  brim 6  ≈  4.5 g  centre (198.8,113.8) rot 105°
-    Hatch front                  on split face x272          h 201.6  brim 6  ≈  5.5 g  centre ( 32.0,193.4) rot 345°
-Job 03  [PLA/PETG]  tallest 4 mm  ≈3 g
+Job 05  [LW-PLA]  tallest 90 mm  ≈23 g  ≈7.3 h
+    C2b battery bay rear         on rear face x272           h  90.0  brim 6  ≈ 20.8 g  centre ( 96.7, 87.3) rot 0°
+    Hatch rear                   on split face x272          h  87.6  brim 6  ≈  2.1 g  centre ( 82.9, 15.6) rot 45°
+Job 06  [LW-PLA]  tallest 60 mm  ≈28 g  ≈7.3 h
+    C3a avionics bay front       on front face x272          h  60.0  brim 6  ≈ 22.5 g  centre ( 99.2, 81.9) rot 0°
+    Sharklet blade L             on split face, spine up     h  50.0  brim 6  ≈  5.4 g  centre ( 55.5, 49.3) rot 90°
+Job 07  [LW-PLA]  tallest 96 mm  ≈24 g  ≈7.1 h
+    C3b avionics bay mid         on front face x332          h  60.0  brim 6  ≈ 19.1 g  centre (104.0, 88.0) rot 0°
+    Elevon R                     on inboard end              h  96.0  brim 6  ≈  4.5 g  centre ( 37.3, 36.8) rot 0°
+Job 08  [LW-PLA]  tallest 202 mm  ≈22 g  ≈7.0 h
+    C3c avionics bay rear        on front face x392          h  60.0  brim 6  ≈ 16.3 g  centre ( 97.8, 87.8) rot 0°
+    Hatch front                  on split face x272          h 201.6  brim 6  ≈  5.5 g  centre ( 71.5, 22.2) rot 180°
+Job 09  [LW-PLA]  tallest 165 mm  ≈21 g  ≈6.5 h
+    R2 outer rear R              on front face x425          h 165.0  brim 6  ≈ 16.5 g  centre ( 54.1, 49.2) rot 0°
+    Elevon L                     on inboard end              h  96.0  brim 6  ≈  4.5 g  centre (113.4, 36.7) rot 0°
+Job 10  [LW-PLA]  tallest 165 mm  ≈22 g  ≈6.2 h
+    L2 outer rear L              on front face x425          h 165.0  brim 6  ≈ 16.5 g  centre ( 58.5, 49.3) rot 0°
+    Sharklet blade R             on split face, spine up     h  50.0  brim 6  ≈  5.4 g  centre (115.8, 13.6) rot 45°
+Job 11  [PLA/PETG]  tallest 4 mm  ≈3 g  ≈0.6 h
     Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.5 g  centre ( 21.0, 21.0) rot 0°
     Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.5 g  centre ( 63.5, 21.0) rot 0°
 
-Total ≈ 236 g of filament in parts (add ~5-10 % for brims and purge).
+Total ≈ 242 g of filament in parts (add ~5-10 % for brims and purge).

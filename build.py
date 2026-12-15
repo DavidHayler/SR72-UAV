@@ -104,15 +104,17 @@ VTX_DECK_Z = -8.0
 HATCH_P = Polygon([(70, 0), (100, 30), (330, 30), (360, 0), (330, -30), (100, -30)])
 HATCH_ZCUT = 8.0
 HATCH_SPLIT_X = 272.0
-MAGNETS = [(110, 26), (110, -26), (258, 26), (258, -26),
-           (286, 26), (286, -26), (318, 26), (318, -26)]
+MAG_Y = 26.5            # magnets sit just outside the 48 mm battery width
+MAGNETS = [(110, MAG_Y), (110, -MAG_Y), (258, MAG_Y), (258, -MAG_Y),
+           (286, MAG_Y), (286, -MAG_Y), (318, MAG_Y), (318, -MAG_Y)]
+BATT_CLEAR_Y = 24.4     # nothing from the hatch ledge hangs inside |y| < this
 
 # ABS/ASA is ~70 % heavier than foamed LW-PLA, so the heavy items move forward:
 # battery 28 mm further forward (it slides under the nose skin), VTX behind it.
 BATT_LEN, BATT_W, BATT_H = 150.0, 48.0, 36.0
 if MATERIAL == "abs":
     BATT_RAIL_X = (70.0, 224.0)
-    STRAP_X = (105.0, 190.0)
+    STRAP_X = (105.0, 205.0)     # clear of the x = 182 joint flange
     VTX_DECK_X = (228.0, 266.0)
     VTX_X = 247.0
     VTX_DECK_Z = -9.0
@@ -257,6 +259,15 @@ def build():
              bed_flange(X3, +1, CEN),           # C4 bed
              bed_flange(XO, -1, OUTR),          # OF bed
              bed_flange(XO, +1, OUTR)]          # OR bed
+    # extra joints: no flange under the hatch opening at x 182 (keeps the
+    # battery window open; the hatch spans it), 45-deg stepped top faces
+    no_hatch = prism_xy(HATCH_P.buffer(1.5, join_style=2), HATCH_ZCUT - 4, 200)
+    adds += [bed_flange(C2_SPLIT_X, -1, CEN) - no_hatch,     # C2a bed (prints nose-up)
+             top_flange(C2_SPLIT_X, +1, CEN) - no_hatch,     # C2b top
+             top_flange(C3_SPLITS[0], -1, CEN) - no_hatch,   # C3a top
+             bed_flange(C3_SPLITS[0], +1, CEN) - no_hatch,   # C3b bed
+             top_flange(C3_SPLITS[1], -1, CEN),              # C3b top
+             bed_flange(C3_SPLITS[1], +1, CEN)]              # C3c bed
     # spanwise joint y = +-110: both sides print it vertical -> plain rings
     for sy in (1, -1):
         for a, b in [(g.Y_JOINT - 1.6, g.Y_JOINT), (g.Y_JOINT, g.Y_JOINT + 1.6)]:
@@ -370,7 +381,8 @@ def build():
     ztop = 100.0
     adds.append(prism_xy(ring, HATCH_ZCUT, ztop) ^ (I(WALL - 0.15) - I(PRO["LEDGE_D"])))
     for (mx, my) in MAGNETS:
-        adds.append(cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 2.0) ^ (I(3.2) - I(6.5)))
+        keep = box(-BIG, BIG, BATT_CLEAR_Y, BIG, -BIG, BIG) if my > 0 else box(-BIG, BIG, -BIG, -BATT_CLEAR_Y, -BIG, BIG)
+        adds.append((cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 2.0) ^ (I(3.2) - I(6.5))) ^ keep)
     hatch_clear = prism_xy(P, HATCH_ZCUT, ztop) ^ (O - I(1.1))
     mag_sub = []
     for (mx, my) in MAGNETS:
@@ -568,7 +580,7 @@ def build():
         .difference(unary_union([Point(mx, my).buffer(6.5) for mx, my in MAGNETS]))
     hatch = hatch + (prism_xy(ribs, HATCH_ZCUT - 10, ztop) ^ (I(WALL - 0.05) - I(4.5)))
     for (mx, my) in MAGNETS:
-        hatch = hatch + (cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 1.25) ^ (I(WALL - 0.15) - I(3.0)))
+        hatch = hatch + (cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 0.75) ^ (I(WALL - 0.15) - I(3.0)))
         hatch = hatch - (cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 0.15 + HOLE) ^ (I(0.95) - I(3.2)))
     hatch_f = hatch ^ box(-BIG, HATCH_SPLIT_X, -BIG, BIG, -BIG, BIG)
     hatch_r = hatch ^ box(HATCH_SPLIT_X, BIG, -BIG, BIG, -BIG, BIG)
@@ -577,6 +589,9 @@ def build():
 
 
 OUTER_CUT_X = 425.0
+# extra chordwise cuts so no piece prints longer than ~half the old longest (C3, 14.9 h)
+C2_SPLIT_X = 182.0     # C2a (92-182) / C2b (182-272)
+C3_SPLITS = (332.0, 392.0)   # C3a (272-332) / C3b (332-392) / C3c (392-452)
 
 
 # ================================================================== shared helpers
@@ -868,8 +883,11 @@ def module_defs():
     # name: (x0, x1, y0, y1, bed_axis, bed_value, up_sign)
     return {
         "C1_nose_camera":   (-BIG, X1, -Y, Y, "x", X_NOSE, +1),
-        "C2_battery_bay":   (X1, X2, -Y, Y, "x", X2, -1),
-        "C3_avionics_bay":  (X2, X3, -Y, Y, "x", X2, +1),
+        "C2a_battery_bay_front":  (X1, C2_SPLIT_X, -Y, Y, "x", C2_SPLIT_X, -1),
+        "C2b_battery_bay_rear":   (C2_SPLIT_X, X2, -Y, Y, "x", X2, -1),
+        "C3a_avionics_bay_front": (X2, C3_SPLITS[0], -Y, Y, "x", X2, +1),
+        "C3b_avionics_bay_mid":   (C3_SPLITS[0], C3_SPLITS[1], -Y, Y, "x", C3_SPLITS[0], +1),
+        "C3c_avionics_bay_rear":  (C3_SPLITS[1], X3, -Y, Y, "x", C3_SPLITS[1], +1),
         "C4_tail_nacelles": (X3, BIG, -Y, Y, "x", X3, +1),
         "R1_outer_front_R": (-BIG, XO, Y, BIG, "x", XO, -1),
         "R2_outer_rear_R":  (XO, BIG, Y, BIG, "x", XO, +1),

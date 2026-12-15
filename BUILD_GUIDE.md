@@ -49,11 +49,12 @@ The bay is built around one maximum pack size: **150 × 48 × 36 mm** (length ×
 |---|---|---|
 | Pack front stop | x = 71 mm (front of pack slides under the nose skin) | x = 97 mm |
 | Pack centre with a 150 mm pack | x = 146 mm | x = 171 mm |
-| Strap slots | x = 105 and 190 mm | x = 135 and 230 mm |
+| Strap slots | x = 105 and 205 mm | x = 135 and 230 mm |
 
 - Typical 4S 4000–5000 mAh LiPos (430–520 g) fit. Check your pack's length **including** the wire exit and its height **including** the balance lead.
 - Shorter packs are fine; slide them fully forward.
-- The hatch opening is 60 mm wide from x = 100 to 330 mm, with pointed ends. Lower the pack in, then slide it forward.
+- The hatch opening is 60 mm wide from x = 100 to 330 mm, with pointed ends. Insert the pack **nose-first at a slight angle**, slide it forward until it stops, then lower the rear end onto the rails.
+- The ledge's magnet bosses sit outside the pack's 48 mm width, so the pack can't catch on them.
 
 ### Elevons
 - The elevons are separate printed parts hinged with **tape along the top surface** (top-hinge). There are no pins.
@@ -86,19 +87,52 @@ The bay is built around one maximum pack size: **150 × 48 × 36 mm** (length ×
 
 ### Print order
 
-| Step | Plate | Contents | Time / filament (PrusaSlicer) |
+**No print job takes longer than 7.5 hours.**
+- C2 and C3 are split into smaller pieces: C2a/C2b and C3a/C3b/C3c.
+- The plates are packed with a 7.5 h cap, so most jobs fit an overnight or working-day run.
+- Every piece on its own prints in 7.4 h or less. The longest single piece, C4, takes 6.7 h in ABS/ASA and 7.4 h in LW-PLA, against 14.9 h for the old C3.
+
+Order: print the shortest job first as a calibration run (motor-plate holes vs your motor screws, tube holes vs your 3 mm tube, shrinkage). Then print in any order.
+
+**ABS/ASA set** (`print_jobs/abs_asa/job_NN.3mf`):
+
+| Job | Parts | Time | Filament |
 |---|---|---|---|
-| 1 | ABS/ASA job 3 (LW-PLA: job 3 in PLA/PETG) | Sharklet blade L + one motor plate (LW: both motor plates) | 1.6 h / 4 m (LW 0.6 h) |
-| 2 | Job 2 | C2 battery bay, R1, L1, L2, sharklet blade R, both elevons, hatch rear (LW: C2, C4, C1, R1, blade L, elevons, hatch front) | 29.9 h / 55 m (LW 29.9 h / 39 m) |
-| 3 | Job 1 | C3 avionics bay, C4, R2, C1, hatch front, both sharklet roots, motor plate (LW: C3, L1, L2, R2, blade R, sharklet roots, hatch rear) | 36.2 h / 70 m (LW 35.8 h / 45 m) |
+| 1 | C4 tail + nacelles, Motor plate (M3), Motor plate (M3) | 7.3 h | 15.6 m / 40 g |
+| 2 | R1 outer front R, Hatch front | 7.3 h | 12.1 m / 31 g |
+| 3 | C2a battery bay front, Sharklet root R | 7.0 h | 12.1 m / 31 g |
+| 4 | C3a avionics bay front, Hatch rear | 7.1 h | 13.9 m / 36 g |
+| 5 | C3c avionics bay rear, C1 nose / camera | 7.0 h | 15.7 m / 40 g |
+| 6 | C3b avionics bay mid, Elevon R | 6.7 h | 13.3 m / 34 g |
+| 7 | R2 outer rear R, Elevon L | 6.3 h | 11.9 m / 31 g |
+| 8 | C2b battery bay rear | 6.6 h | 12.1 m / 31 g |
+| 9 | L2 outer rear L, Sharklet blade R | 6.4 h | 12.6 m / 32 g |
+| 10 | L1 outer front L, Sharklet blade L | 6.4 h | 12.2 m / 32 g |
+| 11 | Sharklet root L | 2.9 h | 4.0 m / 10 g |
 
-**Totals including brims:**
-- ABS/ASA: **67.7 h, 128.6 m (331 g)** of 1.75 mm filament.
-- LW-PLA: **66.3 h, 84.4 m (252 g)**. The LW-PLA grams are filament weight; it foams as it prints.
+**Total: 71.0 h, 135.5 m (349 g) of 1.75 mm filament**, brims included.
 
-Step 1 is short on purpose. Check the motor-plate holes against your motor screws and the tube holes against your 3 mm tube, and adjust shrinkage compensation if needed before the long plates.
+**LW-PLA set** (`print_jobs/lwpla/job_NN.3mf`; job 11 is the motor plates in PLA/PETG):
 
-If you'd rather not risk a 30–36 h plate on one failure, delete parts from a job and use PrusaSlicer's **Arrange**. Every part fits a plate on its own. The parts table on each layout sheet gives each part's base face and position.
+| Job | Parts | Time | Filament |
+|---|---|---|---|
+| 1 | R1 outer front R, Sharklet root R | 6.8 h | 8.5 m / 25 g |
+| 2 | C2a battery bay front, C1 nose / camera | 7.5 h | 9.7 m / 29 g |
+| 3 | C4 tail + nacelles | 7.4 h | 10.0 m / 30 g |
+| 4 | L1 outer front L, Sharklet root L | 6.7 h | 8.5 m / 25 g |
+| 5 | C2b battery bay rear, Hatch rear | 7.2 h | 8.7 m / 26 g |
+| 6 | C3a avionics bay front, Sharklet blade L | 7.2 h | 10.2 m / 30 g |
+| 7 | C3b avionics bay mid, Elevon R | 6.9 h | 9.3 m / 28 g |
+| 8 | C3c avionics bay rear, Hatch front | 7.3 h | 8.8 m / 26 g |
+| 9 | R2 outer rear R, Elevon L | 6.1 h | 7.4 m / 22 g |
+| 10 | L2 outer rear L, Sharklet blade R | 6.2 h | 7.6 m / 23 g |
+| 11 | Motor plate (M3), Motor plate (M3) | 0.6 h | 0.9 m / 3 g |
+
+**Total: 69.9 h, 89.6 m (267 g)** of filament weight (LW-PLA foams as it prints).
+
+Times come from PrusaSlicer 2.7 using the shipped `prusaslicer_<set>.ini`, brims included.
+- **Single parts:** every part is also an individual STL in `abs_asa/stl/` or `stl/`, already oriented with its bed face down. Load any one into PrusaSlicer to print it alone.
+- **Other combinations:** to combine parts differently, use PrusaSlicer's Arrange and keep an eye on the time estimate.
 
 ### After printing
 - Remove brims carefully, especially on the trailing edges.
@@ -121,11 +155,15 @@ Glue: medium CA + activator, or (ABS/ASA) acetone solvent welding, for printed-t
    - LW-PLA: screw the VTX to the nose deck.
    - ABS/ASA: if you fly a 4S 4000 pack, pour ~50 g of lead shot mixed with epoxy into the ballast compartment behind the camera now.
    - Route the camera cable aft.
-3. **C1 + C2.** Glue on the x = 92 mm flange. Check alignment from above and the side.
-4. **C2 + C3, C3 + C4.**
-   - Glue at x = 272 and x = 452 mm.
-   - ABS/ASA: mount the VTX on its deck behind the battery (x ≈ 247 mm) before closing the C2/C3 joint, and connect the long camera cable.
-5. **Main spars.** Epoxy a 6 mm × 250 mm tube into each side of C3 through the y = ±110 mm faces, pushed fully home (about 95 mm sits inside C3).
+3. **Centre body, nose to tail.** Glue on a flat surface, checking alignment from above and the side at each joint. Seven pieces in a row will bow if one joint is glued twisted.
+   - C1 + C2a at x = 92 mm.
+   - C2a + C2b at x = 182 mm.
+   - C2b + C3a at x = 272 mm. ABS/ASA: first mount the VTX on its deck in C2b (x ≈ 247 mm) and connect the long camera cable.
+   - C3a + C3b at x = 332 mm.
+   - C3b + C3c at x = 392 mm.
+   - C3c + C4 at x = 452 mm.
+4. **Battery strap.** Thread the 20 mm Velcro strap through the rail slots now, while the bay is easy to reach.
+5. **Main spars.** Epoxy a 6 mm × 250 mm tube into each side of the centre body through the y = ±110 mm faces of C3a/C3b, pushed fully home (about 95 mm sits inside).
 6. **Servo extensions.** Pull a 300 mm servo extension through each outer panel before gluing: from the servo pocket's diamond hole, through the joint rings, to the y = 110 face. A drinking straw or a piece of stiff wire helps.
 7. **Outer panels.**
    - Glue R1 + R2 and L1 + L2 at x = 425 mm.
@@ -149,7 +187,7 @@ Glue: medium CA + activator, or (ABS/ASA) acetone solvent welding, for printed-t
     - Mount the FC on the C3 deck. It has 30.5 × 30.5 M3 and 25.5 × 25.5 / 20 × 20 M2 holes; boards with other patterns go on foam tape.
     - Fit the receiver, the GPS (on the top skin under the hatch, or on top of C4 behind the hatch), and the ESCs.
     - The VTX antenna exits through the hole at x = 466 mm on the top centreline.
-14. **Hatch.** Press the 8 magnets (5 × 2 mm) into the hull and hatch bosses with a drop of CA. **Check the polarity:** each hatch magnet must attract its hull magnet. If you want a one-piece hatch, glue H1 and H2 together at x = 272 mm.
+14. **Hatch.** Press the 8 magnets (5 × 2 mm) into the hull bosses (just outside the battery width, at y = ±26.5 mm) and the hatch bosses with a drop of CA. **Check the polarity:** each hatch magnet must attract its hull magnet. If you want a one-piece hatch, glue H1 and H2 together at x = 272 mm.
 15. **Balance.**
     - Mark the CG at **261 mm** from the nose tip on the underside, ±60 mm either side of the centreline.
     - With the pack fully forward, the aircraft should balance level on your fingertips between **255 and 272 mm**.

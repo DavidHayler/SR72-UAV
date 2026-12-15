@@ -30,6 +30,7 @@ import mass_cg
 
 BED_W, BED_D, BED_H = 250.0, 210.0, 210.0
 GAP = 1.0           # extra clearance between brims (mm)
+TIME_CAP_H = 7.5    # max print time per job (h), from per-part PrusaSlicer times
 STEP = 2.5          # placement grid (mm)
 ROT_STEP = 15       # rotation search step (deg)
 
@@ -46,6 +47,8 @@ SETS = {
 }
 
 STANDS_ON = {
+    "C2a": "rear face x182", "C2b": "rear face x272", "C3a": "front face x272",
+    "C3b": "front face x332", "C3c": "front face x392",
     "C1": "lens face", "C2": "rear face x272", "C3": "front face x272",
     "C4": "front face x452", "R1": "rear face x425", "L1": "rear face x425",
     "R2": "front face x425", "L2": "front face x425", "E_": "inboard end",
@@ -54,7 +57,10 @@ STANDS_ON = {
     "M_": "motor face",
 }
 NICE = {
-    "C1_nose_camera": "C1 nose / camera", "C2_battery_bay": "C2 battery bay",
+    "C1_nose_camera": "C1 nose / camera",
+    "C2a_battery_bay_front": "C2a battery bay front", "C2b_battery_bay_rear": "C2b battery bay rear",
+    "C3a_avionics_bay_front": "C3a avionics bay front", "C3b_avionics_bay_mid": "C3b avionics bay mid",
+    "C3c_avionics_bay_rear": "C3c avionics bay rear", "C2_battery_bay": "C2 battery bay",
     "C3_avionics_bay": "C3 avionics bay", "C4_tail_nacelles": "C4 tail + nacelles",
     "R1_outer_front_R": "R1 outer front R", "R2_outer_rear_R": "R2 outer rear R",
     "L1_outer_front_L": "L1 outer front L", "L2_outer_rear_L": "L2 outer rear L",
@@ -136,12 +142,15 @@ def try_place(ko, placed_union):
 
 
 def pack(parts):
-    """First-fit decreasing over plates. parts: list of dicts with 'ko'."""
+    """First-fit decreasing over plates, each plate capped at TIME_CAP_H of
+    print time (per-part times from PrusaSlicer). parts: dicts with 'ko'."""
     jobs = []
-    for p in sorted(parts, key=lambda q: -q["ko"].area):
+    for p in sorted(parts, key=lambda q: (-q.get("hours", 0), -q["ko"].area)):
         placed = False
         for job in jobs:
             if job["material"] != p["material"]:
+                continue
+            if sum(q.get("hours", 0) for q in job["parts"]) + p.get("hours", 0) > TIME_CAP_H:
                 continue
             union = unary_union([q["ko_placed"] for q in job["parts"]])
             res = try_place(p["ko"], union)
@@ -281,6 +290,8 @@ def main():
         for f in os.listdir(out):
             os.remove(os.path.join(out, f))
         parts = []
+        tfile = os.path.join(HERE, cfg["out"] + "_part_times.json")
+        times = json.load(open(tfile)) if os.path.exists(tfile) else {}
         names = sorted(f[:-4] for f in os.listdir(src) if f.endswith(".stl"))
         for name in names:
             if name.startswith("M_motor_plate_M2"):
@@ -297,12 +308,13 @@ def main():
                                   stands=next(v for k, v in STANDS_ON.items() if name.startswith(k)),
                                   mass=vol / 1e3 * cfg["density"][mat],
                                   fil_m=vol / (np.pi * 0.875 ** 2) / 1e3,
+                                  hours=times.get(name, 0.0),
                                   ko=keepout(proj, base, brim)))
             print(f"  {set_key}: {name} h={height:.0f} brim={brim}", flush=True)
         jobs = pack(parts)
         # order: big modules first, small-part plates last
         jobs.sort(key=lambda j: (j["material"] != list(cfg["density"])[0],
-                                 -max(p["proj"].area for p in j["parts"])))
+                                 -sum(p.get("hours", 0) for p in j["parts"])))
         lines = [f"{cfg['label']}: {len(jobs)} print jobs on a Prusa MK3 (250 x 210 x 210 mm)", ""]
         js = []
         with PdfPages(os.path.join(out, "bed_layouts.pdf")) as pdf:
@@ -323,7 +335,8 @@ def main():
                 plt.close(fig)
                 hmax = max(p["height"] for p in job["parts"])
                 mass = sum(p["mass"] for p in job["parts"])
-                lines.append(f"Job {i:02d}  [{job['material']}]  tallest {hmax:.0f} mm  ≈{mass:.0f} g")
+                lines.append(f"Job {i:02d}  [{job['material']}]  tallest {hmax:.0f} mm  ≈{mass:.0f} g  "
+                             f"≈{sum(p.get('hours', 0) for p in job['parts']):.1f} h")
                 for p in job["parts"]:
                     cx, cy = transform_poly(p["proj"], p["place"]).centroid.coords[0]
                     lines.append(f"    {NICE.get(p['name'], p['name']):28s} on {p['stands']:24s} "

@@ -1,12 +1,28 @@
 == abs_asa  (PrusaSlicer, Original Prusa i3 MK3S/MK3S+, 0.20mm QUALITY base, Prusament ASA base)
-  job_01.3mf: 1d 12h 11m 48s  ( 36.2 h)  filament   69.5 m   178.8 g
-  job_02.3mf:  1d 5h 53m 41s  ( 29.9 h)  filament   55.2 m   142.1 g
-  job_03.3mf:      1h 37m 9s  (  1.6 h)  filament    4.0 m    10.2 g
-  TOTAL:  67.7 h    128.6 m of 1.75 mm filament    331.1 g (includes brims; LW-PLA grams are filament weight before foaming)
+  job_01.3mf:     7h 20m 22s  (  7.3 h)  filament   15.6 m    40.2 g
+  job_02.3mf:     7h 18m 30s  (  7.3 h)  filament   12.1 m    31.1 g
+  job_03.3mf:      6h 59m 2s  (  7.0 h)  filament   12.1 m    31.0 g
+  job_04.3mf:      7h 8m 27s  (  7.1 h)  filament   13.9 m    35.8 g
+  job_05.3mf:     6h 59m 37s  (  7.0 h)  filament   15.7 m    40.4 g
+  job_06.3mf:     6h 42m 39s  (  6.7 h)  filament   13.3 m    34.3 g
+  job_07.3mf:     6h 18m 47s  (  6.3 h)  filament   11.9 m    30.6 g
+  job_08.3mf:     6h 35m 22s  (  6.6 h)  filament   12.1 m    31.0 g
+  job_09.3mf:     6h 26m 28s  (  6.4 h)  filament   12.6 m    32.4 g
+  job_10.3mf:      6h 23m 9s  (  6.4 h)  filament   12.2 m    31.5 g
+  job_11.3mf:     2h 55m 28s  (  2.9 h)  filament    4.0 m    10.4 g
+  TOTAL:  71.1 h    135.5 m of 1.75 mm filament    348.7 g (includes brims; LW-PLA grams are filament weight before foaming)
 
 == lwpla  (PrusaSlicer, Original Prusa i3 MK3S/MK3S+, 0.20mm QUALITY base, Generic PLA base)
-  job_01.3mf: 1d 11h 45m 47s  ( 35.8 h)  filament   44.6 m   133.0 g
-  job_02.3mf:  1d 5h 53m 19s  ( 29.9 h)  filament   38.9 m   116.0 g
-  job_03.3mf:        36m 29s  (  0.6 h)  filament    0.9 m     2.6 g
-  TOTAL:  66.3 h     84.4 m of 1.75 mm filament    251.6 g (includes brims; LW-PLA grams are filament weight before foaming)
+  job_01.3mf:     6h 47m 10s  (  6.8 h)  filament    8.5 m    25.3 g
+  job_02.3mf:     7h 28m 41s  (  7.5 h)  filament    9.7 m    28.8 g
+  job_03.3mf:     7h 22m 28s  (  7.4 h)  filament   10.0 m    29.9 g
+  job_04.3mf:     6h 39m 40s  (  6.7 h)  filament    8.5 m    25.4 g
+  job_05.3mf:     7h 13m 17s  (  7.2 h)  filament    8.7 m    25.9 g
+  job_06.3mf:     7h 10m 26s  (  7.2 h)  filament   10.2 m    30.5 g
+  job_07.3mf:     6h 51m 25s  (  6.9 h)  filament    9.3 m    27.7 g
+  job_08.3mf:      7h 18m 3s  (  7.3 h)  filament    8.8 m    26.2 g
+  job_09.3mf:      6h 5m 12s  (  6.1 h)  filament    7.4 m    21.9 g
+  job_10.3mf:      6h 9m 45s  (  6.2 h)  filament    7.6 m    22.8 g
+  job_11.3mf:        36m 29s  (  0.6 h)  filament    0.9 m     2.6 g
+  TOTAL:  69.7 h     89.5 m of 1.75 mm filament    267.0 g (includes brims; LW-PLA grams are filament weight before foaming)
 

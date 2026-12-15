@@ -1,7 +1,7 @@
 # SR-72-inspired lifting-body FPV UAV: printable airframe
 
 Length 607 mm · wing span 450 mm (517 mm over the sharklets) · body height 70 mm (90 mm to the sharklet tips) · wing area 14.8 dm² · twin 5" pushers · Walksnail Avatar HD.
-18 printed parts for a Prusa MK3 (250 × 210 × 210 mm), in two material sets: LW-PLA and ABS/ASA hybrid. No part needs support material.
+21 printed parts for a Prusa MK3 (250 × 210 × 210 mm), none taking more than 7.4 h to print, in two material sets: LW-PLA and ABS/ASA hybrid. No part needs support material.
 
 ![iso](docs/render_iso.png)
 
@@ -100,8 +100,8 @@ The airframe is designed for efficient cruise (~25 m/s) and stable handling: thi
 
 | | Airframe | All-up with 4S 5000 |
 |---|---|---|
-| ABS/ASA set | ≈ 339 g | ≈ 1.11 kg |
-| LW-PLA set | ≈ 234 g | ≈ 1.00 kg |
+| ABS/ASA set | ≈ 347 g | ≈ 1.12 kg |
+| LW-PLA set | ≈ 241 g | ≈ 1.01 kg |
 
 The A350-style sharklets weigh about 20 g a side in ABS/ASA (root + blade). The compact pods saved about 3 g in C4.
 
@@ -127,8 +127,11 @@ How to make it lighter, from largest effect down:
 | STL | Stands on | Height (mm) | Notes |
 |---|---|---|---|
 | C1_nose_camera | flat nose/lens face | 80 | brim; lens bore vertical |
-| C2_battery_bay | rear glue face x = 272 | 180 | |
-| C3_avionics_bay | front glue face x = 272 | 180 | |
+| C2a_battery_bay_front | rear glue face x = 182 | 90 | |
+| C2b_battery_bay_rear | rear glue face x = 272 | 90 | |
+| C3a_avionics_bay_front | front glue face x = 272 | 60 | |
+| C3b_avionics_bay_mid | front glue face x = 332 | 60 | |
+| C3c_avionics_bay_rear | front glue face x = 392 | 60 | |
 | C4_tail_nacelles | front glue face x = 452 | 96 | pods close with 45° solid firewall blocks |
 | R1/L1_outer_front | rear glue face x = 425 | 180 | carries the sharklet's root leading-edge nub |
 | R2/L2_outer_rear | front glue face x = 425 | 165 | servo pocket walls run parallel to the spars (no bridge) |
@@ -149,7 +152,7 @@ How "no supports" works:
 
 ## Print jobs and bed layouts (`print_jobs/`)
 
-`python3 layout.py` packs every part onto as few MK3 plates as possible.
+`python3 layout.py` packs the parts onto MK3 plates, each capped at **7.5 h** of print time (per-part times from PrusaSlicer, in `print_jobs/<set>_part_times.json`).
 
 How the packing works:
 * It uses each part's real outline seen from above, and tries rotations in 15° steps.
@@ -159,8 +162,8 @@ How the packing works:
 
 | Set | Jobs | Parts per job | Filament (parts only) |
 |---|---|---|---|
-| ABS/ASA (`print_jobs/abs_asa/`) | 3 | 9 · 7 · 2 | ≈ 333 g |
-| LW-PLA (`print_jobs/lwpla/`) | 3 (job 3 = motor plates in PLA/PETG) | 8 · 8 · 2 | ≈ 232 g |
+| ABS/ASA (`print_jobs/abs_asa/`) | 11, each ≤ 7.5 h | 1–3 | ≈ 349 g |
+| LW-PLA (`print_jobs/lwpla/`) | 11, each ≤ 7.5 h (job 11 = motor plates in PLA/PETG) | 1–2 | ≈ 267 g |
 
 Each job folder has:
 * `job_NN.3mf`: all parts already placed in MK3 bed coordinates. Open it in PrusaSlicer, set outer-only brims of the listed width, and slice.
@@ -170,10 +173,10 @@ Each job folder has:
 
 **Print time and filament (PrusaSlicer 2.7, MK3S profile + this design's settings, brims included):**
 
-| Set | Job 1 | Job 2 | Job 3 | Total |
+| Set | Jobs | Longest job | Longest single part | Total |
 |---|---|---|---|---|
-| ABS/ASA | 36.2 h | 29.9 h | 1.6 h | **67.7 h · 128.6 m · 331 g** |
-| LW-PLA | 35.8 h | 29.9 h | 0.6 h | **66.3 h · 84.4 m · 252 g** |
+| ABS/ASA | 11 | 7.3 h | C4, 6.7 h | **71.0 h · 135.5 m · 349 g** |
+| LW-PLA | 11 | 7.5 h | C4, 7.4 h | **69.9 h · 89.6 m · 267 g** |
 
 `python3 slice_jobs.py` reproduces these: it writes `job_NN.gcode` and the exact `prusaslicer_<set>.ini` used.
 
@@ -191,7 +194,7 @@ The big ABS/ASA plates hold 7–9 tall parts. If you'd rather not risk a whole p
 | VTX | nose deck, x ≈ 70 | deck behind the battery, x ≈ 247 |
 | ESCs | beside the FC | either side of the battery, x ≈ 190 |
 | Nose ballast compartment | none | 9 cm³ behind the camera (≈ 60 g of lead shot in epoxy) |
-| Printed airframe | ≈ 234 g | ≈ 339 g |
+| Printed airframe | ≈ 241 g | ≈ 347 g |
 
 **VTX cable.** With the VTX behind the battery, the camera-to-VTX cable must be about 230 mm long. Fit a long Walksnail camera cable. The stock short cable will not reach.
 
@@ -235,9 +238,9 @@ See [`BUILD_GUIDE.md`](BUILD_GUIDE.md) section 3 for the full step-by-step order
 
 | Pack | LW-PLA (pack centre 171 mm) | ABS/ASA (pack centre 146 mm) |
 |---|---|---|
-| 4S 5000 (520 g) | CG 265 mm · 8.2 % · AUW 1.00 kg | CG 266 mm · 7.9 % · AUW 1.11 kg |
-| 4S 4500 (470 g) | CG 270 mm · 6.9 % · AUW 0.95 kg | CG 272 mm · 6.3 % · AUW 1.06 kg |
-| 4S 4000 (430 g) | CG 274 mm · 5.7 % · AUW 0.91 kg, ~34 g ballast for 8 % | CG 277 mm · 5.0 % · AUW 1.02 kg, add ~50 g ballast |
+| 4S 5000 (520 g) | CG 265 mm · 8.1 % · AUW 1.01 kg | CG 266 mm · 7.8 % · AUW 1.12 kg |
+| 4S 4500 (470 g) | CG 270 mm · 6.8 % · AUW 0.96 kg | CG 272 mm · 6.3 % · AUW 1.07 kg |
+| 4S 4000 (430 g) | CG 274 mm · 5.6 % · AUW 0.92 kg, ~36 g ballast for 8 % | CG 277 mm · 4.9 % · AUW 1.03 kg, add ~52 g ballast |
 
 * **Speeds.** At 1.10 kg (74 g/dm²) expect a stall around 13 m/s and a trimmed cruise around 25 m/s.
 * **Elevon trim.** Start at 1–2 mm reflex (trailing edge up).

@@ -1,6 +1,9 @@
 C1_nose_camera                 84.4 x   70.6 x   80.0 mm  fits MK3: YES  vol   44.0 cm3  PLA   54.5 g  overhang>45deg  1263.1 mm2  NoError
-C2_battery_bay                185.2 x  156.0 x  180.0 mm  fits MK3: YES  vol   64.8 cm3  PLA   80.4 g  overhang>45deg  1338.7 mm2  NoError
-C3_avionics_bay               191.7 x  158.9 x  180.0 mm  fits MK3: YES  vol   97.1 cm3  PLA  120.4 g  overhang>45deg  2894.6 mm2  NoError
+C2a_battery_bay_front         134.6 x  112.8 x   90.0 mm  fits MK3: YES  vol   30.8 cm3  PLA   38.2 g  overhang>45deg  1235.4 mm2  NoError
+C2b_battery_bay_rear          185.2 x  156.0 x   90.0 mm  fits MK3: YES  vol   42.7 cm3  PLA   53.0 g  overhang>45deg  1608.9 mm2  NoError
+C3a_avionics_bay_front        191.7 x  158.9 x   60.0 mm  fits MK3: YES  vol   46.7 cm3  PLA   57.9 g  overhang>45deg  2333.1 mm2  NoError
+C3b_avionics_bay_mid          191.7 x  158.9 x   60.0 mm  fits MK3: YES  vol   39.4 cm3  PLA   48.9 g  overhang>45deg  2298.2 mm2  NoError
+C3c_avionics_bay_rear         186.6 x  157.8 x   60.0 mm  fits MK3: YES  vol   35.3 cm3  PLA   43.7 g  overhang>45deg  2381.4 mm2  NoError
 C4_tail_nacelles              180.3 x  150.8 x   96.0 mm  fits MK3: YES  vol   56.6 cm3  PLA   70.2 g  overhang>45deg   215.3 mm2  NoError
 R1_outer_front_R              111.1 x   92.7 x  180.0 mm  fits MK3: YES  vol   29.8 cm3  PLA   37.0 g  overhang>45deg     0.0 mm2  NoError
 R2_outer_rear_R               102.5 x   85.9 x  165.0 mm  fits MK3: YES  vol   29.8 cm3  PLA   36.9 g  overhang>45deg   807.2 mm2  NoError
@@ -8,8 +11,8 @@ L1_outer_front_L              111.1 x   92.7 x  180.0 mm  fits MK3: YES  vol   2
 L2_outer_rear_L               102.5 x   85.9 x  165.0 mm  fits MK3: YES  vol   29.8 cm3  PLA   36.9 g  overhang>45deg   807.4 mm2  NoError
 E_elevon_R                     81.3 x   67.9 x   96.0 mm  fits MK3: YES  vol   10.0 cm3  PLA   12.4 g  overhang>45deg    81.9 mm2  NoError
 E_elevon_L                     81.3 x   67.9 x   96.0 mm  fits MK3: YES  vol   10.0 cm3  PLA   12.4 g  overhang>45deg    81.9 mm2  NoError
-H1_hatch_front                 54.5 x   45.1 x  201.6 mm  fits MK3: YES  vol    8.9 cm3  PLA   11.1 g  overhang>45deg   111.1 mm2  NoError
-H2_hatch_rear                  52.4 x   43.8 x   87.6 mm  fits MK3: YES  vol    3.5 cm3  PLA    4.3 g  overhang>45deg   101.9 mm2  NoError
+H1_hatch_front                 54.5 x   45.1 x  201.6 mm  fits MK3: YES  vol    8.8 cm3  PLA   10.9 g  overhang>45deg   103.6 mm2  NoError
+H2_hatch_rear                  52.4 x   43.7 x   87.6 mm  fits MK3: YES  vol    3.4 cm3  PLA    4.2 g  overhang>45deg    94.3 mm2  NoError
 S_sharklet_root_R              41.8 x   34.6 x  165.6 mm  fits MK3: YES  vol   12.0 cm3  PLA   14.9 g  overhang>45deg    46.4 mm2  NoError
 T_sharklet_blade_R            112.7 x   94.0 x   50.0 mm  fits MK3: YES  vol   19.9 cm3  PLA   24.7 g  overhang>45deg     0.0 mm2  NoError
 S_sharklet_root_L              41.8 x   34.6 x  165.6 mm  fits MK3: YES  vol   12.0 cm3  PLA   14.9 g  overhang>45deg    46.4 mm2  NoError
@@ -64,7 +67,7 @@ M_motor_plate_M2_12x12_16x16   35.0 x   35.0 x    4.0 mm  fits MK3: YES  vol    
   97.0,
   249.0
  ],
- "sharklet_root_cm3": 12.00147456925723,
+ "sharklet_root_cm3": 12.001474569257232,
  "sharklet_blade_cm3": 19.891797577525168,
  "winglet_tubes": [
   [
