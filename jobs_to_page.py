@@ -6,19 +6,22 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, "viewer", "index.html")
 START, END = "<!-- JOBS:START -->", "<!-- JOBS:END -->"
+JOBS = os.environ.get("SR72_VIEW_JOBS", "abs_asa")          # print_jobs/<set>
+W, D = (256, 256) if "bambu" in JOBS else (250, 210)
+PRINTER = "Bambu Lab X1/P1S" if "bambu" in JOBS else "MK3"
 
 
 def path(rings):
-    return " ".join("M" + " L".join(f"{x:.1f},{210 - y:.1f}" for x, y in r) + " Z" for r in rings)
+    return " ".join("M" + " L".join(f"{x:.1f},{D - y:.1f}" for x, y in r) + " Z" for r in rings)
 
 
 def plate_svg(job):
-    out = [f'<svg viewBox="-6 -6 262 222" role="img" aria-label="Bed layout for print job {job["job"]}">',
-           '<rect x="0" y="0" width="250" height="210" class="bed"/>']
-    for gx in range(50, 250, 50):
-        out.append(f'<line x1="{gx}" y1="0" x2="{gx}" y2="210" class="grid"/>')
-    for gy in range(50, 210, 50):
-        out.append(f'<line x1="0" y1="{gy}" x2="250" y2="{gy}" class="grid"/>')
+    out = [f'<svg viewBox="-6 -6 {W + 12} {D + 12}" role="img" aria-label="Bed layout for print job {job["job"]}">',
+           f'<rect x="0" y="0" width="{W}" height="{D}" class="bed"/>']
+    for gx in range(50, W, 50):
+        out.append(f'<line x1="{gx}" y1="0" x2="{gx}" y2="{D}" class="grid"/>')
+    for gy in range(50, D, 50):
+        out.append(f'<line x1="0" y1="{gy}" x2="{W}" y2="{gy}" class="grid"/>')
     for k, p in enumerate(job["parts"], 1):
         out.append(f'<path d="{path(p["proj"])}" class="outline" fill-rule="evenodd"/>')
         if p["base"]:
@@ -26,7 +29,7 @@ def plate_svg(job):
     for k, p in enumerate(job["parts"], 1):
         xs = [x for r in p["proj"] for x, _ in r]
         ys = [y for r in p["proj"] for _, y in r]
-        cx, cy = (min(xs) + max(xs)) / 2, 210 - (min(ys) + max(ys)) / 2
+        cx, cy = (min(xs) + max(xs)) / 2, D - (min(ys) + max(ys)) / 2
         out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="7" class="tag"/>'
                    f'<text x="{cx:.1f}" y="{cy + 3.2:.1f}" class="tagt">{k}</text>')
     out.append("</svg>")
@@ -34,7 +37,7 @@ def plate_svg(job):
 
 
 def main():
-    jobs = json.load(open(os.path.join(HERE, "print_jobs", "abs_asa", "jobs.json")))
+    jobs = json.load(open(os.path.join(HERE, "print_jobs", JOBS, "jobs.json")))
     cards = []
     for j in jobs:
         items = "".join(f'<li><b>{k}</b> {p["label"]} <span class="n">{p["height"]:.0f} mm · brim {p["brim"]:.0f}</span></li>'
@@ -48,7 +51,7 @@ def main():
     html = f'''{START}
   <section class="jobs">
     <h2>Print jobs</h2>
-    <p>The ABS/ASA set fits on {len(jobs)} plates of the 250 × 210 mm MK3 bed, about {total:.0f} g in parts. Dark areas are first-layer contact, light areas the outline seen from above, and the bed's front edge is at the bottom of each drawing. Each plate has a ready-placed <code>job_NN.3mf</code> and a printable A4 sheet in <code>print_jobs/abs_asa/</code>.</p>
+    <p>The ABS/ASA set fits on {len(jobs)} plates of the {W} × {D} mm {PRINTER} bed, about {total:.0f} g in parts. Dark areas are first-layer contact, light areas the outline seen from above, and the bed's front edge is at the bottom of each drawing. Each plate has a ready-placed <code>job_NN.3mf</code> and a printable A4 sheet in <code>print_jobs/{JOBS}/</code>.</p>
     <div class="jobgrid">
       {"".join(cards)}
     </div>

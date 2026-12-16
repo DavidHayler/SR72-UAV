@@ -9,7 +9,7 @@ import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MATERIAL = os.environ.get("SR72_MATERIAL", "abs")
-SRC = os.path.join(HERE, "abs_asa") if MATERIAL == "abs" else HERE
+SRC = os.path.join(HERE, os.environ.get("SR72_VIEW_SRC", "abs_asa")) if MATERIAL == "abs" else HERE
 OUT = os.path.join(HERE, "viewer")
 os.makedirs(OUT, exist_ok=True)
 
@@ -20,7 +20,7 @@ EXPLODE = {
     "C2a_battery_bay_front": (-40, 0, 0), "C2b_battery_bay_rear": (-15, 0, 0),
     "C3a_avionics_bay_front": (15, 0, 0), "C3b_avionics_bay_mid": (35, 0, 0),
     "C3c_avionics_bay_rear": (55, 0, 0), "C2_battery_bay": (-25, 0, 0), "C3_avionics_bay": (25, 0, 0),
-    "C4_tail_nacelles": (80, 0, 0), "R1_outer_front_R": (-10, 70, 0), "R2_outer_rear_R": (30, 70, 0),
+    "C4_tail_nacelles": (80, 0, 0), "C3_avionics_tail": (45, 0, 0), "R1_outer_front_R": (-10, 70, 0), "R2_outer_rear_R": (30, 70, 0),
     "L1_outer_front_L": (-10, -70, 0), "L2_outer_rear_L": (30, -70, 0),
     "E_elevon_R": (60, 100, -10), "E_elevon_L": (60, -100, -10),
     "H1_hatch_front": (-10, 0, 70), "H2_hatch_rear": (20, 0, 70),
