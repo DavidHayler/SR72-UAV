@@ -1,23 +1,23 @@
-ABS/ASA Bambu Lab set: 2 print jobs on a Bambu Lab X1/P1S (256 x 256 x 256 mm)
+ABS/ASA hybrid Bambu Lab set: 2 print jobs on a Bambu Lab X1/P1S (256 x 256 mm plate, 250 mm print height)
 
-Job 01  [ABS/ASA]  tallest 248 mm  ≈236 g  (slice in Bambu Studio for time)
-    C2 battery bay               on rear face x300           h 208.0  brim 10  ≈ 62.1 g  centre ( 99.2, 99.3) rot 0°
-    C3 avionics tail             on front face x300          h 248.0  brim 10  ≈ 91.4 g  centre (201.3,120.1) rot 150°
-    L1 outer front L             on rear face x425           h 180.0  brim 10  ≈ 23.4 g  centre (129.6,184.5) rot 240°
-    L2 outer rear L              on front face x425          h 165.0  brim 10  ≈ 24.9 g  centre ( 58.0, 54.1) rot 0°
-    C1 nose camera               on lens face (nose down)    h  80.0  brim 10  ≈ 17.3 g  centre ( 57.3,217.3) rot 180°
-    Sharklet blade R             on split face, spine up     h  50.0  brim 10  ≈  9.2 g  centre (239.5,186.3) rot 225°
-    Hatch front                  on split face x272          h 201.6  brim 10  ≈  7.6 g  centre ( 27.5, 27.6) rot 180°
-Job 02  [ABS/ASA]  tallest 180 mm  ≈99 g  (slice in Bambu Studio for time)
-    R1 outer front R             on rear face x425           h 180.0  brim 10  ≈ 23.4 g  centre ( 64.0, 63.0) rot 0°
-    R2 outer rear R              on front face x425          h 165.0  brim 10  ≈ 24.9 g  centre (120.2, 42.7) rot 75°
-    Sharklet blade L             on split face, spine up     h  50.0  brim 10  ≈  9.2 g  centre (193.6, 45.4) rot 165°
-    Elevon R                     on inboard end              h  96.0  brim 10  ≈  6.6 g  centre ( 19.7, 82.7) rot 210°
-    Elevon L                     on inboard end              h  96.0  brim 10  ≈  6.6 g  centre (150.5,106.8) rot 180°
-    Sharklet root R              on front face x425          h 165.6  brim 10  ≈ 11.1 g  centre (194.7, 89.4) rot 120°
-    Sharklet root L              on front face x425          h 165.6  brim 10  ≈ 11.1 g  centre (235.2,112.2) rot 315°
-    Hatch rear                   on split face x272          h  87.6  brim 10  ≈  2.9 g  centre (212.7, 16.0) rot 45°
-    Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.3 g  centre ( 66.0,121.0) rot 0°
-    Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.3 g  centre (123.5,128.5) rot 0°
+Job 01  [ABS/ASA]  tallest 248 mm  ≈241 g  (slice in Bambu Studio for time)
+    C2 battery bay               on rear face x300           h 208.0  brim 10  ≈ 62.1 g  centre (101.3,101.2) rot 0°
+    C3 avionics tail             on front face x300          h 248.0  brim 10  ≈ 91.5 g  centre (223.6,132.5) rot 135°
+    R1 outer front R             on rear face x425           h 180.0  brim 10  ≈ 23.4 g  centre (158.3,152.1) rot 60°
+    L2 outer rear L              on front face x425          h 165.0  brim 10  ≈ 24.9 g  centre ( 59.9, 55.8) rot 0°
+    R2 outer rear R              on front face x425          h 165.0  brim 10  ≈ 24.9 g  centre ( 80.9,195.0) rot 180°
+    Elevon L                     on inboard end              h  96.0  brim 10  ≈  6.6 g  centre (137.0,231.3) rot 330°
+    Hatch front                  on split face x272          h 201.6  brim 10  ≈  7.6 g  centre ( 32.1, 29.5) rot 180°
+Job 02  [ABS/ASA]  tallest 180 mm  ≈93 g  (slice in Bambu Studio for time)
+    L1 outer front L             on rear face x425           h 180.0  brim 10  ≈ 23.4 g  centre ( 34.2, 68.4) rot 60°
+    C1 nose camera               on lens face (nose down)    h  80.0  brim 10  ≈ 17.3 g  centre ( 95.9, 48.2) rot 165°
+    Sharklet blade R             on split face, spine up     h  50.0  brim 10  ≈  9.2 g  centre (157.2, 54.9) rot 90°
+    Sharklet blade L             on split face, spine up     h  50.0  brim 10  ≈  9.2 g  centre (192.4, 67.2) rot 270°
+    Elevon R                     on inboard end              h  96.0  brim 10  ≈  6.6 g  centre (222.8, 83.1) rot 255°
+    Sharklet root L              on front face x425          h 165.6  brim 10  ≈ 11.1 g  centre ( 65.1,105.1) rot 300°
+    Sharklet root R              on front face x425          h 165.6  brim 10  ≈ 11.1 g  centre (127.7,126.7) rot 135°
+    Hatch rear                   on split face x272          h  87.6  brim 10  ≈  2.9 g  centre (230.4,122.5) rot 150°
+    Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.3 g  centre (175.5,140.5) rot 0°
+    Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.3 g  centre ( 45.5,155.5) rot 0°
 
-Total ≈ 334 g of filament in parts (add ~5-10 % for brims and purge).
+Total ≈ 335 g of filament in parts (add ~5-10 % for brims and purge).

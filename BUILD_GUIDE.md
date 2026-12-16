@@ -287,7 +287,7 @@ The 83 g of extra flanges sit at x ≈ 369 mm, behind the CG, so the 2 h aircraf
 
 ## 7. Bambu Lab set: biggest pieces (`abs_asa_bambu/`)
 
-This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 × 256 mm). The pieces are as big as that bed allows, there is no print-time limit, **no piece needs support**, and every joint has a glue flange on both faces. The airframe and all its features are the same as the 7.5 h ABS/ASA set (section 1). Only the cuts are different.
+This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studio allows 250 mm of print height, so C3 at 248 mm fits with 2 mm to spare). The pieces are as big as that bed allows, there is no print-time limit, **no piece needs support**, and every joint has a glue flange on both faces. The airframe and all its features are the same as the 7.5 h ABS/ASA set (section 1). Only the cuts are different.
 
 ### Pieces (17 printed parts, 2 plates)
 
@@ -310,10 +310,11 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 × 256 mm). The piece
 - Weight: 334 g printed, the lightest set, because it has the fewest joints.
 
 ### Printing on the Bambu
-- `print_jobs/abs_asa_bambu/job_01.3mf` and `job_02.3mf` hold everything on two plates. Each plate has a layout sheet (`job_NN.png`, `bed_layouts.pdf`).
+- `print_jobs/abs_asa_bambu/job_01.3mf` and `job_02.3mf` hold everything on two plates. Each plate has a layout sheet (`job_NN.png`, `bed_layouts.pdf`). The plates keep clear of Bambu's 18 × 28 mm no-print corner at the front left and 2 mm from every plate edge, brims included. Don't press Arrange or Auto-orient after loading them.
 - Alternatively, load the single STLs from `abs_asa_bambu/stl/` and plate them yourself. **Keep each part standing as exported (z = 0 is the glue face)**. Don't let the slicer auto-orient them, and turn supports **off**.
-- **Material:** ASA (or ABS) in an enclosed printer (X1C or P1S, door and lid closed). Use 0.2 mm layers, **1 wall** (Arachne), 10 % gyroid, 3 top and 3 bottom layers, and a 100 °C textured PEI plate with glue stick.
+- **Material:** ABS/ASA hybrid in an enclosed printer (X1C or P1S, door and lid closed). Use 0.2 mm layers, **1 wall** (Arachne), 10 % gyroid, 3 top and 3 bottom layers, and a 100 °C textured PEI plate with glue stick.
 - **Tall thin parts** (C2 is 208 mm, C3 248 mm): use a 10 mm brim, outer wall ≤ 60 mm/s, and reduced acceleration on the outer wall. Keep the aux fan off. At full Bambu speed a 0.45 mm wall that tall can wobble.
+- Print plate 2 first: it is the shorter plate and has the motor plates, sharklets and L1, so you can check the 3 mm and 6 mm tube fits and the shrinkage before the big plate.
 - If one plate failing would hurt, print C2 and C3 on their own plates. The single STLs make that easy.
 - G-code isn't included: slice the 3MF or STLs in Bambu Studio for your exact printer, nozzle and filament.
 

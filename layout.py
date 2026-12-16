@@ -34,6 +34,8 @@ BED_W, BED_D, BED_H = 250.0, 210.0, 210.0
 GAP = 1.0           # extra clearance between brims (mm)
 TIME_CAP_H = 7.5    # max print time per job (h), from per-part PrusaSlicer times
 STEP = 2.5          # placement grid (mm)
+EXCL = None         # printer's no-print zone on the plate (shapely polygon), set per printer
+MARGIN = 0.0        # clearance kept from the plate edges (mm), set per printer
 ROT_STEP = 15       # rotation search step (deg)
 
 SETS = {
@@ -53,9 +55,11 @@ SETS = {
                            "enclosure 35-45 °C · nozzle 250-260 °C · bed 100-110 °C · fan 0-15 % · "
                            "shrinkage comp. 0.5-0.7 %"),
     # biggest pieces for a Bambu Lab X1/P1S (build with SR72_SPLIT=bambu SR72_OUT=abs_asa_bambu)
-    "bambu": dict(src="abs_asa_bambu/stl", out="print_jobs/abs_asa_bambu", label="ABS/ASA Bambu Lab set",
+    "bambu": dict(src="abs_asa_bambu/stl", out="print_jobs/abs_asa_bambu", label="ABS/ASA hybrid Bambu Lab set",
                   brim_tall=10.0, density={"ABS/ASA": 1.06}, info="abs_asa_bambu/parts_info.json",
-                  bed=(256.0, 256.0, 256.0), slicer="Bambu Studio", printer="Bambu Lab X1/P1S (256 x 256 x 256 mm)",
+                  bed=(256.0, 256.0, 250.0), slicer="Bambu Studio",
+                  # Bambu Studio X1/P1S profiles: 250 mm print height, front-left 18 x 28 mm no-print zone
+                  exclude=(0.0, 0.0, 18.0, 28.0), margin=2.0, printer="Bambu Lab X1/P1S (256 x 256 mm plate, 250 mm print height)",
                   settings="0.2 mm layers · 1 wall (0.45 mm) · Arachne · 10 % gyroid · supports OFF · "
                            "enclosure closed · nozzle 250-260 °C · bed 100 °C · aux fan off · "
                            "outer wall <= 60 mm/s on tall parts"),
@@ -136,8 +140,10 @@ def try_place(ko, placed_union):
         w, h = maxx - minx, maxy - miny
         if w > BED_W or h > BED_D:
             continue
-        ys = np.arange(0, BED_D - h + 1e-6, STEP)
-        xs = np.arange(0, BED_W - w + 1e-6, STEP)
+        if w > BED_W - 2 * MARGIN or h > BED_D - 2 * MARGIN:
+            continue
+        ys = np.arange(MARGIN, BED_D - MARGIN - h + 1e-6, STEP)
+        xs = np.arange(MARGIN, BED_W - MARGIN - w + 1e-6, STEP)
         found = None
         for y in ys:
             if best is not None and y > best[0] + 1e-9:
@@ -169,14 +175,14 @@ def pack(parts, cap=None):
                 continue
             if sum(q.get("hours", 0) for q in job["parts"]) + p.get("hours", 0) > cap:
                 continue
-            union = unary_union([q["ko_placed"] for q in job["parts"]])
+            union = unary_union([q["ko_placed"] for q in job["parts"]] + ([EXCL] if EXCL is not None else []))
             res = try_place(p["ko"], union)
             if res:
                 job["parts"].append(dict(p, place=res, ko_placed=transform_poly(p["ko"], res)))
                 placed = True
                 break
         if not placed:
-            res = try_place(p["ko"], None)
+            res = try_place(p["ko"], EXCL)
             if res is None:
                 raise RuntimeError(f"{p['name']} does not fit the bed")
             jobs.append(dict(material=p["material"],
@@ -208,6 +214,11 @@ def draw_sheet(fig, job, idx, njobs, cfg, set_key):
     ax.set_aspect("equal")
     ax.axis("off")
     ax.add_patch(mpatches.Rectangle((0, 0), BED_W, BED_D, fc="#f3f4f6", ec="#222", lw=1.2))
+    if EXCL is not None:
+        ex0, ey0, ex1, ey1 = EXCL.bounds
+        ax.add_patch(mpatches.Rectangle((ex0, ey0), ex1 - ex0, ey1 - ey0, fc="#e7b4b4", ec="#a33", lw=0.6,
+                                        hatch="///", zorder=1.5))
+        ax.text((ex0 + ex1) / 2, ey1 + 3, "no-print", ha="center", fontsize=5.5, color="#a33")
     for gx in range(0, int(BED_W) + 1, 50):
         ax.plot([gx, gx], [0, BED_D], color="#d5d9de", lw=0.5, zorder=0.5)
         ax.text(gx, -5, f"{gx}", ha="center", va="top", fontsize=6, color="#555")
@@ -245,7 +256,7 @@ def draw_sheet(fig, job, idx, njobs, cfg, set_key):
     hmax = max(p["height"] for p in job["parts"])
     mass = sum(p["mass"] for p in job["parts"])
     fil = sum(p["fil_m"] for p in job["parts"])
-    fig.text(0.04, 0.915, f"Material: {mats}   ·   tallest part {hmax:.0f} mm   ·   "
+    fig.text(0.04, 0.915, f"Material: {mats}{' hybrid' if mats == 'ABS/ASA' else ''}   ·   tallest part {hmax:.0f} mm   ·   "
                           f"≈ {mass:.0f} g / {fil:.1f} m of 1.75 mm filament (parts only, brim excluded)",
              fontsize=9)
     import textwrap
@@ -303,11 +314,13 @@ def main():
     import matplotlib.pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
     summary_all = {}
-    global BED_W, BED_D, BED_H
+    global BED_W, BED_D, BED_H, EXCL, MARGIN
     want = [a for a in sys.argv[1:] if a in SETS] or list(DEFAULT_SETS)
     for set_key in want:
         cfg = SETS[set_key]
         BED_W, BED_D, BED_H = cfg.get("bed", (250.0, 210.0, 210.0))
+        EXCL = sbox(*cfg["exclude"]) if cfg.get("exclude") else None
+        MARGIN = cfg.get("margin", 0.0)
         info = json.load(open(os.path.join(HERE, cfg["info"]))) if cfg.get("info") else {}
         NICE.update({k: v["label"] for k, v in info.items()})
         src = os.path.join(HERE, cfg["src"])
