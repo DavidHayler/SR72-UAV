@@ -1,0 +1,33 @@
+Printed parts (aircraft frame):
+  C1_nose_camera                 16.4 cm3 printed  ( 20.3 g PLA)  x_cg   43.1
+  C2_battery_bay                 58.6 cm3 printed  ( 72.6 g PLA)  x_cg  215.5
+  C3_avionics_tail               86.2 cm3 printed  (106.9 g PLA)  x_cg  426.7
+  E_elevon_L                      6.3 cm3 printed  (  7.8 g PLA)  x_cg  519.8
+  E_elevon_R                      6.3 cm3 printed  (  7.8 g PLA)  x_cg  519.8
+  H1_hatch_front                  7.2 cm3 printed  (  8.9 g PLA)  x_cg  178.3
+  H2_hatch_rear                   2.8 cm3 printed  (  3.4 g PLA)  x_cg  308.4
+  L1_outer_front_L               22.0 cm3 printed  ( 27.3 g PLA)  x_cg  375.1
+  L2_outer_rear_L                23.5 cm3 printed  ( 29.2 g PLA)  x_cg  469.5
+  M_motor_plate_L                 1.2 cm3 printed  (  1.5 g PLA)  x_cg  550.1
+  M_motor_plate_R                 1.2 cm3 printed  (  1.5 g PLA)  x_cg  550.1
+  R1_outer_front_R               22.0 cm3 printed  ( 27.3 g PLA)  x_cg  375.1
+  R2_outer_rear_R                23.5 cm3 printed  ( 29.2 g PLA)  x_cg  469.5
+  S_sharklet_root_L              10.5 cm3 printed  ( 13.0 g PLA)  x_cg  501.6
+  S_sharklet_root_R              10.5 cm3 printed  ( 13.0 g PLA)  x_cg  501.6
+  T_sharklet_blade_L              8.7 cm3 printed  ( 10.7 g PLA)  x_cg  531.3
+  T_sharklet_blade_R              8.7 cm3 printed  ( 10.7 g PLA)  x_cg  531.3
+
+=== PLA: printed airframe 391 g (CG x=375 mm), components 249 g
+  battery 250 g -> centre it at x =   -26 mm  | AUW  890 g  wing loading   60 g/dm2
+  battery 330 g -> centre it at x =    44 mm  | AUW  970 g  wing loading   65 g/dm2
+  battery 450 g -> centre it at x =   102 mm  | AUW 1090 g  wing loading   73 g/dm2
+
+=== LW-PLA (foamed): printed airframe 196 g (CG x=375 mm), components 249 g
+  battery 250 g -> centre it at x =    63 mm  | AUW  695 g  wing loading   47 g/dm2
+  battery 330 g -> centre it at x =   111 mm  | AUW  775 g  wing loading   52 g/dm2
+  battery 450 g -> centre it at x =   151 mm  | AUW  895 g  wing loading   60 g/dm2
+
+=== ABS/ASA: printed airframe 334 g (CG x=375 mm), components 249 g
+  battery 250 g -> centre it at x =     0 mm  | AUW  833 g  wing loading   56 g/dm2
+  battery 330 g -> centre it at x =    63 mm  | AUW  913 g  wing loading   61 g/dm2
+  battery 450 g -> centre it at x =   116 mm  | AUW 1033 g  wing loading   69 g/dm2

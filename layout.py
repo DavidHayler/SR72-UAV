@@ -3,6 +3,7 @@ Bed layouts / print jobs for the Prusa MK3 (250 x 210 mm, 210 mm tall).
 
     python3 layout.py            -> print_jobs/lwpla/ and print_jobs/abs_asa/
     python3 layout.py abs2h      -> print_jobs/abs_asa_2h/ (2-hour split, every job <= 2 h)
+    python3 layout.py bambu      -> print_jobs/abs_asa_bambu/ (big pieces, Bambu Lab X1/P1S 256 mm bed)
         job_NN.3mf   all parts of the job placed on the bed (open in PrusaSlicer)
         job_NN.stl   same, single file
         job_NN.png   printable layout sheet
@@ -51,6 +52,13 @@ SETS = {
                   settings="0.2 mm layers · 1 perimeter (0.45 mm) · Arachne · 10 % gyroid · supports OFF · "
                            "enclosure 35-45 °C · nozzle 250-260 °C · bed 100-110 °C · fan 0-15 % · "
                            "shrinkage comp. 0.5-0.7 %"),
+    # biggest pieces for a Bambu Lab X1/P1S (build with SR72_SPLIT=bambu SR72_OUT=abs_asa_bambu)
+    "bambu": dict(src="abs_asa_bambu/stl", out="print_jobs/abs_asa_bambu", label="ABS/ASA Bambu Lab set",
+                  brim_tall=10.0, density={"ABS/ASA": 1.06}, info="abs_asa_bambu/parts_info.json",
+                  bed=(256.0, 256.0, 256.0), slicer="Bambu Studio", printer="Bambu Lab X1/P1S (256 x 256 x 256 mm)",
+                  settings="0.2 mm layers · 1 wall (0.45 mm) · Arachne · 10 % gyroid · supports OFF · "
+                           "enclosure closed · nozzle 250-260 °C · bed 100 °C · aux fan off · "
+                           "outer wall <= 60 mm/s on tall parts"),
 }
 DEFAULT_SETS = ("lwpla", "abs")
 
@@ -206,7 +214,7 @@ def draw_sheet(fig, job, idx, njobs, cfg, set_key):
     for gy in range(0, int(BED_D) + 1, 50):
         ax.plot([0, BED_W], [gy, gy], color="#d5d9de", lw=0.5, zorder=0.5)
         ax.text(-3, gy, f"{gy}", ha="right", va="center", fontsize=6, color="#555")
-    ax.text(BED_W / 2, -12, "FRONT OF PRINTER  (X →, Y ↑, origin front-left, MK3 coordinates)",
+    ax.text(BED_W / 2, -12, "FRONT OF PRINTER  (X →, Y ↑, origin front-left)",
             ha="center", va="top", fontsize=7, color="#333")
 
     def patch(poly, **kw):
@@ -243,8 +251,8 @@ def draw_sheet(fig, job, idx, njobs, cfg, set_key):
     import textwrap
     foot = ("Settings: " + cfg["settings"] + "\n" +
             "Legend: dark = first-layer contact · light = full outline seen from above · dashed = brim area "
-            "kept clear. Load job_%02d.3mf in PrusaSlicer for this exact arrangement; use outer-only brims of "
-            "the width listed per part." % idx)
+            "kept clear. Load job_%02d.3mf in %s for this exact arrangement; use outer-only brims of "
+            "the width listed per part." % (idx, cfg.get("slicer", "PrusaSlicer")))
     fig.text(0.04, 0.025, "\n".join(textwrap.fill(t, 150) for t in foot.split("\n")), fontsize=7.2,
              va="bottom", linespacing=1.5)
 
@@ -272,7 +280,10 @@ def draw_sheet(fig, job, idx, njobs, cfg, set_key):
     if any(n.startswith(("H1", "H2")) for n in names):
         tips.append("Hatch halves are tall and thin: full brim, no part-cooling on the first 5 mm.")
     if any(n.startswith(("R2", "L2")) for n in names):
-        tips.append("R2/L2: the servo-pocket roof is a 13 mm bridge; normal bridge settings are fine.")
+        tips.append("R2/L2: the servo pocket has 45-deg end walls (no bridge), print as is.")
+    if cfg.get("bed") and any(n.startswith(("C2", "C3")) for n in names):
+        tips.append("C2/C3 are 208/248 mm tall thin shells: 10 mm brim, outer wall <= 60 mm/s, "
+                    "door and lid closed, no aux fan.")
     if any(n.startswith("S_") for n in names):
         tips.append("Sharklet roots lean outward as they grow (30 deg): full brim, slow outer walls.")
     if any(n.startswith("T_") for n in names):
@@ -292,9 +303,11 @@ def main():
     import matplotlib.pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
     summary_all = {}
+    global BED_W, BED_D, BED_H
     want = [a for a in sys.argv[1:] if a in SETS] or list(DEFAULT_SETS)
     for set_key in want:
         cfg = SETS[set_key]
+        BED_W, BED_D, BED_H = cfg.get("bed", (250.0, 210.0, 210.0))
         info = json.load(open(os.path.join(HERE, cfg["info"]))) if cfg.get("info") else {}
         NICE.update({k: v["label"] for k, v in info.items()})
         src = os.path.join(HERE, cfg["src"])
@@ -329,7 +342,8 @@ def main():
         # order: big modules first, small-part plates last
         jobs.sort(key=lambda j: (j["material"] != list(cfg["density"])[0],
                                  -sum(p.get("hours", 0) for p in j["parts"])))
-        lines = [f"{cfg['label']}: {len(jobs)} print jobs on a Prusa MK3 (250 x 210 x 210 mm)", ""]
+        lines = [f"{cfg['label']}: {len(jobs)} print jobs on a "
+                 f"{cfg.get('printer', 'Prusa MK3 (250 x 210 x 210 mm)')}", ""]
         js = []
         with PdfPages(os.path.join(out, "bed_layouts.pdf")) as pdf:
             for i, job in enumerate(jobs, 1):
@@ -350,7 +364,8 @@ def main():
                 hmax = max(p["height"] for p in job["parts"])
                 mass = sum(p["mass"] for p in job["parts"])
                 lines.append(f"Job {i:02d}  [{job['material']}]  tallest {hmax:.0f} mm  ≈{mass:.0f} g  "
-                             f"≈{sum(p.get('hours', 0) for p in job['parts']):.1f} h")
+                             + (f"≈{sum(p.get('hours', 0) for p in job['parts']):.1f} h" if times else
+                                "(slice in " + cfg.get("slicer", "PrusaSlicer") + " for time)"))
                 for p in job["parts"]:
                     cx, cy = transform_poly(p["proj"], p["place"]).centroid.coords[0]
                     lines.append(f"    {NICE.get(p['name'], p['name']):28s} on {p['stands']:24s} "

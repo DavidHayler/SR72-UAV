@@ -1,0 +1,40 @@
+C1_nose_camera                 unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C2_battery_bay                 unsupported   175.1 mm2 in  12 features; widest unsupported span  2.0 mm
+      z=  34.1  area   95.9 mm2  span<=  2.0 mm  length  29.3 mm  at (-12,-12)
+      z= 206.1  area   14.3 mm2  span<=  1.0 mm  length   6.2 mm  at (-7,-25)
+      z= 206.1  area   10.0 mm2  span<=  1.0 mm  length   6.1 mm  at (-25,-7)
+      z= 185.7  area    7.6 mm2  span<=  2.0 mm  length   3.8 mm  at (-1,37)
+      z= 185.7  area    7.6 mm2  span<=  2.0 mm  length   4.1 mm  at (37,-1)
+      z=   9.7  area    6.7 mm2  span<=  2.0 mm  length   3.1 mm  at (29,-9)
+C3_avionics_tail               unsupported    38.1 mm2 in   4 features; widest unsupported span  2.0 mm
+      z= 242.5  area   12.3 mm2  span<=  1.0 mm  length   7.2 mm  at (-55,58)
+      z= 242.5  area   12.3 mm2  span<=  1.0 mm  length   7.2 mm  at (58,-55)
+      z=  13.7  area    6.8 mm2  span<=  2.0 mm  length   3.1 mm  at (11,-26)
+      z=  13.7  area    6.8 mm2  span<=  2.0 mm  length   3.1 mm  at (-26,11)
+E_elevon_L                     unsupported    56.6 mm2 in   1 features; widest unsupported span  2.0 mm
+      z=  95.1  area   56.6 mm2  span<=  2.0 mm  length  17.0 mm  at (16,13)
+E_elevon_R                     unsupported    56.5 mm2 in   1 features; widest unsupported span  2.0 mm
+      z=  95.1  area   56.5 mm2  span<=  2.0 mm  length  17.1 mm  at (13,16)
+H1_hatch_front                 unsupported    22.6 mm2 in   6 features; widest unsupported span  1.0 mm
+      z= 158.9  area    3.9 mm2  span<=  1.0 mm  length   2.5 mm  at (-17,21)
+      z= 158.9  area    3.9 mm2  span<=  1.0 mm  length   2.7 mm  at (21,-17)
+      z= 187.1  area    3.9 mm2  span<=  1.0 mm  length   2.7 mm  at (5,5)
+      z=   5.1  area    3.8 mm2  span<=  1.0 mm  length   2.7 mm  at (-5,-5)
+      z=  10.9  area    3.5 mm2  span<=  1.0 mm  length   2.1 mm  at (-22,15)
+      z=  10.9  area    3.5 mm2  span<=  1.0 mm  length   2.1 mm  at (15,-22)
+H2_hatch_rear                  unsupported    18.4 mm2 in   5 features; widest unsupported span  1.0 mm
+      z=   5.1  area    3.9 mm2  span<=  1.0 mm  length   2.7 mm  at (-1,-1)
+      z=  42.9  area    3.6 mm2  span<=  1.0 mm  length   2.3 mm  at (21,-17)
+      z=  10.9  area    3.6 mm2  span<=  1.0 mm  length   2.3 mm  at (18,-20)
+      z=  10.9  area    3.6 mm2  span<=  1.0 mm  length   2.3 mm  at (-20,18)
+      z=  42.9  area    3.6 mm2  span<=  1.0 mm  length   2.2 mm  at (-17,21)
+L1_outer_front_L               unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+L2_outer_rear_L                unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+M_motor_plate_M2_12x12_16x16   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+M_motor_plate_M3_16x16_16x19   unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+R1_outer_front_R               unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+R2_outer_rear_R                unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+S_sharklet_root_L              unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+S_sharklet_root_R              unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+T_sharklet_blade_L             unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+T_sharklet_blade_R             unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm

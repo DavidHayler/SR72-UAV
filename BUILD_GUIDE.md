@@ -282,3 +282,52 @@ The 83 g of extra flanges sit at x ≈ 369 mm, behind the CG, so the 2 h aircraf
 - With a 4S 5000, put about **45 g of lead shot + epoxy** in the nose compartment. That brings the CG to 261–264 mm.
 - Or fly a heavier pack, up to 150 × 48 × 36 mm.
 - Always check the balance on your fingertips (section 3, step 15).
+
+---
+
+## 7. Bambu Lab set: biggest pieces (`abs_asa_bambu/`)
+
+This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 × 256 mm). The pieces are as big as that bed allows, there is no print-time limit, **no piece needs support**, and every joint has a glue flange on both faces. The airframe and all its features are the same as the 7.5 h ABS/ASA set (section 1). Only the cuts are different.
+
+### Pieces (17 printed parts, 2 plates)
+
+| Part | x range (mm) | Stands on | Height |
+|---|---|---|---|
+| C1 nose / camera | 12–92 | lens face (nose down) | 80 mm |
+| C2 battery bay | 92–300 | rear face x = 300 (nose up) | 208 mm |
+| C3 avionics + tail + nacelles | 300–548 | front face x = 300 | 248 mm |
+| R1 / L1 outer front | 245–425 | rear face x = 425 | 180 mm |
+| R2 / L2 outer rear | 425–590 | front face x = 425 | 165 mm |
+| Sharklet root R / L | 425–591 | front face | 166 mm |
+| Sharklet blade R / L | – | split face, spine up | 50 mm |
+| Elevon R / L | – | inboard end | 96 mm |
+| Hatch front / rear | 70–272 / 272–360 | split face x = 272 | 202 / 88 mm |
+| Motor plate (M3) × 2 | – | motor face | 4 mm |
+
+- The centre body (x 12–548 mm, 536 mm long) needs at least three pieces on a 256 mm bed. The outer panels (x 245–590 mm) need two each.
+- Joints and their glue flanges: x = 92 mm (879 / 882 mm² on the two faces), x = 300 mm (1,760 / 1,765 mm²), x = 425 mm on each panel (1,107 / 988 mm²). The y = ±110 mm wing-root rings and the sharklet joints are unchanged.
+- **Support check** (`abs_asa_bambu/printcheck_report.txt`): no supports needed. The worst spots are a few 1–2 mm bridges, the same as in the other sets.
+- Weight: 334 g printed, the lightest set, because it has the fewest joints.
+
+### Printing on the Bambu
+- `print_jobs/abs_asa_bambu/job_01.3mf` and `job_02.3mf` hold everything on two plates. Each plate has a layout sheet (`job_NN.png`, `bed_layouts.pdf`).
+- Alternatively, load the single STLs from `abs_asa_bambu/stl/` and plate them yourself. **Keep each part standing as exported (z = 0 is the glue face)**. Don't let the slicer auto-orient them, and turn supports **off**.
+- **Material:** ASA (or ABS) in an enclosed printer (X1C or P1S, door and lid closed). Use 0.2 mm layers, **1 wall** (Arachne), 10 % gyroid, 3 top and 3 bottom layers, and a 100 °C textured PEI plate with glue stick.
+- **Tall thin parts** (C2 is 208 mm, C3 248 mm): use a 10 mm brim, outer wall ≤ 60 mm/s, and reduced acceleration on the outer wall. Keep the aux fan off. At full Bambu speed a 0.45 mm wall that tall can wobble.
+- If one plate failing would hurt, print C2 and C3 on their own plates. The single STLs make that easy.
+- G-code isn't included: slice the 3MF or STLs in Bambu Studio for your exact printer, nozzle and filament.
+
+### Assembly changes (follow section 3, with these differences)
+1. Glue C1 + C2 at x = 92 mm, then C2 + C3 at x = 300 mm, on a flat surface.
+2. Mount the VTX on its deck in C2 (x ≈ 247 mm) before closing the C2/C3 joint, or later through the hatch.
+3. The battery strap runs under the battery floor at x = 105 and 205 mm (C2).
+4. **Main spars:** the bore runs from C2 into C3 (x 280–351 mm) across the x = 300 joint. Glue C2 + C3 first, then epoxy in the spars.
+5. Outer panels: glue R1 + R2 and L1 + L2 at x = 425 mm, then fit them as in section 3. Hatch, sharklets, elevons and motors are as in section 3.
+
+### Balance with the Bambu set
+| Pack (centre at x = 146 mm) | CG | Static margin | AUW | Nose ballast for 8 % margin |
+|---|---|---|---|---|
+| 4S 6000 (600 g) | 258.1 mm | 10.0 % | 1.18 kg | none |
+| 4S 5000 (520 g) | 266.2 mm | 7.8 % | 1.10 kg | none |
+| 4S 4500 (470 g) | 271.9 mm | 6.3 % | 1.05 kg | ≈ 35 g |
+| 4S 4000 (430 g) | 276.9 mm | 4.9 % | 1.01 kg | ≈ 60 g |

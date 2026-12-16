@@ -1,0 +1,30 @@
+{
+ "C1_nose_camera": {
+  "label": "C1 nose camera",
+  "stands": "lens face (nose down)"
+ },
+ "C2_battery_bay": {
+  "label": "C2 battery bay",
+  "stands": "rear face x300"
+ },
+ "C3_avionics_tail": {
+  "label": "C3 avionics tail",
+  "stands": "front face x300"
+ },
+ "R1_outer_front_R": {
+  "label": "R1 outer front R",
+  "stands": "rear face x425"
+ },
+ "L1_outer_front_L": {
+  "label": "L1 outer front L",
+  "stands": "rear face x425"
+ },
+ "R2_outer_rear_R": {
+  "label": "R2 outer rear R",
+  "stands": "front face x425"
+ },
+ "L2_outer_rear_L": {
+  "label": "L2 outer rear L",
+  "stands": "front face x425"
+ }
+}

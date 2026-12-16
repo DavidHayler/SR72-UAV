@@ -138,6 +138,18 @@ SPLIT_2H = dict(
     outer=[338, 374, 401, 425, 445, 467, 493],
     shark=500.0,
 )
+# SR72_SPLIT=bambu: biggest pieces for a Bambu Lab X1/P1S (256 x 256 x 256 mm),
+# no print-time limit. The centre body (x 12-548) needs three pieces; the
+# 92-300 piece stands on its rear face (nose up), the rest as in the 7.5 h set.
+SPLIT_BAMBU = dict(
+    centre=[92, 300], outer=[425], shark=None, rear_until=300.0,
+    centre_names=["C1_nose_camera", "C2_battery_bay", "C3_avionics_tail"],
+    outer_names=["outer_front", "outer_rear"],
+)
+SPLIT_PLANS = {"2h": SPLIT_2H, "bambu": SPLIT_BAMBU}
+PLAN = SPLIT_PLANS.get(SPLIT)
+BED = ((256.0, 256.0), 256.0) if SPLIT == "bambu" else ((250.0, 210.0), 210.0)
+BED_NAME = "Bambu X1/P1S" if SPLIT == "bambu" else "MK3"
 if SPLIT == "2h":
     # keep features clear of the extra cuts: each sits mid-piece
     MAGNETS = [(104.5, MAG_Y), (104.5, -MAG_Y), (265, MAG_Y), (265, -MAG_Y),
@@ -157,7 +169,7 @@ def split_segments(cuts, front_rule):
 def centre_rule(a, b_):
     if b_ <= 92.0 + 1e-6:                 # nose pieces print nose-down, growing aft
         return (X_NOSE if a <= -BIG + 1 else a), +1
-    if b_ <= 272.0 + 1e-6:                # converge toward the nose: stand on the rear face
+    if b_ <= (PLAN or {}).get("rear_until", 272.0) + 1e-6:   # converge toward the nose: stand on the rear face
         return b_, -1
     return a, +1                          # aft of max thickness: stand on the front face
 
@@ -292,9 +304,9 @@ def build():
     X1, X2, X3 = g.X_CUTS
     XO = OUTER_CUT_X
     no_hatch = prism_xy(HATCH_P.buffer(1.5, join_style=2), HATCH_ZCUT - 4, 200)
-    if SPLIT == "2h":
-        for cuts, rule, region, is_centre in ((SPLIT_2H["centre"], centre_rule, CEN, True),
-                                              (SPLIT_2H["outer"], outer_rule, OUTR, False)):
+    if PLAN:
+        for cuts, rule, region, is_centre in ((PLAN["centre"], centre_rule, CEN, True),
+                                              (PLAN["outer"], outer_rule, OUTR, False)):
             segs = split_segments(cuts, rule)
             for i, x in enumerate(sorted(cuts)):
                 A_, B_ = segs[i], segs[i + 1]
@@ -560,7 +572,7 @@ def build():
     env = box(bx0, bx0 + BATT_LEN + 2, -BATT_W / 2 - 0.8, BATT_W / 2 + 0.8,
               BATT_FLOOR_Z, BATT_FLOOR_Z + BATT_H + 0.5)
     frame = frame - (env - (OUT - cav(WALL)))
-    if SPLIT == "2h":
+    if PLAN:
         # short pieces leave no 22 mm gap between flanges, so the battery strap
         # runs through a tunnel cut across rails and joint flanges (skin kept)
         for sx in STRAP_X:
@@ -608,10 +620,10 @@ def build():
     t_in = 14.0                                                 # tube length inside the root
     sleeve = teardrop_cyl(tA - t_in * tdir - 2 * tdir, tA + 2 * tdir, r_t + 0.8, dn_r) ^ root_o
     root = ((root + sleeve) ^ box(SAD_X0, BIG, -BIG, BIG, -BIG, BIG)) + wrap + collar
-    if SPLIT == "2h":
+    if PLAN and PLAN.get("shark"):
         # root split at x = SPLIT_2H["shark"]: flat flange on the upper piece's
         # bed face, 45-deg stepped flange under the lower piece's top face
-        xs_ = SPLIT_2H["shark"]
+        xs_ = PLAN["shark"]
         rows_s = sharklet_rows()[0]
         n_ = (rows_s.shape[1] + 1) // 2
         U_ = [n_ - 1 - k for k in range(n_)]
@@ -952,16 +964,22 @@ def motor_plate(kind):
 
 # ================================================================== modules
 def module_defs():
-    if SPLIT == "2h":
+    if PLAN:
         Y = g.Y_JOINT
         d = {}
-        for i, (a, b_, bed, up) in enumerate(split_segments(SPLIT_2H["centre"], centre_rule), 1):
+        cn, on = PLAN.get("centre_names"), PLAN.get("outer_names")
+        for i, (a, b_, bed, up) in enumerate(split_segments(PLAN["centre"], centre_rule), 1):
             lo, hi = max(a, 0.0), min(b_, 600.0)
-            d[f"C{i:02d}_x{lo:03.0f}-{hi:03.0f}"] = (a, b_, -Y, Y, "x", bed, up)
-        for i, (a, b_, bed, up) in enumerate(split_segments(SPLIT_2H["outer"], outer_rule), 1):
+            nm = cn[i - 1] if cn else f"C{i:02d}_x{lo:03.0f}-{hi:03.0f}"
+            d[nm] = (a, b_, -Y, Y, "x", bed, up)
+        for i, (a, b_, bed, up) in enumerate(split_segments(PLAN["outer"], outer_rule), 1):
             lo, hi = max(a, 0.0), min(b_, 620.0)
-            d[f"R{i:02d}_x{lo:03.0f}-{hi:03.0f}"] = (a, b_, Y, BIG, "x", bed, up)
-            d[f"L{i:02d}_x{lo:03.0f}-{hi:03.0f}"] = (a, b_, -BIG, -Y, "x", bed, up)
+            if on:
+                d[f"R{i}_{on[i-1]}_R"] = (a, b_, Y, BIG, "x", bed, up)
+                d[f"L{i}_{on[i-1]}_L"] = (a, b_, -BIG, -Y, "x", bed, up)
+            else:
+                d[f"R{i:02d}_x{lo:03.0f}-{hi:03.0f}"] = (a, b_, Y, BIG, "x", bed, up)
+                d[f"L{i:02d}_x{lo:03.0f}-{hi:03.0f}"] = (a, b_, -BIG, -Y, "x", bed, up)
         return d
     X1, X2, X3 = g.X_CUTS
     XO = OUTER_CUT_X
@@ -999,8 +1017,8 @@ def to_print(m, axis, val, up):
     return m
 
 
-def fit_on_bed(m, bed=(250.0, 210.0), height=210.0):
-    """Rotate about z for the smallest footprint, check against the MK3 bed."""
+def fit_on_bed(m, bed=BED[0], height=BED[1]):
+    """Rotate about z for the smallest footprint, check against the printer bed."""
     tm = to_trimesh(m)
     best = None
     for a in np.arange(0, 180, 1.0):
@@ -1074,8 +1092,8 @@ if __name__ == "__main__":
     tn_, P0_ = np.array(tn_), np.array(P0_)
     for sy, rt, bl in sharklets:
         side = "R" if sy > 0 else "L"
-        if SPLIT == "2h":
-            xs_ = SPLIT_2H["shark"]
+        if PLAN and PLAN.get("shark"):
+            xs_ = PLAN["shark"]
             lo_ = rt ^ box(-BIG, xs_, -BIG, BIG, -BIG, BIG)
             hi_ = rt ^ box(xs_, BIG, -BIG, BIG, -BIG, BIG)
             parts_ac["S1_sharklet_root_lower_" + side] = lo_
@@ -1088,11 +1106,11 @@ if __name__ == "__main__":
         parts_ac["T_sharklet_blade_" + side] = bl
         mt = np.array([1, sy, 1.0])
         parts_pr["T_sharklet_blade_" + side] = blade_to_print(bl, tn_ * mt, P0_ * mt)
-    if SPLIT == "2h":
-        for side in ("R", "L"):
+    if PLAN:
+        for side in ("R", "L") if PLAN.get("shark") else ():
             info["S1_sharklet_root_lower_" + side] = dict(label=f"Sharklet root lower {side}", stands="front face x425")
             info["S2_sharklet_root_upper_" + side] = dict(label=f"Sharklet root upper {side}",
-                                                          stands=f"front face x{SPLIT_2H['shark']:.0f}")
+                                                          stands=f"front face x{PLAN['shark']:.0f}")
         with open(os.path.join(OUT_DIR, "parts_info.json"), "w") as fh:
             json.dump(info, fh, indent=1)
     with open(os.path.join(OUT_DIR, "tubes.json"), "w") as fh:
@@ -1114,7 +1132,7 @@ if __name__ == "__main__":
         oh = overhang_report(m2)
         vol = m2.volume() / 1e3
         lines.append(f"{nm:28s} {size[0]:6.1f} x {size[1]:6.1f} x {size[2]:6.1f} mm  "
-                     f"fits MK3: {'YES' if fits else 'NO '}  vol {vol:6.1f} cm3  "
+                     f"fits {BED_NAME}: {'YES' if fits else 'NO '}  vol {vol:6.1f} cm3  "
                      f"PLA {vol*1.24:6.1f} g  overhang>45deg {oh:7.1f} mm2  {status}")
         export(m2, os.path.join(OUT_DIR, "stl", nm + ".stl"))
         summary[nm] = dict(size=size, fits=fits, vol=vol, overhang=oh)
