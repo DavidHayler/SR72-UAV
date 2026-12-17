@@ -13,6 +13,7 @@ Length 607 mm · wing span 450 mm (517 mm over the sharklets) · body height 70 
 |---|---|
 | `stl/` | **Print-ready STLs for LW-PLA**, already oriented: bed face at z = 0, footprint rotated to fit the MK3 bed |
 | `abs_asa/stl/` | **Print-ready STLs for ABS/ASA hybrid** (see the ABS/ASA section), with their own reports |
+| `PARTS_LIST.md`, `PARTS_LIST_AUD.md` | Parts list with suppliers; AUD prices and Australian stores in the second |
 | `abs_asa_bambu/stl/` | **ABS/ASA Bambu Lab set** (X1/P1S, 256 mm plate, 250 mm print height): 17 parts, the biggest pieces that fit, no supports, glue flanges on both faces of every joint, 2 plates in `print_jobs/abs_asa_bambu/` (BUILD_GUIDE section 7). Build: `SR72_MATERIAL=abs SR72_SPLIT=bambu SR72_OUT=abs_asa_bambu python3 build.py`, then `python3 layout.py bambu` |
 | `abs_asa_2h/stl/` | **ABS/ASA 2-hour set**: 60 pieces, every print job ≤ 2 h on the MK3, a glue flange on both faces of every joint (BUILD_GUIDE section 6; jobs in `print_jobs/abs_asa_2h/`). Build: `SR72_MATERIAL=abs SR72_SPLIT=2h SR72_OUT=abs_asa_2h python3 build.py`, then `python3 layout.py abs2h` and `python3 slice_jobs.py abs_asa_2h` |
 | `print_jobs/` | **Bed layouts per print job**: placed 3MF/STL per plate + printable A4 layout sheets |
