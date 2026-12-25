@@ -89,7 +89,7 @@ Blended motor pods: compact 35 mm pods, just over a 2207 bell, are part of the s
 Sharklets: the wing-tip airfoil continues through a 24 mm-radius bend to an 80° cant. On the blade the leading-edge sweep grows from 55° to 75° while the trailing edge sweeps back to 42°, and the chord rounds off elliptically into a point at the rear top, like the A350. Two parts: the hollow root and bend prints chordwise, so the bend lies in every layer, and the solid blade prints standing on its root, so the curved-back tip is a supportable overhang of 42° or less.
 Hardware
 2 × carbon tube 6 mm OD × 250 mm (main spars, run C3 → outer panels)
-2 × carbon tube 3 mm OD × 261 mm (rear spars) and 2 × 3 mm × 80 mm (sharklets)
+2 × carbon tube 3 mm OD × 261 mm (rear spars) and 2 × 3 mm solid carbon rod × 80 mm (sharklets)
 2 × 2207 / 2306 motors, 5.1″ props (counter-rotating), 2 × 30–35 A ESC
 Motor plates: M3 16×16 + 16×19, or M2 12×12 + 16×16. Each fixes to the firewall with 4 × M2 × 8 self-tapping screws.
 Decks take 30.5 × 30.5 (M3), 25.5 × 25.5 and 20 × 20 (M2) stacks

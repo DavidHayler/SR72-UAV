@@ -50,7 +50,7 @@ Change a number in `geom.py` or at the top of `build.py`, then rerun `build.py`,
   * Printing: the curved-back tip can't print chordwise without support, so each sharklet is two parts.
     * The **root + bend** prints chordwise (hollow). Its trailing edge stays straight and the bend lies in every layer.
     * The **blade** prints standing on its root cut (solid, thin). Its curved-back trailing edge is a supportable overhang of 42° or less.
-    * An 80 mm × 3 mm carbon tube crosses the joint.
+    * An 80 mm × 3 mm solid carbon rod crosses the joint.
 * **Trailing edge.** Thickened to 0.8 mm so it prints. Elevons cover 24 % of chord from y 118 to 214 mm, with 2.5 mm end gaps so the swept hinge can deflect ±25° freely (checked against the wing and the sharklet wrap).
 * **Camera.** The nose is truncated at the lens. The Avatar camera sits inside the nose with its lens flush in the nose face, so there is no pod or blister.
 
@@ -226,7 +226,7 @@ The big ABS/ASA plates hold 7–9 tall parts. If you'd rather not risk a whole p
   * VTX: nose deck (LW-PLA set) or behind the battery (ABS/ASA set; long camera cable needed).
   * Decks accept 30.5 × 30.5 (M3) and 25.5 × 25.5 / 20 × 20 (M2) patterns.
 * Wing flight controller on the C3 deck, plus an ELRS receiver.
-* 2 × metal-gear 9 g servos, body ≤ 24 × 12.5 × 24.5 mm (e.g. KST X08, EMAX ES08MA II), with control horns, 1.2 mm pushrods and 300 mm servo extensions. Each elevon has a solid horn hardpoint at the servo station.
+* 2 × metal-gear 9 g servos, body ≤ 24 × 12.5 × 24.5 mm rated 2.5 kg·cm or more, with control horns, 1.2 mm pushrods and 300 mm servo extensions. Each elevon has a solid horn hardpoint at the servo station.
 * 8 × 5 × 2 mm neodymium disc magnets for the hatch.
 * 4S 4000–5000 mAh LiPo (430–520 g), up to 150 × 48 × 36 mm, plus a 20 mm Velcro strap.
 * Clear tape for the elevon hinges.

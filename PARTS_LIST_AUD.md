@@ -16,7 +16,8 @@ The list covers one aircraft. It suits every printed set (Bambu, 7.5 h and 2 h).
 | Item | Qty | Spec | AUD (approx.) | Where to buy in Australia |
 |---|---|---|---|---|
 | Carbon tube 6 mm, main spars | 1 × 1 m (cut 2 × 250 mm) | 6 × 3 mm pultruded | $9–15 | Enhanced Composites (6×3×1000 pultruded), Metro Hobbies, RC Hobbies |
-| Carbon tube 3 mm, rear spars + sharklets | 1 × 1 m (cut 2 × 261 + 2 × 80 mm) | 3 × 2 mm pultruded | $6–12 | Enhanced Composites, Metro Hobbies, Ultimate Hobbies |
+| Carbon tube 3 mm, rear spars | 1 × 1 m (cut 2 × 261 mm) | 3 × 2 mm pultruded | $6–12 | Enhanced Composites, Metro Hobbies, Ultimate Hobbies |
+| Carbon rod 3 mm solid, sharklets | 1 short length (cut 2 × 80 mm) | 3 mm solid pultruded rod | $4–10 | Enhanced Composites, Metro Hobbies, Ultimate Hobbies |
 | Neodymium disc magnets | 8 (buy 10+) | 5 × 2 mm, N42–N52 | $6–15 | AMF Magnets, Jaycar, Bunnings |
 | Self-tapping screws | 8 | M2 × 8 (motor plates) | $8–12 | FPV shops (M2 screw kit), Bunnings |
 | Battery strap + Velcro patch | 1 | 20 mm × 250 mm strap | $5–10 | Phaser FPV, FPV Faster, Buzz FPV |
@@ -37,7 +38,7 @@ The list covers one aircraft. It suits every printed set (Bambu, 7.5 h and 2 h).
 | GPS + compass (recommended) | 1 | Matek M10Q-5883 or similar M10 | $45–65 | FPV Faster, Phaser FPV, Drone Parts Garage |
 | Digital video | 1 | Walksnail Avatar HD Pro Kit (camera + VTX + antenna) | $285–310 | NextFPV, Buzz FPV, MantisFPV |
 | Long camera cable | 1 | Walksnail coax ≥ 230 mm | $15–25 | NextFPV, Buzz FPV, MantisFPV |
-| Servos | 2 | metal-gear 9 g, ≤ 24 × 12.5 × 24.5 mm (EMAX ES08MA II budget, KST X08 premium) | $25–100 | Metro Hobbies, Phaser FPV, local RC model shop |
+| Servos | 2 | metal-gear 9 g, ≤ 24 × 12.5 × 24.5 mm, **≥ 2.5 kg·cm** (check the datasheet) | $25–100 | Metro Hobbies, Phaser FPV, local RC model shop |
 | Battery | 1 | 4S 5000 mAh LiPo, ≤ 150 × 48 × 36 mm, XT60 | $130–160 | Metro Hobbies, Hobbytech, FPV shops (check size first) |
 | XT60 + 12–14 AWG wire, 18 AWG motor extensions | 1 lot | silicone wire | $15–25 | Phaser FPV, Jaycar, FPV Faster |
 
@@ -48,7 +49,7 @@ The list covers one aircraft. It suits every printed set (Bambu, 7.5 h and 2 h).
 ## Notes
 - **Battery size is the catch.** The bay takes at most 150 × 48 × 36 mm. Many 4S 5000 mAh packs sold for RC cars are hard-case packs about 48–50 mm tall and **won't fit**. Choose a soft-case drone or plane pack and check the listed dimensions (including the wire exit and balance lead) before you buy.
 - **Flight controller:** the Matek F405-WTE has an ExpressLRS 2.4 GHz receiver built in, so you don't need a separate receiver. With any other FC, add an ELRS receiver (RadioMaster RP1/RP2, about A$25–35).
-- **Servos:** EMAX ES08MA II is the budget pick (about A$12–15 each). KST X08 is more precise but costs about A$45–50 each.
+- **Servos:** pick a slim wing servo whose datasheet shows 2.5 kg·cm or more and fits the pocket. The budget EMAX ES08MA II (about A$12–15) is rated below that, so it isn't enough for fast flying.
 - You also need an ELRS radio, Walksnail goggles and a LiPo charger if you don't already have them. They aren't in the total.
 - **Tools** (not in the total): soldering iron, 1.5/2 mm hex drivers, side cutters, 240-grit paper on glass, a fine saw or Dremel for the carbon (wear a mask).
 

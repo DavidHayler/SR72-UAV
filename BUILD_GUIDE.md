@@ -17,14 +17,14 @@ The pocket in each outer wing takes a "9 g class" servo **lying flat**: output s
 | Body thickness (vertical) | ≤ 12.5 mm (pocket depth 13 mm) |
 | Body height (spanwise, incl. shaft boss) | ≤ 24.5 mm (pocket 25 mm) |
 | Mounting tabs (overall length) | ≤ 33 mm |
-| Torque | ≥ 1.5 kg·cm |
+| Torque | ≥ 2.5 kg·cm at the voltage you run them |
 
-The estimated elevon hinge moment at 200 km/h is about 0.13 kg·cm, so any metal-gear 9 g servo has a large margin.
+The elevon hinge moment is about 0.25 kg·cm in an 8 g pull at 200 km/h, but a full ±20° throw in a 235 km/h dive needs about 1.4 kg·cm. A servo rated 2.5 kg·cm or more keeps a safe margin, so check the datasheet before buying.
 
 Suggested servos (check the datasheet dimensions against the limits above before buying):
 - **KST X08 (V5/Plus)**: slim 8 mm wing servo, metal gears, very precise. Best choice.
-- **EMAX ES08MA II**: budget metal-gear 9 g servo, about 23 × 11.5 × 24 mm (a tight fit).
-- **Corona DS-843MG**, or any digital metal-gear 9 g servo within the limits.
+- **EMAX ES08MA II**: budget metal-gear 9 g servo, about 23 × 11.5 × 24 mm (a tight fit). Its rated torque is below 2.5 kg·cm, so it falls short for fast flying.
+- **Corona DS-843MG**, or any digital metal-gear 9 g servo within the limits, if its datasheet shows 2.5 kg·cm or more.
 
 Avoid nylon-gear SG90-type servos: they strip on a hard landing.
 
@@ -170,7 +170,7 @@ Glue: medium CA + activator, or (ABS/ASA) acetone solvent welding, for printed-t
    - Slide each panel over its main spar, with epoxy on the spar, and glue it to the centre body at y = ±110 mm. Carry the extension into the bay.
 8. **Rear spars.** Slide a 3 mm × 261 mm tube in from each wing tip until it bottoms out in C3, with epoxy on the tube. About 8 mm stays proud of the tip face for the sharklet.
 9. **Sharklets.**
-   - Epoxy an 80 mm × 3 mm tube into each blade, leaving 14 mm proud of the split face. Then epoxy the blade onto its root.
+   - Epoxy an 80 mm × 3 mm **solid carbon rod** into each blade, leaving 14 mm proud of the split face (solid rod is about 25 % stronger than tube against knocks at the tip). Then epoxy the blade onto its root.
    - Epoxy each sharklet to the wing tip: rear spar into the root socket, root face to the tip face, the small leading-edge nub on R1/L1 completing the nose, and the 12 mm wrap overlapping the skin.
 10. **Elevons.**
     - Lay each elevon in place with the 2.5 mm end gaps. Run hinge tape along the top surface (3M Blenderm or 25 mm clear packing tape), with the elevon held fully down so the tape isn't stretched.
@@ -223,7 +223,9 @@ Wing FCs vary in size and mounting holes. If yours doesn't match the deck, tell 
 - **Check the CG twice.** A tail-heavy flying wing is unflyable.
 - **Launch:** use ANGLE mode with auto launch (or a firm overhand throw at 60–70 % throttle, nose 10° up). Expect a stall around 13 m/s at 1.1 kg.
 - **Autotune:** run it in the first calm flight.
-- **Landing:** belly-land with the motors stopped (enable motor stop). The props sweep below the belly.
+- **Landing:** belly-land with the motors stopped (enable motor stop), on grass where you can. The props sweep below the belly, so the 4 mm motor plates are the cheap part that breaks first: print spares. A strip of clear tape on the belly protects the thin skin when it slides.
+- **Fast passes:** at 200 km/h every 72° a second of pitch rate is 8 g, the design limit, and the wing could pull far more. Keep the INAV pitch rate around 70–80° a second for fast flying, or fly fast passes in a stabilised mode.
+- **Flutter check:** with the servos powered and centred, each elevon trailing edge should move less than 0.5 mm by hand. Build up speed in steps (about 150, 170, 190 km/h) and listen for a buzz; at the first buzz, throttle back and land, then stiffen the linkage.
 
 ---
 
@@ -307,7 +309,8 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studi
 - The centre body (x 12–548 mm, 536 mm long) needs at least three pieces on a 256 mm bed. The outer panels (x 245–590 mm) need two each.
 - Joints and their glue flanges: x = 92 mm (879 / 882 mm² on the two faces), x = 300 mm (1,760 / 1,765 mm²), x = 425 mm on each panel (1,107 / 988 mm²). The y = ±110 mm wing-root rings and the sharklet joints are unchanged.
 - **Support check** (`abs_asa_bambu/printcheck_report.txt`): no supports needed. The worst spots are a few 1–2 mm bridges, the same as in the other sets.
-- Weight: 334 g printed, the lightest set, because it has the fewest joints.
+- Weight: about 340 g printed, the lightest set, because it has the fewest joints.
+- **Built-in strength fixes** (from the flight loads check): C2 and C3 have a double-thickness skin (0.9 mm) for the 20 mm next to their x = 300 mm glue joint, so the joint takes a hard landing about 1.5 times better; it adds about 6 g near the balance point and prints with the normal 1-wall settings, no modifier needed. The front hatch has a hook under its nose that holds its front edge down at speed.
 
 ### Printing on the Bambu
 - `print_jobs/abs_asa_bambu/job_01.3mf` and `job_02.3mf` hold everything on two plates. Each plate has a layout sheet (`job_NN.png`, `bed_layouts.pdf`). The plates keep clear of Bambu's 18 × 28 mm no-print corner at the front left and 2 mm from every plate edge, brims included. Don't press Arrange or Auto-orient after loading them.

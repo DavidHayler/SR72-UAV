@@ -50,7 +50,7 @@ Quantities are for one aircraft. "Where to buy" names typical retailers that sto
 | Receiver | 1 | ExpressLRS 2.4 GHz | RadioMaster RP1/RP3, BetaFPV ELRS Nano | same |
 | Digital video | 1 | Walksnail Avatar HD Pro Kit (camera + VTX + antenna) | Walksnail Avatar HD Pro Kit / V2 Kit | Caddx/Walksnail official store, GetFPV, RaceDayQuads |
 | Long camera cable (ABS/ASA set only) | 1 | Walksnail camera coax cable **≥ 230 mm** | Walksnail spare cables | same |
-| Servos | 2 | metal-gear 9 g, body ≤ 24 × 12.5 × 24.5 mm, ≥ 1.5 kg·cm | KST X08, EMAX ES08MA II, Corona DS-843MG | HobbyKing, Banggood, RC model shops |
+| Servos | 2 | metal-gear 9 g, body ≤ 24 × 12.5 × 24.5 mm, ≥ 2.5 kg·cm | slim wing servos rated 2.5 kg·cm or more (check the datasheet) | HobbyKing, Banggood, RC model shops |
 | Battery | 1 (+ spares) | **4S 4000–5000 mAh LiPo, ≤ 150 × 48 × 36 mm**, 430–520 g, ≥ 25C | Tattu, CNHL, GNB, Turnigy (check the dimensions) | FPV shops, HobbyKing |
 | Battery connector | 1 | XT60 + 12–14 AWG silicone wire | | FPV shops |
 | Motor wire extensions | 6 | 18 AWG silicone, ~350 mm (ABS/ASA set, ESCs forward) | | FPV shops |
