@@ -301,7 +301,7 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studi
 | Sharklet root R / L | 425–591 | front face | 166 mm |
 | Sharklet blade R / L | – | split face, spine up | 50 mm |
 | Elevon R / L | – | inboard end | 96 mm |
-| Hatch front / rear | 70–272 / 272–360 | split face x = 272 | 202 / 88 mm |
+| Hatch front (with nose hook) / rear | 70–272 / 272–360 | split face x = 272 | 202 / 88 mm |
 | Motor plate (M3) × 2 | – | motor face | 4 mm |
 
 - The centre body (x 12–548 mm, 536 mm long) needs at least three pieces on a 256 mm bed. The outer panels (x 245–590 mm) need two each.
@@ -323,7 +323,8 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studi
 2. Mount the VTX on its deck in C2 (x ≈ 247 mm) before closing the C2/C3 joint, or later through the hatch.
 3. The battery strap runs under the battery floor at x = 105 and 205 mm (C2).
 4. **Main spars:** the bore runs from C2 into C3 (x 280–351 mm) across the x = 300 joint. Glue C2 + C3 first, then epoxy in the spars.
-5. Outer panels: glue R1 + R2 and L1 + L2 at x = 425 mm, then fit them as in section 3. Hatch, sharklets, elevons and motors are as in section 3.
+5. Outer panels: glue R1 + R2 and L1 + L2 at x = 425 mm, then fit them as in section 3. Sharklets, elevons and motors are as in section 3.
+6. **Hatch:** glue H1 + H2 at x = 272 mm into one piece. The front hatch has a small hook under its nose that slides 2 mm under the hull's hatch ledge, so the front edge can't lift into the airflow at speed. To fit it, hold the rear about 20 mm up, set the hatch about 2.5 mm back from the front of the opening, slide it forward until it stops, then press the rear down onto the magnets. To remove it, lift the rear first and slide it back.
 
 ### Balance with the Bambu set
 | Pack (centre at x = 146 mm) | CG | Static margin | AUW | Nose ballast for 8 % margin |
