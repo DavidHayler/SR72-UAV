@@ -43,7 +43,7 @@ The nose is built for the **Walksnail Ascent Lite kit** (WN13-4S09B, for Walksna
 I couldn't check these against a physical Ascent Lite. Print plate 2 first: it has C1, so you can test-fit the camera and VTX before the big plate. The deck in C2 at x ≈ 247 mm and the small trough behind the VTX are left over from earlier layouts. Leave both empty.
 
 ### Battery: no nose weight needed
-The bay takes one pack up to **150 × 48 × 36 mm** (length × width × height). It sits on three rails, pushed fully forward against the front stop at x = 71 mm (the front of the pack slides under the nose skin), so the pack centre is at x = 146 mm. The strap runs through two tunnels under the battery floor at x = 110 and 190 mm.
+The bay takes one pack up to **150 × 48 × 36 mm** (length × width × height). It sits on three rails, pushed fully forward against the front stop at x = 71 mm (the front of the pack slides under the nose skin), so the pack centre is at x = 146 mm. The strap runs through two tunnels under the battery floor at x = 105 and 205 mm.
 
 The pack is the weight that balances the aircraft. Choose it by **weight**, not only by capacity:
 
@@ -129,7 +129,7 @@ Glue: acetone solvent welding (or medium CA + activator) for printed-to-printed 
    - Plug in the 90 mm camera cable, then screw the VTX to the four posts behind the camera block (4 × M2 × 6).
    - Run the antenna up through the 6 mm hole at x = 58 mm, and the VTX power lead aft along the bay floor.
 3. **Centre body.** On a flat surface, glue C1 + C2 at x = 92 mm, then C2 + C3 at x = 300 mm. Check alignment from above and from the side.
-4. **Battery strap.** Thread the 20 mm Velcro strap through the tunnels under the battery floor at x = 110 and 190 mm.
+4. **Battery strap.** Thread the 20 mm Velcro strap through the tunnels under the battery floor at x = 105 and 205 mm.
 5. **Main spars.** Epoxy a 6 mm × 250 mm tube into each side of the centre body through the y = ±110 mm faces, pushed fully home (about 95 mm sits inside). The bore runs from C2 into C3 across the x = 300 joint, so glue C2 + C3 first.
 6. **Servo extensions.** Pull a 300 mm servo extension through each outer panel before gluing: from the servo pocket's diamond hole, through the joint rings, to the y = 110 face. A drinking straw or a piece of stiff wire helps.
 7. **Outer panels.**
