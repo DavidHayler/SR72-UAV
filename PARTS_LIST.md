@@ -48,8 +48,9 @@ Quantities are for one aircraft. "Where to buy" names typical retailers that sto
 | Flight controller | 1 | wing FC for INAV / ArduPilot | Matek F405-WTE, Matek H743-WING V3, SpeedyBee F405 WING | Matek official store, GetFPV, RaceDayQuads, Unmanned Tech |
 | GPS + compass (recommended) | 1 | M10 GPS with QMC5883 compass | Matek M10Q-5883, BN-880 class | same |
 | Receiver | 1 | ExpressLRS 2.4 GHz | RadioMaster RP1/RP3, BetaFPV ELRS Nano | same |
-| Digital video | 1 | Walksnail Avatar HD Pro Kit (camera + VTX + antenna) | Walksnail Avatar HD Pro Kit / V2 Kit | Caddx/Walksnail official store, GetFPV, RaceDayQuads |
-| Long camera cable (ABS/ASA set only) | 1 | Walksnail camera coax cable **≥ 230 mm** | Walksnail spare cables | same |
+| Digital video, Bambu set | 1 | **Walksnail Ascent Lite kit** WN13-4S09B (camera + VTX + antenna), for Walksnail Ascent goggles. Make sure the listing includes the camera. | Walksnail Ascent Lite Kit | Caddx/Walksnail official store (incl. AliExpress), RaceDayQuads, Pyrodrone |
+| Digital video, Prusa sets | 1 | Walksnail Avatar HD Pro Kit (camera + VTX + antenna) | Walksnail Avatar HD Pro Kit / V2 Kit | Caddx/Walksnail official store, GetFPV, RaceDayQuads |
+| Long camera cable (Prusa ABS/ASA sets with the Pro kit only) | 1 | Walksnail camera coax cable **≥ 230 mm** | Walksnail spare cables | same |
 | Servos | 2 | metal-gear 9 g, body ≤ 24 × 12.5 × 24.5 mm, ≥ 2.5 kg·cm | slim wing servos rated 2.5 kg·cm or more (check the datasheet) | HobbyKing, Banggood, RC model shops |
 | Battery | 1 (+ spares) | **4S 4000–5000 mAh LiPo, ≤ 150 × 48 × 36 mm**, 430–520 g, ≥ 25C | Tattu, CNHL, GNB, Turnigy (check the dimensions) | FPV shops, HobbyKing |
 | Battery connector | 1 | XT60 + 12–14 AWG silicone wire | | FPV shops |

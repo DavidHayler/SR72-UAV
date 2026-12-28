@@ -36,21 +36,20 @@ The list covers one aircraft. It suits every printed set (Bambu, 7.5 h and 2 h).
 | ESCs | 2 | 35 A single, BLHeli_32 or AM32, 4S | $55–80 | Phaser FPV, FPV Faster, Drone Parts Garage |
 | Flight controller | 1 | Matek F405-WTE (built-in ELRS receiver), INAV / ArduPilot | $115–120 | Buzz FPV, FPV Faster, Drone Parts Garage |
 | GPS + compass (recommended) | 1 | Matek M10Q-5883 or similar M10 | $45–65 | FPV Faster, Phaser FPV, Drone Parts Garage |
-| Digital video | 1 | Walksnail Avatar HD Pro Kit (camera + VTX + antenna) | $285–310 | NextFPV, Buzz FPV, MantisFPV |
-| Long camera cable | 1 | Walksnail coax ≥ 230 mm | $15–25 | NextFPV, Buzz FPV, MantisFPV |
+| Digital video | 1 | **Walksnail Ascent Lite kit** WN13-4S09B (camera + VTX + antenna, for Ascent goggles). Check that the listing includes the camera. | $85–140 | CaddxFPV official store on AliExpress (AU$85–136 seen Dec 2026), NextFPV, MantisFPV |
 | Servos | 2 | metal-gear 9 g, ≤ 24 × 12.5 × 24.5 mm, **≥ 2.5 kg·cm** (check the datasheet) | $25–100 | Metro Hobbies, Phaser FPV, local RC model shop |
 | Battery | 1 | 4S 5000 mAh LiPo, ≤ 150 × 48 × 36 mm, XT60 | $130–160 | Metro Hobbies, Hobbytech, FPV shops (check size first) |
 | XT60 + 12–14 AWG wire, 18 AWG motor extensions | 1 lot | silicone wire | $15–25 | Phaser FPV, Jaycar, FPV Faster |
 
 ## Total
 
-**About A$881–1181** for one aircraft without postage and tools. The FPV video kit, flight controller and battery are about two thirds of that.
+**About A$666–986** for one aircraft without postage and tools. The battery, flight controller and video kit are the biggest items. With the older Walksnail Avatar HD Pro kit instead (Prusa sets), add about A$200 for the kit and the long camera cable it needs.
 
 ## Notes
 - **Battery size is the catch.** The bay takes at most 150 × 48 × 36 mm. Many 4S 5000 mAh packs sold for RC cars are hard-case packs about 48–50 mm tall and **won't fit**. Choose a soft-case drone or plane pack and check the listed dimensions (including the wire exit and balance lead) before you buy.
 - **Flight controller:** the Matek F405-WTE has an ExpressLRS 2.4 GHz receiver built in, so you don't need a separate receiver. With any other FC, add an ELRS receiver (RadioMaster RP1/RP2, about A$25–35).
 - **Servos:** pick a slim wing servo whose datasheet shows 2.5 kg·cm or more and fits the pocket. The budget EMAX ES08MA II (about A$12–15) is rated below that, so it isn't enough for fast flying.
-- You also need an ELRS radio, Walksnail goggles and a LiPo charger if you don't already have them. They aren't in the total.
+- You also need an ELRS radio, Walksnail **Ascent** goggles (the Ascent Lite kit pairs with Ascent goggles) and a LiPo charger if you don't already have them. They aren't in the total.
 - **Tools** (not in the total): soldering iron, 1.5/2 mm hex drivers, side cutters, 240-grit paper on glass, a fine saw or Dremel for the carbon (wear a mask).
 
 Price checks: [Enhanced Composites 6×3 mm tube](https://enhancedcomposites.com.au/product/carbon-fibre-pultruded-tube-6mm-x-3mm-x-1000mm/), [Buzz FPV Matek F405-WTE](https://buzzfpv.com.au/products/matek-f405-wte-wing-flight-controller), [Drone Parts Garage Matek F405-WTE](https://www.dronepartsgarage.com.au/matek-f405-wte-flight-controller/), [NextFPV Walksnail Pro Kit](https://www.nextfpv.com.au/products/walksnail-avatar-hd-pro-kit-32g-with-gyroflow), [MantisFPV Walksnail Pro Kit](https://www.mantisfpv.com.au/walksnail-avatar-hd-pro-kit-v3-14cm-32gb-dual-antenna-wn08-6s14b/), [FPV Faster XING 2207](https://www.fpvfaster.com/collections/motor/products/motor-xing-x2207-2-6s-fpv-nextgen-motor-unibell), [Phaser FPV XING-E Pro 2207](https://phaserfpv.com.au/products/iflight-xing-e-pro-2207-motor-1pc-1800kv2450kv2750kv), [Metro Hobbies 4S 5000](https://www.metrohobbies.com.au/products/mjx-4s-14-8v-5000mah-35c-lipo-battery-1), [Hobbytech 4S LiPos](https://hobbytechtoys.com.au/collections/4s-lipo-batteries), [OzFDM ASA](https://ozfdm.com.au/collections/asa), [3D Printing Solutions Polymaker ASA](https://www.3dprintingsolutions.com.au/Store/Australia/polymaker-asa-1kg-175mm-filament).

@@ -150,6 +150,23 @@ SPLIT_PLANS = {"2h": SPLIT_2H, "bambu": SPLIT_BAMBU}
 PLAN = SPLIT_PLANS.get(SPLIT)
 BED = ((256.0, 256.0), 256.0) if SPLIT == "bambu" else ((250.0, 210.0), 210.0)
 BED_NAME = "Bambu X1/P1S" if SPLIT == "bambu" else "MK3"
+
+# Camera / VTX: "pro" = Walksnail Avatar HD Pro kit (VTX behind the battery,
+# long camera cable); "lite" = Walksnail Ascent Lite kit (camera 12 x 14 x 15 mm,
+# VTX 30.5 x 30.5 x 3.5 mm on 25 x 25 M2, 90 mm camera cable) -> the VTX sits on
+# four standoffs right behind the camera, in the nose (C1).
+CAMERA = os.environ.get("SR72_CAM", "lite" if SPLIT == "bambu" else "pro")
+LITE = dict(
+    cam=14.0,          # square pocket fits the 12 x 14 mm body either way up
+    clr=0.25,          # per side, plus HOLE
+    block_x=40.5,      # solid nose block (camera walls + VTX mounting face) ends here
+    screw_x=28.0,      # M2 clamp screw from below, into the camera body
+    vtx_pitch=25.0, boss_l=8.0, boss_r=2.5, pilot_r=0.8,
+    ant_x=58.0, ant_r=3.0,   # antenna exit, top centreline, ahead of the hatch
+    comp_x0=58.0,      # ballast compartment starts behind the VTX
+)
+if CAMERA == "lite":
+    X_NOSE = 18.0      # the nose is only wide enough for a 14 mm body from x ~ 18
 if SPLIT == "2h":
     # keep features clear of the extra cuts: each sits mid-piece
     MAGNETS = [(104.5, MAG_Y), (104.5, -MAG_Y), (265, MAG_Y), (265, -MAG_Y),
@@ -339,14 +356,39 @@ def build():
             adds.append((OUT - cav(FLANGE)) ^ box(-BIG, BIG, ya, yb, -BIG, BIG))
 
     # -------------------------------------------------- nose camera housing
-    cam_end = CAM_FACE_X + CAM_DEPTH
-    adds.append(OUT ^ box(-BIG, cam_end + 2.5, -BIG, BIG, -BIG, BIG))
-    h = CAM_W / 2 + 0.25
-    subs += [box(-BIG, X_NOSE, -BIG, BIG, -BIG, BIG),                       # nose face
-             cyl([X_NOSE - 1, 0, CAM_Z], [CAM_FACE_X + 0.5, 0, CAM_Z], LENS_D / 2 + HOLE),
-             box(CAM_FACE_X, cam_end + 3, -h, h, CAM_Z - h, CAM_Z + h),
-             cyl([CAM_FACE_X + CAM_SCREW_DX, -40, CAM_Z],
-                 [CAM_FACE_X + CAM_SCREW_DX, 40, CAM_Z], 1.1 + HOLE, 24)]
+    if CAMERA == "lite":
+        # Ascent Lite: square pocket from the nose face through the solid nose
+        # block (open at the back, camera slides in from behind until the lens
+        # is flush), M2 clamp screw from below, VTX on four standoffs on the
+        # block's rear face (pillars grow straight up in print: no support)
+        L_ = LITE
+        bx_ = L_["block_x"]
+        adds.append(OUT ^ box(-BIG, bx_, -BIG, BIG, -BIG, BIG))
+        hb = L_["cam"] / 2 + L_["clr"] + HOLE
+        subs += [box(-BIG, X_NOSE, -BIG, BIG, -BIG, BIG),                   # nose face
+                 box(X_NOSE - 1, bx_ + 1, -hb, hb, CAM_Z - hb, CAM_Z + hb),  # camera pocket
+                 cyl([L_["screw_x"], 0, -45], [L_["screw_x"], 0, CAM_Z - hb + 0.5], L_["pilot_r"], 16)]
+        q = L_["vtx_pitch"] / 2
+        for sy_ in (-1, 1):
+            for sz_ in (-1, 1):
+                yc, zc = sy_ * q, CAM_Z + sz_ * q
+                adds.append(cyl([bx_ - 0.5, yc, zc], [bx_ + L_["boss_l"], yc, zc], L_["boss_r"], 24) ^ OUT)
+                subs.append(cyl([bx_ - 5, yc, zc], [bx_ + L_["boss_l"] + 1, yc, zc], L_["pilot_r"], 16))
+        # antenna exit: teardrop hole (ridge toward +x = up in print) through the top skin
+        ax_, ar_ = L_["ant_x"], L_["ant_r"]
+        ring_ = [[ax_ + ar_ * np.cos(t), ar_ * np.sin(t), zz] for t in np.linspace(0, 2 * np.pi, 24, endpoint=False)
+                 for zz in (20.0, 50.0)]
+        subs.append(hull(ring_ + [[ax_ + 1.414 * ar_, 0.0, zz] for zz in (20.0, 50.0)]))
+        cam_end = L_["comp_x0"] - 2.5
+    else:
+        cam_end = CAM_FACE_X + CAM_DEPTH
+        adds.append(OUT ^ box(-BIG, cam_end + 2.5, -BIG, BIG, -BIG, BIG))
+        h = CAM_W / 2 + 0.25
+        subs += [box(-BIG, X_NOSE, -BIG, BIG, -BIG, BIG),                       # nose face
+                 cyl([X_NOSE - 1, 0, CAM_Z], [CAM_FACE_X + 0.5, 0, CAM_Z], LENS_D / 2 + HOLE),
+                 box(CAM_FACE_X, cam_end + 3, -h, h, CAM_Z - h, CAM_Z + h),
+                 cyl([CAM_FACE_X + CAM_SCREW_DX, -40, CAM_Z],
+                     [CAM_FACE_X + CAM_SCREW_DX, 40, CAM_Z], 1.1 + HOLE, 24)]
 
     # -------------------------------------------------- nose ballast compartment (ABS/ASA)
     if MATERIAL == "abs":
@@ -354,7 +396,8 @@ def build():
         # open on top (z > -2) -> fill with lead shot + epoxy before gluing C1 to C2
         for sy_ in (1, -1):
             y0_, y1_ = sorted((sy_ * 16.0, sy_ * 17.2))
-            adds.append(prism_xz([(cam_end, -40), (97, -40), (59, -2), (cam_end, -2)], y0_, y1_) ^ OUT)
+            cx0_ = cam_end + 2.5 if CAMERA == "lite" else cam_end
+            adds.append(prism_xz([(cx0_, -40), (97, -40), (59, -2), (cx0_, -2)], y0_, y1_) ^ OUT)
         dam = hull([[57 - zz + dx, yy, zz] for zz in (-40.0, -2.0) for yy in (-17.2, 17.2) for dx in (0.0, 1.7)])
         adds.append(dam ^ OUT)
         comp = (cav(WALL) ^ box(cam_end + 2.5, BIG, -16, 16, -BIG, -2)) - \

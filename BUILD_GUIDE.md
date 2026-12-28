@@ -2,7 +2,7 @@
 
 Printer: Original Prusa i3 MK3/MK3S/MK3S+ (250 × 210 × 210 mm). Two part sets:
 **ABS/ASA hybrid** (`abs_asa/stl/`, `print_jobs/abs_asa/`) or **LW-PLA** (`stl/`, `print_jobs/lwpla/`).
-Positions in this guide are measured from the nose tip (x, aft) and the centreline (y, outboard).
+Positions in this guide are measured from the nose tip (x, aft) and the centreline (y, outboard). The nose tip is the point of the original (un-cut) nose shape. The printed nose is cut off flat to take the camera, so **the flat nose face is at x = 12 mm** (Prusa sets) or **x = 18 mm** (Bambu set). When you measure on the real aircraft, measure from the flat nose face and subtract that amount: for example, the 261 mm CG is **249 mm** behind the nose face on the Prusa sets and **243 mm** on the Bambu set.
 
 ---
 
@@ -41,6 +41,20 @@ The nose is built around a **19 × 19 mm micro FPV camera**, the Walksnail Avata
 | Lens axis | 6 mm above the wing-tip chord line, 0° tilt; set uptilt by rotating before tightening |
 
 I couldn't check these against a physical Avatar Pro camera. **Measure yours** and change `CAM_W`, `CAM_DEPTH`, `LENS_D`, `CAM_SCREW_DX` in `build.py` if they differ, then rerun `build.py`.
+
+#### Bambu set: Walksnail Ascent Lite kit
+The Bambu set (section 7) is built for the **Walksnail Ascent Lite kit** (WN13-4S09B, for Walksnail Ascent goggles):
+
+| Item | Value | How the nose takes it |
+|---|---|---|
+| Camera | 12 × 14 × 15 mm | Square pocket 14.7 × 14.7 mm from the nose face back to x = 40.5 mm. It fits the camera either way up. Slide the camera in from behind until the lens is flush with the nose face (x = 18 mm). Lens axis 6 mm above the wing-tip chord line. |
+| Camera fixing | – | One M2 × 8 self-tapping screw up through the hole in the belly at x = 28 mm, clamping the camera against the top of the pocket. A dab of hot glue or foam tape on the 12 mm sides stops it rattling. |
+| VTX | 30.5 × 30.5 × 3.5 mm, ~6 g | Four 5 mm posts, 8 mm long, on the back face of the solid nose block (x 40.5–48.5 mm). The VTX board sits at x 48.5–52 mm, standing upright, centred on the lens axis. |
+| VTX mounting | 25 × 25 mm, M2 | 1.6 mm pilot holes in the posts: use 4 × M2 × 6 self-tappers (or the kit's M2 screws, which cut their own thread in ABS/ASA). |
+| Camera cable | 90 mm | The cable leaves the back of the pocket and loops into the VTX through the 8 mm gap between the block and the board. The path is about 30 mm, so there is plenty of slack. |
+| Antenna | – | 6 mm hole on the top centreline at x = 58 mm, just ahead of the hatch. Run the antenna up through it, or tape it flat inside the nose if it is very short. |
+
+The older VTX deck at x ≈ 247 mm (C2) stays in the part but isn't used with this kit. I couldn't check these numbers against a physical Ascent Lite. Print plate 2 first: it has C1, so you can test-fit the camera and VTX before the big plate.
 
 ### Battery compartment
 The bay is built around one maximum pack size: **150 × 48 × 36 mm** (length × width × height). It sits on three rails, with two 20 mm strap slots.
@@ -189,7 +203,7 @@ Glue: medium CA + activator, or (ABS/ASA) acetone solvent welding, for printed-t
     - The VTX antenna exits through the hole at x = 466 mm on the top centreline.
 14. **Hatch.** Press the 8 magnets (5 × 2 mm) into the hull bosses (just outside the battery width, at y = ±26.5 mm) and the hatch bosses with a drop of CA. **Check the polarity:** each hatch magnet must attract its hull magnet. If you want a one-piece hatch, glue H1 and H2 together at x = 272 mm.
 15. **Balance.**
-    - Mark the CG at **261 mm** from the nose tip on the underside, ±60 mm either side of the centreline.
+    - Mark the CG on the underside, ±60 mm either side of the centreline, at **249 mm behind the flat nose face** (x = 261 mm; the face is at x = 12 mm). On the Bambu set the face is at x = 18 mm, so mark **243 mm** behind it.
     - With the pack fully forward, the aircraft should balance level on your fingertips between **255 and 272 mm**.
     - Expected with a 4S 5000: 265 mm (LW-PLA) or 266 mm (ABS/ASA).
 16. **Control checks.**
@@ -295,7 +309,7 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studi
 
 | Part | x range (mm) | Stands on | Height |
 |---|---|---|---|
-| C1 nose / camera | 12–92 | lens face (nose down) | 80 mm |
+| C1 nose / camera + VTX mount (Ascent Lite) | 18–92 | lens face (nose down) | 74 mm |
 | C2 battery bay | 92–300 | rear face x = 300 (nose up) | 208 mm |
 | C3 avionics + tail + nacelles | 300–548 | front face x = 300 | 248 mm |
 | R1 / L1 outer front | 245–425 | rear face x = 425 | 180 mm |
@@ -306,10 +320,10 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studi
 | Hatch front (with nose hook) / rear | 70–272 / 272–360 | split face x = 272 | 202 / 88 mm |
 | Motor plate (M3) × 2 | – | motor face | 4 mm |
 
-- The centre body (x 12–548 mm, 536 mm long) needs at least three pieces on a 256 mm bed. The outer panels (x 245–590 mm) need two each.
+- The centre body (x 18–548 mm, 530 mm long; the nose face is at x = 18 mm on this set so the 14 mm Ascent Lite camera fits, which makes the aircraft 6 mm shorter than the Prusa sets) needs at least three pieces on a 256 mm bed. The outer panels (x 245–590 mm) need two each.
 - Joints and their glue flanges: x = 92 mm (879 / 882 mm² on the two faces), x = 300 mm (1,760 / 1,765 mm²), x = 425 mm on each panel (1,107 / 988 mm²). The y = ±110 mm wing-root rings and the sharklet joints are unchanged.
 - **Support check** (`abs_asa_bambu/printcheck_report.txt`): no supports needed. The worst spots are a few 1–2 mm bridges, the same as in the other sets.
-- Weight: about 340 g printed, the lightest set, because it has the fewest joints.
+- Weight: about 339 g printed, the lightest set, because it has the fewest joints.
 - **Built-in strength fixes** (from the flight loads check): C2 and C3 have a double-thickness skin (0.9 mm) for the 20 mm next to their x = 300 mm glue joint, so the joint takes a hard landing about 1.5 times better; it adds about 6 g near the balance point and prints with the normal 1-wall settings, no modifier needed. The front hatch has a hook under its nose that holds its front edge down at speed.
 
 ### Printing on the Bambu
@@ -317,13 +331,13 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studi
 - Alternatively, load the single STLs from `abs_asa_bambu/stl/` and plate them yourself. **Keep each part standing as exported (z = 0 is the glue face)**. Don't let the slicer auto-orient them, and turn supports **off**.
 - **Material:** ABS/ASA hybrid in an enclosed printer (X1C or P1S, door and lid closed). Use 0.2 mm layers, **1 wall** (Arachne), 10 % gyroid, 3 top and 3 bottom layers, and a 100 °C textured PEI plate with glue stick.
 - **Tall thin parts** (C2 is 208 mm, C3 248 mm): use a 10 mm brim, outer wall ≤ 60 mm/s, and reduced acceleration on the outer wall. Keep the aux fan off. At full Bambu speed a 0.45 mm wall that tall can wobble.
-- Print plate 2 first: it is the shorter plate and has the motor plates, sharklets and L1, so you can check the 3 mm and 6 mm tube fits and the shrinkage before the big plate.
+- Print plate 2 first: it is the shorter plate and has C1, the motor plates and the sharklets, so you can test-fit the camera, VTX and the 3 mm tubes and check the shrinkage before the big plate.
 - If one plate failing would hurt, print C2 and C3 on their own plates. The single STLs make that easy.
 - G-code isn't included: slice the 3MF or STLs in Bambu Studio for your exact printer, nozzle and filament.
 
 ### Assembly changes (follow section 3, with these differences)
 1. Glue C1 + C2 at x = 92 mm, then C2 + C3 at x = 300 mm, on a flat surface.
-2. Mount the VTX on its deck in C2 (x ≈ 247 mm) before closing the C2/C3 joint, or later through the hatch.
+2. **Camera and VTX (Ascent Lite) go in C1, before gluing C1 + C2.** Slide the camera into its pocket from behind, lens flush with the nose face, and clamp it with an M2 × 8 self-tapper up through the belly hole at x = 28 mm. Plug in the 90 mm cable, then screw the VTX to the four posts behind the camera block (4 × M2 × 6). Run the antenna up through the 6 mm hole at x = 58 mm. Run the VTX power lead aft along the bay floor to the FC.
 3. The battery strap runs under the battery floor at x = 105 and 205 mm (C2).
 4. **Main spars:** the bore runs from C2 into C3 (x 280–351 mm) across the x = 300 joint. Glue C2 + C3 first, then epoxy in the spars.
 5. Outer panels: glue R1 + R2 and L1 + L2 at x = 425 mm, then fit them as in section 3. Sharklets, elevons and motors are as in section 3.
@@ -332,7 +346,9 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studi
 ### Balance with the Bambu set
 | Pack (centre at x = 146 mm) | CG | Static margin | AUW | Nose ballast for 8 % margin |
 |---|---|---|---|---|
-| 4S 6000 (600 g) | 258.1 mm | 10.0 % | 1.18 kg | none |
-| 4S 5000 (520 g) | 266.2 mm | 7.8 % | 1.10 kg | none |
-| 4S 4500 (470 g) | 271.9 mm | 6.3 % | 1.05 kg | ≈ 35 g |
-| 4S 4000 (430 g) | 276.9 mm | 4.9 % | 1.01 kg | ≈ 60 g |
+| 4S 6000 (600 g) | 257.2 mm | 10.3 % | 1.16 kg | none |
+| 4S 5000 (520 g) | 265.4 mm | 8.0 % | 1.08 kg | none |
+| 4S 4500 (470 g) | 271.2 mm | 6.4 % | 1.03 kg | ≈ 30 g |
+| 4S 4000 (430 g) | 276.3 mm | 5.1 % | 0.99 kg | ≈ 55 g |
+
+With the Ascent Lite kit (camera ≈ 5 g with cable, VTX + antenna ≈ 10 g, my estimates) and the strength fixes. On the aircraft, the target CG (x = 261 mm) is **243 mm behind the flat nose face**.

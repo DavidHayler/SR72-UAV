@@ -23,10 +23,13 @@ X_CG_TARGET = X_NP - 0.09 * MAC   # 9 % static margin -> 261 mm
 # (name, mass g, x mm) typical parts for this airframe
 MATERIAL = os.environ.get("SR72_MATERIAL", "lwpla")
 VTX_X, ESC_X, BATT_FRONT = (247, 190, 71) if MATERIAL == "abs" else (70, 320, 96)
-COMPONENTS = [
-    ("Walksnail Avatar HD Pro camera", 10, 33),
-    ("Walksnail Avatar HD VTX (+heatsink)", 30, VTX_X),
-    ("VTX antenna", 5, 466),
+CAMERA = os.environ.get("SR72_CAM", "pro")
+VIDEO = ([("Walksnail Avatar HD Pro camera", 10, 33),
+          ("Walksnail Avatar HD VTX (+heatsink)", 30, VTX_X),
+          ("VTX antenna", 5, 466)] if CAMERA == "pro" else
+         [("Walksnail Ascent Lite camera + 90 mm cable (est.)", 5, 27),
+          ("Walksnail Ascent Lite VTX (6 g) + antenna (est.)", 10, 52)])
+COMPONENTS = VIDEO + [
     ("Flight controller (wing FC)", 9, 305),
     ("ELRS receiver", 2, 325),
     ("2 x ESC 30-35 A", 24, ESC_X),
