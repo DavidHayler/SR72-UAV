@@ -64,7 +64,11 @@ def comp_meshes():
     ex = (175, 205) if MATERIAL == "abs" else (310, 340)
     c["ESCs"] = (trimesh.util.concatenate([bx(ex[0], ex[1], 26, 38, -12, -4), bx(ex[0], ex[1], -38, -26, -12, -4)]), "#e6b91e")
     c["Receiver (ELRS)"] = (bx(326, 340, -8, 8, -8, -2), "#8e44ad")
-    c["Camera"] = (trimesh.util.concatenate([bx(21, 43, -9.5, 9.5, -3.5, 15.5), cylx(12, 21, 0, 6, 7)]), "#8e44ad")
+    if SRC.rstrip("/").endswith("bambu"):   # Walksnail Ascent Lite: VTX on posts right behind the camera
+        c["VTX (Walksnail)"] = (bx(48.5, 52, -15.25, 15.25, -9.25, 21.25), "#d64545")
+        c["Camera"] = (bx(18, 33, -7, 7, -1, 13), "#8e44ad")
+    else:
+        c["Camera"] = (trimesh.util.concatenate([bx(21, 43, -9.5, 9.5, -3.5, 15.5), cylx(12, 21, 0, 6, 7)]), "#8e44ad")
     mot = []
     for s in (1, -1):
         mot.append(cylx(552, 582, s * 80, 14, 14))

@@ -323,6 +323,8 @@ This set is for a **Bambu Lab X1 / X1C / P1S** (256 × 256 mm plate; Bambu Studi
 - The centre body (x 18–548 mm, 530 mm long; the nose face is at x = 18 mm on this set so the 14 mm Ascent Lite camera fits, which makes the aircraft 6 mm shorter than the Prusa sets) needs at least three pieces on a 256 mm bed. The outer panels (x 245–590 mm) need two each.
 - Joints and their glue flanges: x = 92 mm (879 / 882 mm² on the two faces), x = 300 mm (1,760 / 1,765 mm²), x = 425 mm on each panel (1,107 / 988 mm²). The y = ±110 mm wing-root rings and the sharklet joints are unchanged.
 - **Support check** (`abs_asa_bambu/printcheck_report.txt`): no supports needed. The worst spots are a few 1–2 mm bridges, the same as in the other sets.
+- **One piece each:** every one of the 17 STLs is a single connected solid with nothing loose. The only spots that start in mid-air are the points of a few 45° cones (each under 0.25 mm², which the slicer prints as a dot that the 45° walls grow from).
+- **If Bambu Studio offers to repair a model** ("non-manifold edges"), accept it. Some parts have places where two faces touch along a line, at the sharklets' thin trailing edges for example. The repair doesn't change the shape.
 - Weight: about 339 g printed, the lightest set, because it has the fewest joints.
 - **Built-in strength fixes** (from the flight loads check): C2 and C3 have a double-thickness skin (0.9 mm) for the 20 mm next to their x = 300 mm glue joint, so the joint takes a hard landing about 1.5 times better; it adds about 6 g near the balance point and prints with the normal 1-wall settings, no modifier needed. The front hatch has a hook under its nose that holds its front edge down at speed.
 

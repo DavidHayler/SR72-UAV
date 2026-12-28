@@ -1,7 +1,10 @@
 # SR-72-inspired lifting-body FPV UAV: printable airframe
 
-Length 607 mm · wing span 450 mm (517 mm over the sharklets) · body height 70 mm (90 mm to the sharklet tips) · wing area 14.8 dm² · twin 5" pushers · Walksnail Avatar HD.
-21 printed parts for a Prusa MK3 (250 × 210 × 210 mm), none taking more than 7.4 h to print, in two material sets: LW-PLA and ABS/ASA hybrid. No part needs support material.
+Length 589–595 mm from the flat nose face to the sharklet tips (607 mm from the design nose point) · wing span 450 mm (517 mm over the sharklets) · body height 70 mm (90 mm to the sharklet tips) · wing area 14.8 dm² · twin 5" pushers.
+
+> **Printing on a Bambu Lab X1 / X1C / P1S? Use [`abs_asa_bambu/stl/`](abs_asa_bambu/stl/)** (17 STLs, one per part, ABS/ASA hybrid, no supports) or the two ready plates in [`print_jobs/abs_asa_bambu/`](print_jobs/abs_asa_bambu/), and follow [BUILD_GUIDE section 7](BUILD_GUIDE.md). This set's nose takes the **Walksnail Ascent Lite** camera and VTX (for Walksnail Ascent goggles). Ignore the other folders: they are older sets for a Prusa MK3.
+
+Older Prusa MK3 sets (250 × 210 × 210 mm bed), built around the Walksnail Avatar HD Pro kit: 21 parts in LW-PLA or ABS/ASA hybrid, none longer than 7.4 h to print (`stl/`, `abs_asa/`), and a 2-hour-per-job ABS/ASA set (`abs_asa_2h/`). No part in any set needs support material.
 
 ![iso](docs/render_iso.png)
 

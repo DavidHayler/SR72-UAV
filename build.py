@@ -644,7 +644,10 @@ def build():
     tip_poly = tip_outline()
     OP = I(-WRAP_T)          # outer skin offset outward by WRAP_T
     wrap = (OP - O) ^ box(SAD_X0, BIG, g.HALF - WRAP_W, g.HALF, -BIG, BIG)
-    collar = (prism_xz(list(tip_poly.buffer(WRAP_T).exterior.coords)[:-1], g.HALF - 1.5, g.HALF + 0.6) - O) \
+    # the collar reaches 3 mm inboard so it overlaps the skin wrap: from
+    # HALF - 1.5 the wrap and collar were left 0.7 mm apart once the wing was
+    # subtracted, and the wrap printed as two loose 0.6 mm skins
+    collar = (prism_xz(list(tip_poly.buffer(WRAP_T).exterior.coords)[:-1], g.HALF - 3.0, g.HALF + 0.6) - O) \
         ^ box(SAD_X0, BIG, -BIG, BIG, -BIG, BIG)
     ya = g.HALF - WRAP_W - 1
     yb = g.ELEVON_Y1 + 3.0
@@ -1099,6 +1102,25 @@ def overhang_report(m):
     return float(area)
 
 
+DROPPED = {}
+
+
+def one_piece(m, name=None):
+    """Keep the main solid and its internal cavities; drop loose crumbs and
+    zero-volume scraps left by the booleans (they would start in mid-air)."""
+    comps = m.decompose()
+    if len(comps) <= 1:
+        return m
+    comps.sort(key=lambda c: -c.volume())
+    # negative-volume components are the main solid's internal cavities: keep
+    lost = [c for c in comps[1:] if c.volume() > 0.0]
+    if not lost:
+        return m
+    if name and sum(c.volume() for c in lost) > 0.01:
+        DROPPED[name] = round(sum(c.volume() for c in lost), 1)
+    return m - Manifold.compose(lost)
+
+
 def export(m, path):
     tm = to_trimesh(m)
     tm.export(path)
@@ -1169,6 +1191,8 @@ if __name__ == "__main__":
 
     lines = []
     summary = {}
+    parts_pr = {k: one_piece(v, k) for k, v in parts_pr.items()}
+    parts_ac = {k: one_piece(v) for k, v in parts_ac.items()}
     for nm, m in parts_pr.items():
         m2, size, fits = fit_on_bed(m)
         status = m2.status().name
@@ -1182,7 +1206,8 @@ if __name__ == "__main__":
     for nm, m in parts_ac.items():
         export(m, os.path.join(OUT_DIR, "assembly", nm + ".stl"))
     with open(os.path.join(OUT_DIR, "build_report.txt"), "w") as f:
-        f.write("\n".join(lines) + "\n\n" + json.dumps(rep, indent=1, default=float) + "\n")
+        f.write("\n".join(lines) + "\n\nloose bits removed (mm3): " + json.dumps(DROPPED) + "\n\n"
+                + json.dumps(rep, indent=1, default=float) + "\n")
     print("\n".join(lines))
     print(json.dumps(rep, indent=1, default=float))
     print(f"done {time.time()-t0:.1f}s")
