@@ -21,14 +21,16 @@ X_NP, MAC = 295.0, 374.0   # from aero_check.py
 X_CG_TARGET = X_NP - 0.09 * MAC   # 9 % static margin -> 261 mm
 
 # (name, mass g, x mm) typical parts for this airframe
-MATERIAL = os.environ.get("SR72_MATERIAL", "lwpla")
+MATERIAL = os.environ.get("SR72_MATERIAL", "abs")
 VTX_X, ESC_X, BATT_FRONT = (247, 190, 71) if MATERIAL == "abs" else (70, 320, 96)
-CAMERA = os.environ.get("SR72_CAM", "pro")
+CAMERA = os.environ.get("SR72_CAM", "lite")
 VIDEO = ([("Walksnail Avatar HD Pro camera", 10, 33),
           ("Walksnail Avatar HD VTX (+heatsink)", 30, VTX_X),
           ("VTX antenna", 5, 466)] if CAMERA == "pro" else
          [("Walksnail Ascent Lite camera + 90 mm cable (est.)", 5, 27),
           ("Walksnail Ascent Lite VTX (6 g) + antenna (est.)", 10, 52)])
+if CAMERA == "lite":
+    ESC_X = 115   # Bambu set: ESCs beside the front of the battery (x 100-130)
 COMPONENTS = VIDEO + [
     ("Flight controller (wing FC)", 9, 305),
     ("ELRS receiver", 2, 325),
@@ -84,7 +86,7 @@ def airframe_parts(root):
 
 
 def main(batt_mass=None):
-    parts = airframe_parts(os.environ.get("SR72_OUT", HERE))
+    parts = airframe_parts(os.environ.get("SR72_OUT", os.path.join(HERE, "abs_asa_bambu")))
     out = []
     for mat, rho in RHO.items():
         m_air = sum(v * rho for _, v, _ in parts)

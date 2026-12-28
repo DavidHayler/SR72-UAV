@@ -6,7 +6,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, "viewer", "index.html")
 START, END = "<!-- JOBS:START -->", "<!-- JOBS:END -->"
-JOBS = os.environ.get("SR72_VIEW_JOBS", "abs_asa")          # print_jobs/<set>
+JOBS = os.environ.get("SR72_VIEW_JOBS", "abs_asa_bambu")          # print_jobs/<set>
 W, D = (256, 256) if "bambu" in JOBS else (250, 210)
 PRINTER = "Bambu Lab X1/P1S" if "bambu" in JOBS else "MK3"
 

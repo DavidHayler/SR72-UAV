@@ -9,7 +9,7 @@ import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MATERIAL = os.environ.get("SR72_MATERIAL", "abs")
-SRC = os.path.join(HERE, os.environ.get("SR72_VIEW_SRC", "abs_asa")) if MATERIAL == "abs" else HERE
+SRC = os.path.join(HERE, os.environ.get("SR72_VIEW_SRC", "abs_asa_bambu")) if MATERIAL == "abs" else HERE
 OUT = os.path.join(HERE, "viewer")
 os.makedirs(OUT, exist_ok=True)
 
@@ -67,6 +67,7 @@ def comp_meshes():
     if SRC.rstrip("/").endswith("bambu"):   # Walksnail Ascent Lite: VTX on posts right behind the camera
         c["VTX (Walksnail)"] = (bx(48.5, 52, -15.25, 15.25, -9.25, 21.25), "#d64545")
         c["Camera"] = (bx(18, 33, -7, 7, -1, 13), "#8e44ad")
+        c["ESCs"] = (trimesh.util.concatenate([bx(100, 130, 25, 37, -4, 4), bx(100, 130, -37, -25, -4, 4)]), "#e6b91e")
     else:
         c["Camera"] = (trimesh.util.concatenate([bx(21, 43, -9.5, 9.5, -3.5, 15.5), cylx(12, 21, 0, 6, 7)]), "#8e44ad")
     mot = []

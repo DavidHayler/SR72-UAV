@@ -4,3 +4,4 @@
 __pycache__/
 viewer/local.html
 viewer/three.min.js
+build_out/

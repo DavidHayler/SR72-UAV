@@ -186,12 +186,12 @@ ol, ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch
 
     <section>
       <h2>Balance</h2>
-      <p>Pusher motors sit 300 mm behind the CG, and solid ABS/ASA is heavier than foamed LW-PLA. So the battery slides 26 mm further forward, under the nose skin, with the ESCs either side of it. The Walksnail Ascent Lite VTX bolts to four posts right behind the camera, in the nose.</p>
+      <p>Pusher motors sit 300 mm behind the CG, so the heavy items go forward: the battery slides under the nose skin, and the ESCs sit either side of its front end (x 100–130 mm). The Walksnail Ascent Lite VTX bolts to four posts right behind the camera, in the nose.</p>
       <div class="tbl" style="margin-top:12px"><table>
         <thead><tr><th>Airframe</th><th>Battery</th><th>Pack centre</th><th>CG · static margin</th><th>AUW</th></tr></thead>
         <tbody id="cgtable"></tbody>
       </table></div>
-      <p class="note">Positions are from the design nose tip; the printed nose face is at 18 mm, so on the aircraft the 261 mm CG is 243 mm behind the nose face. Pack centre 146 mm is the pack pushed fully forward on the tray. Target CG is 261 mm (9 % static margin). Anything from 255 to 272 mm is flyable. Check by balancing on fingertips under the wing at y = ±60 mm. A 4S 4000 pack needs about 55 g of lead shot in epoxy in the nose ballast compartment, behind the VTX.</p>
+      <p class="note">Positions are from the design nose tip; the printed nose face is at 18 mm, so on the aircraft the 261 mm CG is 243 mm behind the nose face. Pack centre 146 mm is the pack pushed fully forward on the tray. Target CG is 261 mm (9 % static margin). Anything from 255 to 272 mm is flyable. Check by balancing on fingertips under the wing at y = ±60 mm. No nose weight is needed with a 500–600 g pack. Packs under about 450 g (most 4S 4000) leave it tail-heavy, so don't use them.</p>
       <p class="callout note" style="margin-top:10px">Video: Walksnail Ascent Lite kit (for Ascent goggles). Camera 12 × 14 × 15 mm in a square nose pocket, VTX 30.5 × 30.5 mm on 25 × 25 mm M2 posts just behind it, so the kit's 90 mm camera cable reaches with slack.</p>
     </section>
 
@@ -260,10 +260,11 @@ ol, ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch
 (function () {
   // ---------------- CG table (from mass_cg.py, Bambu ABS/ASA airframe 339 g, components 219 g)
   var rows = [
-    ["Bambu set, 339 g", "4S 6000 · 600 g", "146 mm", "257 mm · 10.3 %", "1158 g"],
-    ["Bambu set, 339 g", "4S 5000 · 520 g", "146 mm", "265 mm · 8.0 %", "1078 g"],
-    ["Bambu set, 339 g", "4S 4500 · 470 g", "146 mm", "271 mm · 6.4 % (add ~30 g ballast)", "1028 g"],
-    ["Bambu set, 339 g", "4S 4000 · 430 g", "146 mm", "276 mm · 5.1 % (add ~55 g ballast)", "988 g"]
+    ["Bambu set, 339 g", "600 g (4S 6000)", "146 mm", "256 mm · 10.6 %", "1158 g"],
+    ["Bambu set, 339 g", "520 g (4S 5000)", "146 mm", "264 mm · 8.4 %", "1078 g"],
+    ["Bambu set, 339 g", "500 g", "146 mm", "266 mm · 7.8 %", "1058 g"],
+    ["Bambu set, 339 g", "470 g", "146 mm", "270 mm · 6.9 % (near the limit)", "1028 g"],
+    ["Bambu set, 339 g", "430 g (4S 4000)", "146 mm", "275 mm · 5.5 % (too light: don't use)", "988 g"]
   ];
   var tb = document.getElementById("cgtable");
   rows.forEach(function (r) {

@@ -75,7 +75,7 @@ def summarize(name, islands):
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    files = sys.argv[1:] or sorted(glob.glob(os.path.join(here, "stl", "*.stl")))
+    files = sys.argv[1:] or sorted(glob.glob(os.path.join(here, "abs_asa_bambu", "stl", "*.stl")))
     out = []
     for f in files:
         name = os.path.basename(f)[:-4]
@@ -89,5 +89,5 @@ if __name__ == "__main__":
                  f"length {ft['len']:5.1f} mm  at ({ft['xy'][0]:.0f},{ft['xy'][1]:.0f})")
             out.append(s)
             print(s, flush=True)
-    with open(os.path.join(here, "printcheck_report.txt"), "w") as fh:
+    with open(os.path.join(here, "abs_asa_bambu", "printcheck_report.txt"), "w") as fh:
         fh.write("\n".join(out) + "\n")

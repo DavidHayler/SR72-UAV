@@ -2,7 +2,7 @@
 
 Prices are indicative, in Australian dollars incl. GST, checked against Australian store listings in December 2026. Stock of FPV parts is often thin, so confirm price and availability on the store page before ordering. Postage isn't included.
 
-The list covers one aircraft. It suits every printed set (Bambu, 7.5 h and 2 h). The quantities assume the **Bambu Lab ABS/ASA set**.
+The list covers one aircraft, printed as the **Bambu Lab ABS/ASA set** (`abs_asa_bambu/`).
 
 
 ## Filament & printing
@@ -19,7 +19,7 @@ The list covers one aircraft. It suits every printed set (Bambu, 7.5 h and 2 h).
 | Carbon tube 3 mm, rear spars | 1 × 1 m (cut 2 × 261 mm) | 3 × 2 mm pultruded | $6–12 | Enhanced Composites, Metro Hobbies, Ultimate Hobbies |
 | Carbon rod 3 mm solid, sharklets | 1 short length (cut 2 × 80 mm) | 3 mm solid pultruded rod | $4–10 | Enhanced Composites, Metro Hobbies, Ultimate Hobbies |
 | Neodymium disc magnets | 8 (buy 10+) | 5 × 2 mm, N42–N52 | $6–15 | AMF Magnets, Jaycar, Bunnings |
-| Self-tapping screws | 8 | M2 × 8 (motor plates) | $8–12 | FPV shops (M2 screw kit), Bunnings |
+| Self-tapping screws | 9 + 4 | M2 × 8 (motor plates, camera clamp) and M2 × 6 (VTX posts) | $8–12 | FPV shops (M2 screw kit), Bunnings |
 | Battery strap + Velcro patch | 1 | 20 mm × 250 mm strap | $5–10 | Phaser FPV, FPV Faster, Buzz FPV |
 | Hinge tape | 1 roll | 3M Blenderm 25 mm (or clear packing tape) | $8–12 | Chemist Warehouse, Priceline, any pharmacy |
 | Pushrods + clevises / EZ-connectors | 2 sets | 1.2 mm steel | $8–15 | Metro Hobbies, RC Hobbies, Ultimate Hobbies, local RC model shop |
@@ -38,12 +38,12 @@ The list covers one aircraft. It suits every printed set (Bambu, 7.5 h and 2 h).
 | GPS + compass (recommended) | 1 | Matek M10Q-5883 or similar M10 | $45–65 | FPV Faster, Phaser FPV, Drone Parts Garage |
 | Digital video | 1 | **Walksnail Ascent Lite kit** WN13-4S09B (camera + VTX + antenna, for Ascent goggles). Check that the listing includes the camera. | $85–140 | CaddxFPV official store on AliExpress (AU$85–136 seen Dec 2026), NextFPV, MantisFPV |
 | Servos | 2 | metal-gear 9 g, ≤ 24 × 12.5 × 24.5 mm, **≥ 2.5 kg·cm** (check the datasheet) | $25–100 | Metro Hobbies, Phaser FPV, local RC model shop |
-| Battery | 1 | 4S 5000 mAh LiPo, ≤ 150 × 48 × 36 mm, XT60 | $130–160 | Metro Hobbies, Hobbytech, FPV shops (check size first) |
+| Battery | 1 | 4S 5000 mAh LiPo, ≤ 150 × 48 × 36 mm, **weighing 500–600 g** (lighter packs leave it tail-heavy), XT60 | $130–160 | Metro Hobbies, Hobbytech, FPV shops (check size first) |
 | XT60 + 12–14 AWG wire, 18 AWG motor extensions | 1 lot | silicone wire | $15–25 | Phaser FPV, Jaycar, FPV Faster |
 
 ## Total
 
-**About A$666–986** for one aircraft without postage and tools. The battery, flight controller and video kit are the biggest items. With the older Walksnail Avatar HD Pro kit instead (Prusa sets), add about A$200 for the kit and the long camera cable it needs.
+**About A$666–986** for one aircraft without postage and tools. The battery, flight controller and video kit are the biggest items.
 
 ## Notes
 - **Battery size is the catch.** The bay takes at most 150 × 48 × 36 mm. Many 4S 5000 mAh packs sold for RC cars are hard-case packs about 48–50 mm tall and **won't fit**. Choose a soft-case drone or plane pack and check the listed dimensions (including the wire exit and balance lead) before you buy.
@@ -52,4 +52,4 @@ The list covers one aircraft. It suits every printed set (Bambu, 7.5 h and 2 h).
 - You also need an ELRS radio, Walksnail **Ascent** goggles (the Ascent Lite kit pairs with Ascent goggles) and a LiPo charger if you don't already have them. They aren't in the total.
 - **Tools** (not in the total): soldering iron, 1.5/2 mm hex drivers, side cutters, 240-grit paper on glass, a fine saw or Dremel for the carbon (wear a mask).
 
-Price checks: [Enhanced Composites 6×3 mm tube](https://enhancedcomposites.com.au/product/carbon-fibre-pultruded-tube-6mm-x-3mm-x-1000mm/), [Buzz FPV Matek F405-WTE](https://buzzfpv.com.au/products/matek-f405-wte-wing-flight-controller), [Drone Parts Garage Matek F405-WTE](https://www.dronepartsgarage.com.au/matek-f405-wte-flight-controller/), [NextFPV Walksnail Pro Kit](https://www.nextfpv.com.au/products/walksnail-avatar-hd-pro-kit-32g-with-gyroflow), [MantisFPV Walksnail Pro Kit](https://www.mantisfpv.com.au/walksnail-avatar-hd-pro-kit-v3-14cm-32gb-dual-antenna-wn08-6s14b/), [FPV Faster XING 2207](https://www.fpvfaster.com/collections/motor/products/motor-xing-x2207-2-6s-fpv-nextgen-motor-unibell), [Phaser FPV XING-E Pro 2207](https://phaserfpv.com.au/products/iflight-xing-e-pro-2207-motor-1pc-1800kv2450kv2750kv), [Metro Hobbies 4S 5000](https://www.metrohobbies.com.au/products/mjx-4s-14-8v-5000mah-35c-lipo-battery-1), [Hobbytech 4S LiPos](https://hobbytechtoys.com.au/collections/4s-lipo-batteries), [OzFDM ASA](https://ozfdm.com.au/collections/asa), [3D Printing Solutions Polymaker ASA](https://www.3dprintingsolutions.com.au/Store/Australia/polymaker-asa-1kg-175mm-filament).
+Price checks: [Enhanced Composites 6×3 mm tube](https://enhancedcomposites.com.au/product/carbon-fibre-pultruded-tube-6mm-x-3mm-x-1000mm/), [Buzz FPV Matek F405-WTE](https://buzzfpv.com.au/products/matek-f405-wte-wing-flight-controller), [Drone Parts Garage Matek F405-WTE](https://www.dronepartsgarage.com.au/matek-f405-wte-flight-controller/), [FPV Faster XING 2207](https://www.fpvfaster.com/collections/motor/products/motor-xing-x2207-2-6s-fpv-nextgen-motor-unibell), [Phaser FPV XING-E Pro 2207](https://phaserfpv.com.au/products/iflight-xing-e-pro-2207-motor-1pc-1800kv2450kv2750kv), [Metro Hobbies 4S 5000](https://www.metrohobbies.com.au/products/mjx-4s-14-8v-5000mah-35c-lipo-battery-1), [Hobbytech 4S LiPos](https://hobbytechtoys.com.au/collections/4s-lipo-batteries), [OzFDM ASA](https://ozfdm.com.au/collections/asa), [3D Printing Solutions Polymaker ASA](https://www.3dprintingsolutions.com.au/Store/Australia/polymaker-asa-1kg-175mm-filament).

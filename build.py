@@ -18,13 +18,15 @@ from manifold3d import Manifold, CrossSection, Mesh
 import geom as g
 import skin
 
-OUT_DIR = os.environ.get("SR72_OUT", os.path.dirname(os.path.abspath(__file__)))
+# default output is a scratch folder: abs_asa_bambu/ also carries hand edits that
+# build.py does not make (hooked front hatch, C2/C3 joint doublers, loose-bit cleanup)
+OUT_DIR = os.environ.get("SR72_OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_out"))
 # ------------------------------------------------------------- material
 # SR72_MATERIAL=lwpla   foamed LW-PLA, 2 x 0.4 perimeters            (default)
 # SR72_MATERIAL=abs     ABS/ASA hybrid (solid, 1.06 g/cm3): one 0.6 mm
 #                       perimeter, lighter internal structure, extra hole
 #                       clearance for ~0.6 % shrink.
-MATERIAL = os.environ.get("SR72_MATERIAL", "lwpla")
+MATERIAL = os.environ.get("SR72_MATERIAL", "abs")
 PROFILES = {
     "lwpla": dict(WALL=0.6, FLANGE=6.0, BED_FL=3.0, LEDGE_W=6.0, LEDGE_D=3.5, FIN_MAX=2.0, HOLE=0.0,
                   RIB_T=0.6, RIB_H=2.5, FIN_PLATE=0.8),
@@ -131,7 +133,7 @@ ANTENNA_XY = (466.0, 0.0)
 # (cut positions from plan_cuts.py, calibrated to PrusaSlicer times).
 # Every joint gets a glue flange on BOTH faces: a flat flange where the face
 # is a piece's bed face, a 45-deg stepped flange where it is a top face.
-SPLIT = os.environ.get("SR72_SPLIT", "7.5h")
+SPLIT = os.environ.get("SR72_SPLIT", "bambu")
 SPLIT_2H = dict(
     centre=[63, 92, 117, 141, 162, 182, 200, 216, 231, 245, 258, 272, 284, 294, 305, 315,
             326, 338, 351, 363, 376, 389, 403, 418, 433, 449, 466, 482, 498, 514, 530],

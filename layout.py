@@ -64,7 +64,7 @@ SETS = {
                            "enclosure closed · nozzle 250-260 °C · bed 100 °C · aux fan off · "
                            "outer wall <= 60 mm/s on tall parts"),
 }
-DEFAULT_SETS = ("lwpla", "abs")
+DEFAULT_SETS = ("bambu",)
 
 STANDS_ON = {
     "C2a": "rear face x182", "C2b": "rear face x272", "C3a": "front face x272",
