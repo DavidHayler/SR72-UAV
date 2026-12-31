@@ -1,16 +1,16 @@
 ABS/ASA hybrid Bambu Lab set: 2 print jobs on a Bambu Lab X1/P1S (256 x 256 mm plate, 250 mm print height)
 
-Job 01  [ABS/ASA]  tallest 248 mm  ≈242 g  (slice in Bambu Studio for time)
-    C2 battery bay               on rear face x300           h 208.0  brim 10  ≈ 64.9 g  centre (101.1,101.3) rot 0°
-    C3 avionics tail             on front face x300          h 248.0  brim 10  ≈ 94.9 g  centre (223.6,132.5) rot 135°
-    L1 outer front L             on rear face x425           h 180.0  brim 10  ≈ 23.4 g  centre (143.3,146.5) rot 255°
-    R1 outer front R             on rear face x425           h 180.0  brim 10  ≈ 23.4 g  centre (106.8,228.1) rot 315°
+Job 01  [ABS/ASA]  tallest 248 mm  ≈243 g  (slice in Bambu Studio for time)
+    C2 battery bay               on rear face x300           h 208.0  brim 10  ≈ 64.8 g  centre (101.1,101.3) rot 0°
+    C3 avionics tail             on front face x300          h 248.0  brim 10  ≈ 96.7 g  centre (223.6,132.5) rot 135°
+    L1 outer front L             on rear face x425           h 180.0  brim 10  ≈ 23.2 g  centre (143.3,146.5) rot 255°
+    R1 outer front R             on rear face x425           h 180.0  brim 10  ≈ 23.2 g  centre (106.8,228.1) rot 315°
     L2 outer rear L              on front face x425          h 165.0  brim 10  ≈ 24.9 g  centre ( 60.0, 56.1) rot 0°
-    Hatch front                  on split face x272          h 201.6  brim 10  ≈  7.8 g  centre ( 29.5, 29.6) rot 180°
+    Hatch front                  on split face x272          h 201.6  brim 10  ≈  7.7 g  centre ( 29.5, 29.6) rot 180°
     Hatch rear                   on split face x272          h  87.6  brim 10  ≈  2.9 g  centre (183.0,192.4) rot 300°
-Job 02  [ABS/ASA]  tallest 166 mm  ≈97 g  (slice in Bambu Studio for time)
+Job 02  [ABS/ASA]  tallest 166 mm  ≈98 g  (slice in Bambu Studio for time)
     R2 outer rear R              on front face x425          h 165.0  brim 10  ≈ 24.9 g  centre ( 55.8, 60.0) rot 0°
-    C1 nose camera               on lens face (nose down)    h  74.0  brim 10  ≈ 15.5 g  centre (141.9, 44.4) rot 180°
+    C1 nose camera               on lens face (nose down)    h  74.0  brim 10  ≈ 16.0 g  centre (141.9, 44.4) rot 180°
     Sharklet blade L             on split face, spine up     h  50.0  brim 10  ≈  9.2 g  centre (175.9, 80.6) rot 255°
     Sharklet blade R             on split face, spine up     h  50.0  brim 10  ≈  9.2 g  centre (215.6, 87.2) rot 240°
     Elevon R                     on inboard end              h  96.0  brim 10  ≈  6.6 g  centre ( 75.3,100.6) rot 255°

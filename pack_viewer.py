@@ -60,10 +60,10 @@ def comp_meshes():
     else:
         c["Battery 4S 150x48x36"] = (bx(95, 245, -24, 24, -13, 23), "#1f6fd1")
         c["VTX (Walksnail)"] = (bx(52, 88, -18, 18, -8, 6), "#d64545")
-    c["Flight controller"] = (bx(287, 323, -18, 18, -4, 4), "#2fa84f")
+    c["Flight controller"] = (bx(287, 323, -18, 18, 5, 10), "#2fa84f")      # on soft mounts on the raised deck (top z = 0)
     ex = (175, 205) if MATERIAL == "abs" else (310, 340)
     c["ESCs"] = (trimesh.util.concatenate([bx(ex[0], ex[1], 26, 38, -12, -4), bx(ex[0], ex[1], -38, -26, -12, -4)]), "#e6b91e")
-    c["Receiver (ELRS)"] = (bx(326, 340, -8, 8, -8, -2), "#8e44ad")
+    c["Receiver (ELRS)"] = (bx(326, 340, -8, 8, 0.5, 6.5), "#8e44ad")
     if SRC.rstrip("/").endswith("bambu"):   # Walksnail Ascent Lite: VTX on posts right behind the camera
         c["VTX (Walksnail)"] = (bx(48.5, 52, -15.25, 15.25, -9.25, 21.25), "#d64545")
         c["Camera"] = (bx(18, 33, -7, 7, -1, 13), "#8e44ad")

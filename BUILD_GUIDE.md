@@ -1,6 +1,6 @@
 # SR-72 Lifting-Body UAV: build guide
 
-**Printer:** Bambu Lab X1 / X1C / P1S (256 × 256 mm plate, 250 mm print height). **Material:** ABS/ASA hybrid. **Parts:** 17 STLs in `abs_asa_bambu/stl/`, or two ready plates in `print_jobs/abs_asa_bambu/`. No part needs support.
+**Printer:** Bambu Lab X1 / X1C / P1S (256 × 256 mm plate, 250 mm print height). **Material:** ABS/ASA hybrid. **Parts:** 17 STLs in `abs_asa_bambu/stl/`, or two ready plates in `print_jobs/abs_asa_bambu/`. No part needs support (supports off).
 
 Positions in this guide are measured from the design nose tip (x, aft) and the centreline (y, outboard). The printed nose is cut off flat for the camera, so **the flat nose face is at x = 18 mm**. On the real aircraft, measure from the nose face and subtract 18: the target CG at x = 261 mm is **243 mm behind the nose face**.
 
@@ -43,7 +43,7 @@ The nose is built for the **Walksnail Ascent Lite kit** (WN13-4S09B, for Walksna
 I couldn't check these against a physical Ascent Lite. Print plate 2 first: it has C1, so you can test-fit the camera and VTX before the big plate. The deck in C2 at x ≈ 247 mm and the small trough behind the VTX are left over from earlier layouts. Leave both empty.
 
 ### Battery: no nose weight needed
-The bay takes one pack up to **150 × 48 × 36 mm** (length × width × height). It sits on three rails, pushed fully forward against the front stop at x = 71 mm (the front of the pack slides under the nose skin), so the pack centre is at x = 146 mm. The strap runs through two tunnels under the battery floor at x = 105 and 205 mm.
+The bay takes one pack up to **150 × 48 × 36 mm** (length × width × height). It sits on three rails, pushed fully forward against the front stop at x = 71 mm (the front of the pack slides under the nose skin), so the pack centre is at x = 146 mm. The strap runs through two tunnels under the battery floor at x = 112 and 205 mm.
 
 The pack is the weight that balances the aircraft. Choose it by **weight**, not only by capacity:
 
@@ -90,11 +90,17 @@ The pack is the weight that balances the aircraft. Choose it by **weight**, not 
 | Hatch front (with nose hook) / rear | 70–272 / 272–360 | split face x = 272 | 202 / 88 mm |
 | Motor plate × 2 (M3 16×16/16×19; an M2 12×12/16×16 version is also in the folder for small motors) | – | motor face | 4 mm |
 
-- **Plate 1** (`job_01.3mf`, about 242 g): C2, C3, L1, R1, L2, hatch front, hatch rear.
-- **Plate 2** (`job_02.3mf`, about 97 g): R2, C1, both sharklet blades, both elevons, both sharklet roots, 2 motor plates.
-- About **339 g** of filament in parts; allow 5–10 % more for brims and purge, so one 1 kg spool is plenty.
-- **Glue flanges on both faces of every joint:** x = 92 mm (879 / 882 mm²), x = 300 mm (1,760 / 1,765 mm²) and x = 425 mm on each panel (1,107 / 988 mm²). The face a piece stands on gets a flat flange; the top face a 45° stepped one that needs no support.
+- **Plate 1** (`job_01.3mf`, about 243 g): C2, C3, L1, R1, L2, hatch front, hatch rear.
+- **Plate 2** (`job_02.3mf`, about 98 g): R2, C1, both sharklet blades, both elevons, both sharklet roots, 2 motor plates.
+- About **342 g** of filament in parts; allow 5–10 % more for brims and purge, so one 1 kg spool is plenty.
+- **Glue flanges on both faces of every joint:** x = 92 mm (879 / 882 mm²), x = 300 mm (1,760 / 1,765 mm²) and x = 425 mm on each panel (1,107 / 988 mm²). The face a piece stands on gets a flat flange. The top face gets a flange that is its own gusset: it is built up layer by layer, each layer reaching at most 0.08 mm per 0.1 mm past the one below (about 39° from vertical), so nothing under it hangs. Where the skin already leans inwards (the front of C2, which prints nose up) the flange simply comes out thinner rather than overhanging, and under the hatch, where the skin is cut away, there is no flange.
 - **Support check** (`abs_asa_bambu/printcheck_report.txt`): no supports needed. The worst spots are a few 1–2 mm bridges.
+- **Support-free details (31 Dec 2026):** every feature that used to need support in a slicer at a 30° threshold now has a 45° (or steeper) underside:
+    - lattice ribs stop short of the rounded leading edge, and every rib end (at the leading edge, the hatch opening, the hatch magnets and joint gaps) tapers out at 45° instead of ending square;
+    - round holes and bosses that lie across the print direction are teardrops pointing up: hatch magnets, motor-wire exits, the VTX antenna hole and the FC/VTX deck mounting holes;
+    - the battery-strap tunnels have pointed ends and the FC/VTX deck plates have 45° chamfered ends;
+    - the 3 mm rear carbon-tube sleeves used to start in mid-air in C3 (52 mm above the bed). A tapered foot now carries each sleeve down to the x = 300 mm bed face. The 6 mm main spar sleeve already runs to the bed face or ends at the top in every part.
+  If you downloaded the STLs before then, download them all again. Supports seen on the old files (under the top flange of C2, along the leading edge and lip of L1/R1, inside C3) are fixed in these.
 - **One piece each:** every STL is a single connected solid with nothing loose. The only spots that start in mid-air are the points of a few 45° cones (each under 0.25 mm²), which print as a dot that the 45° walls grow from.
 - **Smooth motor pods:** the pods fair into the body with no steps or facets. Up to 31 Dec 2026 the inboard side of each pod had a sawtooth up to 6.6 mm deep; C3 now has a wider blend and a finer surface mesh there, so what's left is under 0.2 mm (less than one layer). If you downloaded C3 before then, download it again.
 - **Built-in strength fixes:** C2 and C3 have a double-thickness skin (0.9 mm) for the 20 mm next to the x = 300 mm joint, and the front hatch has a hook under its nose that holds its front edge down at speed.
@@ -133,7 +139,7 @@ Glue: acetone solvent welding (or medium CA + activator) for printed-to-printed 
    - Plug in the 90 mm camera cable, then screw the VTX to the four posts behind the camera block (4 × M2 × 6).
    - Run the antenna up through the 6 mm hole at x = 58 mm, and the VTX power lead aft along the bay floor.
 3. **Centre body.** On a flat surface, glue C1 + C2 at x = 92 mm, then C2 + C3 at x = 300 mm. Check alignment from above and from the side.
-4. **Battery strap.** Thread the 20 mm Velcro strap through the tunnels under the battery floor at x = 105 and 205 mm.
+4. **Battery strap.** Thread the 20 mm Velcro strap through the tunnels under the battery floor at x = 112 and 205 mm.
 5. **Main spars.** Epoxy a 6 mm × 250 mm tube into each side of the centre body through the y = ±110 mm faces, pushed fully home (about 95 mm sits inside). The bore runs from C2 into C3 across the x = 300 joint, so glue C2 + C3 first.
 6. **Servo extensions.** Pull a 300 mm servo extension through each outer panel before gluing: from the servo pocket's diamond hole, through the joint rings, to the y = 110 face. A drinking straw or a piece of stiff wire helps.
 7. **Outer panels.**
@@ -155,7 +161,7 @@ Glue: acetone solvent welding (or medium CA + activator) for printed-to-printed 
     - **Put the ESCs beside the front of the battery**, one each side: x 100–130 mm, just outside the pack (y ±25–37 mm), at mid-height, stuck to the inside of the side skin with foam tape. This is part of the balance: it moves the CG about 2 mm forward compared with mounting them further back, so no nose weight is needed.
     - Run the motor wires through the hole under each pod into the wing and forward to the ESCs, with 18 AWG extensions (about 500 mm) twisted together.
 13. **Bay.**
-    - Mount the FC on the C3 deck (x ≈ 305 mm). It has 30.5 × 30.5 M3 and 25.5 × 25.5 / 20 × 20 M2 holes; boards with other patterns go on foam tape.
+    - Mount the FC on the deck under the rear hatch (x ≈ 305 mm, centred on the centreline). It has 30.5 × 30.5 M3 and 25.5 × 25.5 / 20 × 20 M2 holes; boards with other patterns go on foam tape. The deck sits high: its top face is 23 mm under the hatch skin (it used to be 34 mm, down at the floor), so the board itself ends up about 13 mm under the skin (about 24 mm before). With the rear hatch lifted off the board, its plugs and its USB port are right in the 51 mm-wide opening. Turn the board so the USB port faces sideways and plug a cable in without taking anything apart. Keep the stack (soft mounts + board + plugs) under 12 mm tall so it clears the hatch ribs. Cutaway: `docs/fc_access.png`.
     - Fit the receiver and the GPS (on the top skin under the hatch, or on top of C3 behind the hatch).
 14. **Hatch.**
     - Press the 8 magnets (5 × 2 mm) into the hull bosses (just outside the battery width, at y = ±26.5 mm) and the hatch bosses with a drop of CA. **Check the polarity:** each hatch magnet must attract its hull magnet.

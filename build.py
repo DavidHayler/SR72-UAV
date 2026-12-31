@@ -96,7 +96,9 @@ STRAP_X = (135.0, 230.0)
 
 DECK_X = (282.0, 340.0)
 DECK_Y = 22.0
-DECK_Z = -11.0           # top face of avionics deck
+DECK_Z = 0.0            # top face of the flight-controller deck: raised so the
+                        # FC sits ~13 mm under the rear hatch skin (lift the hatch
+                        # and the board, its USB port and plugs are right there)
 FC_X = 305.0
 VTX_DECK_X = (50.0, 89.0)     # VTX sits right behind the camera (short MIPI cable)
 VTX_X = 69.5
@@ -116,7 +118,7 @@ BATT_CLEAR_Y = 24.4     # nothing from the hatch ledge hangs inside |y| < this
 BATT_LEN, BATT_W, BATT_H = 150.0, 48.0, 36.0
 if MATERIAL == "abs":
     BATT_RAIL_X = (70.0, 224.0)
-    STRAP_X = (105.0, 205.0)     # clear of the x = 182 joint flange
+    STRAP_X = (112.0, 205.0)     # both clear of the joint flanges (x = 92 flange zone ends at 98)
     VTX_DECK_X = (228.0, 266.0)
     VTX_X = 247.0
     VTX_DECK_Z = -9.0
@@ -296,6 +298,25 @@ def build():
     CLOSE = union([firewall_closure(sy) for sy in (1, -1)])
     I = lambda t: skin.inner(t)
     cav = lambda t: I(t) - CLOSE
+    TG = lambda k: round(WALL + 0.1 + 0.2 * k, 2)   # shared offset grid (0.2 mm = 1 layer)
+
+    def tapered_ribs(lat, excl, depth, z0=-80, z1=80):
+        """Ribs (planform `lat`) hugging the skin, `depth` deep, whose depth
+        ramps from 0 at the edge of `excl` to full over `depth` mm (45 deg).
+        Square rib ends at a cut-out hang in mid-air; tapered ones don't."""
+        st = 0.2
+        n = int(np.ceil((depth - 0.1) / st))
+        out = []
+        full = lat.difference(excl.buffer(n * st, join_style=2))
+        if not full.is_empty and full.area > 1e-3:
+            out.append(prism_xy(full, z0, z1) ^ (I(WALL - 0.05) - I(round(WALL + depth, 2))))
+        for k in range(n):
+            ring = lat.intersection(excl.buffer((k + 1) * st, join_style=2).difference(
+                excl.buffer(k * st, join_style=2)))
+            if ring.is_empty or ring.area < 1e-3:
+                continue
+            out.append(prism_xy(ring, z0, z1) ^ (I(WALL - 0.05) - I(TG(k))))
+        return union(out)
 
     hull_m = OUT - cav(WALL)
 
@@ -303,20 +324,53 @@ def build():
 
     # -------------------------------------------------- glue flanges
     # chordwise joints of the centre body (|y| <= 110) and outer wing
+    def strap_tunnel(xs, ya, yb):
+        """Velcro-strap tunnel under the battery floor with pointed (45 deg)
+        ends: every part prints standing on an x face, so flat tunnel ends
+        would be ceilings."""
+        z0, z1 = BATT_FLOOR_Z - 4.5, BATT_FLOOR_Z - 2.0
+        h, zm = 1.8 * (z1 - z0) / 2, (z0 + z1) / 2   # ends 30 deg from the print axis
+        return prism_xz([(xs - 12, zm), (xs - 12 + h, z0), (xs + 12 - h, z0), (xs + 12, zm),
+                         (xs + 12 - h, z1), (xs - 12 + h, z1)], ya, yb)
+
     def bed_flange(X, direction, region):
         """flat 3 mm flange on a bed face (prints as first layers)."""
         bt = PRO["BED_FL"]
         x0, x1 = (X, X + bt) if direction > 0 else (X - bt, X)
         return (OUT - cav(FLANGE)) ^ (box(x0, x1, -BIG, BIG, -BIG, BIG) ^ region)
 
-    def top_flange(X, direction, region):
-        """45-deg stepped flange on a top face (no bridging needed)."""
-        parts = []
-        st = 0.4
-        for k, t in enumerate(np.arange(FLANGE, 1.19, -st)):
-            x0, x1 = (X + k * st, X + (k + 1) * st) if direction > 0 else (X - (k + 1) * st, X - k * st)
-            parts.append((OUT - cav(t)) ^ (box(x0, x1, -BIG, BIG, -BIG, BIG) ^ region))
-        return union(parts)
+    def top_flange(X, direction, region, L=6.0, dz=0.1, grow=0.08):
+        """Glue flange on a top face, built layer by layer from the bottom up
+        so that no layer sticks out more than `grow` per `dz` past the layer
+        below it (about 39 deg from vertical, measured in the print frame).
+        Where the skin itself already leans in (a narrowing nose printed nose
+        up) the flange simply comes out thinner instead of overhanging."""
+        from manifold3d import CrossSection, JoinType
+        x0, x1 = sorted((X, X + direction * L))
+        slab = box(x0, x1, -BIG, BIG, -BIG, BIG) ^ region
+        allowed = (OUT - cav(FLANGE)) ^ slab
+        # under the hatch the skin is cut away (1.1 mm deep): a flange there
+        # would hang from nothing, so it is not grown from there
+        base = ((OUT - cav(WALL - 0.05)) ^ slab) - (prism_xy(HATCH_P.buffer(0.5, join_style=2), HATCH_ZCUT, 200)
+                                                     ^ (OUT - I(1.1)))
+        if PLAN:   # nor from where a strap tunnel cuts through it
+            for sx in STRAP_X:
+                base = base - strap_tunnel(sx, -BATT_W / 2 - 4, BATT_W / 2 + 4)
+        rot, unrot = ([0, 90, 0], [0, -90, 0]) if direction > 0 else ([0, -90, 0], [0, 90, 0])
+        A, Bm = allowed.rotate(rot), base.rotate(rot)
+        zt = A.bounding_box()[5]
+        n = int(round(L / dz))
+        prev = None
+        layers = []
+        for j in range(n):
+            zc = zt - L + (j + 0.5) * dz
+            a, b = A.slice(zc), Bm.slice(zc)
+            lay = b if prev is None else (b + (a ^ prev.offset(grow, JoinType.Miter, 2.0)))
+            lay = lay.simplify(0.01)
+            if not lay.is_empty():
+                layers.append(Manifold.extrude(lay, dz).translate([0, 0, zc - dz / 2]))
+            prev = lay
+        return union(layers).rotate(unrot) ^ OUT
 
     CEN = box(-BIG, BIG, -g.Y_JOINT, g.Y_JOINT, -BIG, BIG)
     OUTR = box(-BIG, BIG, g.Y_JOINT, BIG, -BIG, BIG) + box(-BIG, BIG, -BIG, -g.Y_JOINT, -BIG, BIG)
@@ -399,7 +453,7 @@ def build():
         for sy_ in (1, -1):
             y0_, y1_ = sorted((sy_ * 16.0, sy_ * 17.2))
             cx0_ = cam_end + 2.5 if CAMERA == "lite" else cam_end
-            adds.append(prism_xz([(cx0_, -40), (97, -40), (59, -2), (cx0_, -2)], y0_, y1_) ^ OUT)
+            adds.append(prism_xz([(cx0_ - 38, -40), (97, -40), (59, -2), (cx0_, -2)], y0_, y1_) ^ OUT)   # 45-deg front edge
         dam = hull([[57 - zz + dx, yy, zz] for zz in (-40.0, -2.0) for yy in (-17.2, 17.2) for dx in (0.0, 1.7)])
         adds.append(dam ^ OUT)
         comp = (cav(WALL) ^ box(cam_end + 2.5, BIG, -16, 16, -BIG, -2)) - \
@@ -415,30 +469,51 @@ def build():
         rail = prism_xz([(x0 - H, zb), (x1 + H, zb), (x1, BATT_FLOOR_Z), (x0, BATT_FLOOR_Z)],
                         yr - 1.5, yr + 1.5)
         for xs in STRAP_X:   # velcro strap windows (20 mm strap)
-            rail = rail - box(xs - 11, xs + 11, -BIG, BIG, BATT_FLOOR_Z - 4.5, BATT_FLOOR_Z - 2.0)
+            rail = rail - strap_tunnel(xs, -BIG, BIG)
         adds.append(rail ^ OUT)
 
     # -------------------------------------------------- avionics decks
-    def deck(xr, half_w, ztop, centres):
+    def deck(xr, half_w, ztop, centres, web_t=3.0, lighten=False):
         x0, x1 = xr
         parts = []
         for yr in (-half_w + 4, 0.0, half_w - 4):
             zb = -45.0
             H = ztop - 2.5 - zb
-            parts.append(prism_xz([(x0 - H, zb), (x1 + H, zb), (x1, ztop - 2.5), (x0, ztop - 2.5)],
-                                  yr - 1.5, yr + 1.5) ^ OUT)
-        dk = box(x0, x1, -half_w, half_w, ztop - 2.5, ztop)
+            web = prism_xz([(x0 - H, zb), (x1 + H, zb), (x1, ztop - 2.5), (x0, ztop - 2.5)],
+                           yr - web_t / 2, yr + web_t / 2) ^ OUT
+            if lighten:
+                # diamond holes, points along x (the print-up axis): 45-deg roofs
+                zf = max(zs(x, abs(yr), "lower") for x in np.linspace(x0, x1, 9)) + WALL + 2.0
+                zt_ = ztop - 2.5 - 2.0
+                az = (zt_ - zf) / 2
+                if az > 2.0:
+                    zc = (zt_ + zf) / 2
+                    ax = az + 0.5
+                    xc = x0 + ax + 1.0
+                    while xc + ax < x1 - 1.0:
+                        web = web - prism_xz([(xc - ax, zc), (xc, zc - az), (xc + ax, zc), (xc, zc + az)],
+                                             yr - web_t, yr + web_t)
+                        xc += 2 * ax + 1.6
+            parts.append(web)
+        # plate with 45-deg chamfered ends: a square end hangs between the webs
+        dk = prism_xz([(x0, ztop - 2.5), (x1, ztop - 2.5), (x1 + 2.5, ztop), (x0 - 2.5, ztop)], -half_w, half_w)
         for xc in centres:
             for pitch, r in [(30.5, 1.4), (25.5, 0.9), (20.0, 0.9)]:
                 for sx in (-1, 1):
                     for sy_ in (-1, 1):
-                        dk = dk - cyl([xc + sx * pitch / 2, sy_ * pitch / 2, ztop - 5],
-                                      [xc + sx * pitch / 2, sy_ * pitch / 2, ztop + 1], r, 20)
-            dk = dk - cyl([xc, 0, ztop - 5], [xc, 0, ztop + 1], 6.0)   # wiring hole
+                        hx, hy = xc + sx * pitch / 2, sy_ * pitch / 2
+                        up_ = -1.0 if hx < g.X_CUTS[1] + 28 else 1.0   # C2 prints nose up, C3 tail up
+                        dk = dk - hull([[hx + r * np.cos(a), hy + r * np.sin(a), z]
+                                        for a in np.linspace(0, 2 * np.pi, 20, endpoint=False)
+                                        for z in (ztop - 5, ztop + 1)] +
+                                       [[hx + up_ * r * 1.414, hy, z] for z in (ztop - 5, ztop + 1)])   # teardrop
+            up_ = -1.0 if xc < g.X_CUTS[1] + 28 else 1.0
+            dk = dk - hull([[xc + 6.0 * np.cos(a), 6.0 * np.sin(a), z] for a in np.linspace(0, 2 * np.pi, 32, endpoint=False)
+                            for z in (ztop - 5, ztop + 1)] + [[xc + up_ * 6.0 * 1.414, 0, z] for z in (ztop - 5, ztop + 1)])   # wiring hole
         parts.append(dk ^ OUT)
         return union(parts)
 
-    adds.append(deck(DECK_X, DECK_Y, DECK_Z, [FC_X]))            # flight controller
+    adds.append(deck(DECK_X, DECK_Y, DECK_Z, [FC_X], web_t=1.2, lighten=True))   # flight controller
     adds.append(deck(VTX_DECK_X, 20.0, VTX_DECK_Z, [VTX_X]))     # Walksnail VTX
 
     # -------------------------------------------------- spars (sleeve + shear web)
@@ -481,6 +556,15 @@ def build():
         r_in = TUBE_D / 2 + TUBE_CLR + HOLE
         adds += [(web - truss_holes(A, B, nrm, r_in + 0.8 + 1.0, sy)) ^ OUT, teardrop_cyl(A, B, r_in + 0.8, dn) ^ OUT]
         subs.append(teardrop_cyl(A - 0 * d, B + 12 * d, r_in, -dn))   # apex up; open at tip
+        # the blind inboard end would start in mid-air (C3 prints x-up from its
+        # x = 300 face): a tapered foot carries the sleeve down to the bed face
+        e1, e2 = _frame(B - A)
+        r_s = r_in + 0.8
+        xb = g.X_CUTS[1] + 28.0 if PLAN else g.X_CUTS[1]
+        if A[0] > xb + 1.0:
+            foot = hull([A + r_s * (np.cos(t) * e1 + np.sin(t) * e2) for t in np.linspace(0, 2 * np.pi, 24, endpoint=False)]
+                        + [np.array([xb, A[1] + sy_ * 0.6, A[2] + zz]) for sy_ in (-1, 1) for zz in (-r_s, r_s)])
+            adds.append(foot ^ OUT)
         rear.append((A.tolist(), B.tolist()))
     rep["rear_spars"] = rear
 
@@ -489,14 +573,24 @@ def build():
     ring = P.buffer(1.0, join_style=2).difference(P.buffer(-PRO["LEDGE_W"], join_style=2))
     ztop = 100.0
     adds.append(prism_xy(ring, HATCH_ZCUT, ztop) ^ (I(WALL - 0.15) - I(PRO["LEDGE_D"])))
+    def tdrop(mx, my, r, down, z0=-10, z1=80):
+        """z-axis cylinder with a 45-deg point toward `down` (+-1 along x): a
+        round boss or hole lying across the print direction, printed without
+        support. Bosses point down (their underside), holes point up (roof)."""
+        pts = [[mx + r * np.cos(a), my + r * np.sin(a), z] for a in np.linspace(0, 2 * np.pi, 32, endpoint=False)
+               for z in (z0, z1)]
+        pts += [[mx + down * r * 1.75, my, z] for z in (z0, z1)]   # 55-deg flanks
+        return hull(pts)
+    # frame pieces: C2 prints nose up (down = +x), C3 prints x up (down = -x)
+    frame_down = lambda mx: 1.0 if mx < g.X_CUTS[1] + 28 else -1.0
     for (mx, my) in MAGNETS:
         keep = box(-BIG, BIG, BATT_CLEAR_Y, BIG, -BIG, BIG) if my > 0 else box(-BIG, BIG, -BIG, -BATT_CLEAR_Y, -BIG, BIG)
-        adds.append((cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 2.0) ^ (I(3.2) - I(6.5))) ^ keep)
+        adds.append((tdrop(mx, my, MAG_D / 2 + 2.0, frame_down(mx)) ^ (I(3.2) - I(6.5))) ^ keep)
     hatch_clear = prism_xy(P, HATCH_ZCUT, ztop) ^ (O - I(1.1))
     mag_sub = []
     for (mx, my) in MAGNETS:
-        mag_sub.append(cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 1.5) ^ (O - I(3.2)))   # hatch boss clearance
-        mag_sub.append(cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 0.15 + HOLE) ^ (O - I(3.2 + MAG_H + 0.1)))
+        mag_sub.append(tdrop(mx, my, MAG_D / 2 + 1.5, -frame_down(mx)) ^ (O - I(3.2)))   # hatch boss clearance (a hole in the frame)
+        mag_sub.append(tdrop(mx, my, MAG_D / 2 + 0.15 + HOLE, -frame_down(mx)) ^ (O - I(3.2 + MAG_H + 0.1)))
     subs += [hatch_clear] + mag_sub
 
     # -------------------------------------------------- elevons (hinge geometry)
@@ -589,11 +683,16 @@ def build():
             p = c + [0, MOTOR_PLATE_ATTACH_R * np.cos(ang), MOTOR_PLATE_ATTACH_R * np.sin(ang)]
             subs.append(cyl(p + [-10, 0, 0], p + [1, 0, 0], 0.85, 16))       # M2 self-tap pilots
         # motor-wire exit: radial hole through the nacelle underside
-        subs.append(cyl(c + [-9, 0, -30], c + [-9, 0, 0], 3.5, 24))
+        wc = c + [-9, 0, 0]
+        subs.append(hull([[wc[0] + 3.5 * np.cos(a), wc[1] + 3.5 * np.sin(a), wc[2] + dz]
+                          for a in np.linspace(0, 2 * np.pi, 24, endpoint=False) for dz in (-30, 0)] +
+                         [[wc[0] + 3.5 * 1.414, wc[1], wc[2] + dz] for dz in (-30, 0)]))   # teardrop: 45-deg roof
 
     # -------------------------------------------------- VTX antenna exit
     ax, ay = ANTENNA_XY
-    subs.append(cyl([ax, ay, -5], [ax, ay, 60], 3.3, 24))
+    up_ = 1.0 if ax > g.X_CUTS[1] + 28 else -1.0     # point the teardrop up in print
+    subs.append(hull([[ax + 3.3 * np.cos(a), ay + 3.3 * np.sin(a), z] for a in np.linspace(0, 2 * np.pi, 24, endpoint=False)
+                      for z in (-5, 60)] + [[ax + up_ * 3.3 * 1.414, ay, z] for z in (-5, 60)]))
 
     # -------------------------------------------------- sharklet geometry
     SO, SI, tube, split = sharklet_solids()
@@ -604,9 +703,11 @@ def build():
     # -------------------------------------------------- assemble
     # geodesic skin lattice (excluded under the hatch and inside the nacelles)
     lat = lattice_poly(sbox(-10, -260, 640, 260))
-    band = I(WALL - 0.05) - I(WALL + PRO["RIB_H"])
-    skin_lat = (prism_xy(lat, -80, 80) ^ band) - prism_xy(HATCH_P.buffer(1.5, join_style=2), HATCH_ZCUT, 200) \
-        - CLOSE
+    lat_excl = unary_union([le_strip(), HATCH_P.buffer(1.5, join_style=2)])
+    lat_up = lat.difference(lat_excl)        # ribs on the upper skin stop at the hatch
+    lat_lo = lat.difference(le_strip())      # the lower skin has no hatch
+    skin_lat = union([tapered_ribs(lat_up, lat_excl, PRO["RIB_H"], HATCH_ZCUT, 200),
+                      tapered_ribs(lat_lo, le_strip(), PRO["RIB_H"], -80, HATCH_ZCUT)]) - CLOSE
     rep["lattice_cm3"] = skin_lat.volume() / 1e3
     if os.environ.get("SR72_LATTICE", "1") != "0":
         adds.append(skin_lat)
@@ -621,8 +722,7 @@ def build():
         # short pieces leave no 22 mm gap between flanges, so the battery strap
         # runs through a tunnel cut across rails and joint flanges (skin kept)
         for sx in STRAP_X:
-            tun = box(sx - 11, sx + 11, -BATT_W / 2 - 4, BATT_W / 2 + 4,
-                      BATT_FLOOR_Z - 4.5, BATT_FLOOR_Z - 2.0)
+            tun = strap_tunnel(sx, -BATT_W / 2 - 4, BATT_W / 2 + 4)
             frame = frame - (tun - (OUT - cav(WALL)))
     rep["battery_envelope_x"] = (bx0, bx0 + BATT_LEN + 2)
 
@@ -708,15 +808,19 @@ def build():
     # -------------------------------------------------- hatch
     Pg = P.buffer(-0.25, join_style=2)
     hatch = prism_xy(Pg, HATCH_ZCUT, ztop) ^ (O - I(WALL))
-    ribs = lattice_poly(P.buffer(-7.5, join_style=2)) \
-        .union(sbox(80, -0.6, 400, 0.6).intersection(P.buffer(-7.5, join_style=2))) \
-        .difference(sbox(HATCH_SPLIT_X - 5, -50, HATCH_SPLIT_X + 5, 50)) \
-        .difference(sbox(g.X_CUTS[0] - 7, -50, g.X_CUTS[0] + 7, 50)) \
-        .difference(unary_union([Point(mx, my).buffer(6.5) for mx, my in MAGNETS]))
-    hatch = hatch + (prism_xy(ribs, HATCH_ZCUT - 10, ztop) ^ (I(WALL - 0.05) - I(4.5)))
+    rib_excl = unary_union([sbox(HATCH_SPLIT_X - 5, -50, HATCH_SPLIT_X + 5, 50),
+                            sbox(g.X_CUTS[0] - 7, -50, g.X_CUTS[0] + 7, 50)] +
+                           [Point(mx, my).buffer(6.5) for mx, my in MAGNETS])
+    rib_dom = P.buffer(-7.5, join_style=2)
+    ribs = lattice_poly(rib_dom).union(sbox(80, -0.6, 400, 0.6).intersection(rib_dom))
+    # the outer end of each rib (at the hatch edge) also tapers
+    rib_excl = unary_union([rib_excl, sbox(-500, -500, 1000, 500).difference(rib_dom)])
+    ribs = ribs.difference(rib_excl)
+    hatch = hatch + tapered_ribs(ribs, rib_excl, 4.5 - WALL, HATCH_ZCUT - 10, ztop)
     for (mx, my) in MAGNETS:
-        hatch = hatch + (cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 0.75) ^ (I(WALL - 0.15) - I(3.0)))
-        hatch = hatch - (cyl([mx, my, -10], [mx, my, 80], MAG_D / 2 + 0.15 + HOLE) ^ (I(0.95) - I(3.2)))
+        hd = 1.0 if mx < HATCH_SPLIT_X else -1.0      # H1 prints x down, H2 x up
+        hatch = hatch + (tdrop(mx, my, MAG_D / 2 + 0.75, hd) ^ (I(WALL - 0.15) - I(3.0)))
+        hatch = hatch - (tdrop(mx, my, MAG_D / 2 + 0.15 + HOLE, -hd) ^ (I(0.95) - I(3.2)))
     hatch_f = hatch ^ box(-BIG, HATCH_SPLIT_X, -BIG, BIG, -BIG, BIG)
     hatch_r = hatch ^ box(HATCH_SPLIT_X, BIG, -BIG, BIG, -BIG, BIG)
 
@@ -735,6 +839,19 @@ def _frame(v):
     a = np.array([0, 0, 1.0]) if abs(v[2]) < 0.9 else np.array([1.0, 0, 0])
     e1 = np.cross(v, a); e1 /= np.linalg.norm(e1)
     return e1, np.cross(v, e1)
+
+
+LAT_LE_CLEAR = 12.0      # no lattice ribs within this distance (mm) of the leading edge
+
+
+def le_strip(d=LAT_LE_CLEAR):
+    """Planform strip along the leading edge, d mm deep (and at least 6 % of
+    the chord). Ribs crossing the rounded nose would cut the curved skin at a
+    grazing angle and leave thin, flat, hanging slivers (they need support);
+    the nose is the stiffest part of the skin anyway."""
+    ys = np.linspace(-g.HALF - 5, g.HALF + 5, 400)
+    front = [(float(g.x_le(min(abs(y), g.HALF))) + max(d, 0.06 * float(g.chord(min(abs(y), g.HALF)))), y) for y in ys]
+    return Polygon([(-50.0, ys[0])] + front + [(-50.0, ys[-1])])
 
 
 def lattice_poly(region):
