@@ -1120,7 +1120,10 @@ def one_piece(m, name=None):
         return m
     if name and sum(c.volume() for c in lost) > 0.01:
         DROPPED[name] = round(sum(c.volume() for c in lost), 1)
-    return m - Manifold.compose(lost)
+    rest = lost[0]
+    for c in lost[1:]:
+        rest = rest + c
+    return m - rest
 
 
 def export(m, path):

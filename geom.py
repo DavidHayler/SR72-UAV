@@ -106,10 +106,19 @@ def cos_space(n):
     return 0.5 * (1 - np.cos(b))
 
 
-def station_points(y, n=90):
+def skin_u():
+    """Chordwise sample fractions of the skin: cosine spacing for the nose,
+    plus dense even spacing over the rear 45 % so the blended motor pods
+    are smooth (no faceting on the fillet)."""
+    return np.unique(np.round(np.r_[cos_space(90), np.arange(0.55, 1.0, 0.004), 1.0], 6))
+
+
+def station_points(y, n=90, u=None):
     """Closed section loop at span station y (TE upper -> LE -> TE lower).
-    Returns (2n-1, 3) array in aircraft coordinates."""
-    u = cos_space(n)
+    Returns (2n-1, 3) array in aircraft coordinates. Pass u (chord
+    fractions, 0..1) to override the default cosine spacing of n points."""
+    u = cos_space(n) if u is None else np.asarray(u, float)
+    n = len(u)
     c = chord(y)
     zu, zl = section_unit(u, tc(y), c, y)
     xu = x_le(y) + u * c
@@ -122,7 +131,7 @@ def station_points(y, n=90):
 
     Xu, Zu = rot(xu, zu)
     Xl, Zl = rot(xu, zl)
-    Zu = _smax(Zu, pod_top(Xu, y), POD_K_UP)       # blended motor pods
+    Zu = _smax(Zu, pod_top(Xu, y), pod_k(y))       # blended motor pods
     Zl = _smin(Zl, pod_bot(Xl, y), POD_K_LO)
     upper = np.c_[Xu[::-1], np.full(n, y), Zu[::-1]]
     lower = np.c_[Xl[1:], np.full(n - 1, y), Zl[1:]]
@@ -140,6 +149,17 @@ POD_A_OUT = 19.5         # outboard half-width of the pod
 POD_A_IN = 38.0          # inboard fillet ramp half-width (reaches the body)
 POD_A_BOT = 22.0         # half-width of the lower bulge
 POD_K_UP, POD_K_LO = 6.0, 3.5
+POD_K_IN = 14.0         # wider blend radius on the inboard flank (smooth fairing)
+
+
+def pod_k(y):
+    """Blend radius of the upper pod/skin smooth-max: wide on the inboard
+    flank, easing to POD_K_UP over the pod crest."""
+    dy = abs(y) - MOTOR_Y
+    if dy >= 0:
+        return POD_K_UP
+    s_ = min(1.0, -dy / 12.0)
+    return POD_K_UP + (POD_K_IN - POD_K_UP) * (3 * s_ ** 2 - 2 * s_ ** 3)
 
 
 def _pod_r(x):
@@ -169,8 +189,16 @@ def pod_top(x, y):
     q = np.clip(1 - (dy / a) ** 2, 0, None)
     rr = _pod_r(x) / NACELLE_R
     base = POD_ZC - NACELLE_R
-    z = np.where(q > 0, base + 2 * NACELLE_R * rr * np.sqrt(q), -1e3)
-    return np.where((x >= POD_X0) & (x <= FIREWALL_X + 0.01), z, -1e3)
+    if dy > 0:
+        p = np.sqrt(q)
+    else:   # inboard ramp: flatter flank (round q^0.5 at the firewall, which the motor bolts need, to q^1.4) so it fairs smoothly into the body
+        p = q ** (0.5 + 0.9 * (3 * t_ ** 2 - 2 * t_ ** 3))
+    z = base + 2 * NACELLE_R * rr * p
+    # beyond the pod's edge keep falling steeply (continuous, no cut-off), so
+    # the smooth max fairs it into the skin without a step
+    z = np.where(q > 0, z, base - 4.0 * (np.abs(dy) - a))
+    z = z - 4.0 * np.clip(POD_X0 - x, 0, None)
+    return np.where(x <= FIREWALL_X + 0.01, z, -1e3)
 
 
 def pod_bot(x, y):
@@ -194,12 +222,14 @@ def surf_z(x, y, which="upper"):
     z = zu if which == "upper" else zl
     z = -(x - x_te(y)) * np.sin(th) + z * np.cos(th)
     if which == "upper":
-        return _smax(z, pod_top(x, y), POD_K_UP)
+        return _smax(z, pod_top(x, y), pod_k(y))
     return _smin(z, pod_bot(x, y), POD_K_LO)
 
 
 def span_stations():
-    ys = np.unique(np.round(np.r_[np.linspace(0, 12, 7), np.arange(12, 112, 1.5),
+    # dense (0.4 mm) stations across the pod flanks so the fairing is smooth
+    ys = np.unique(np.round(np.r_[np.linspace(0, 12, 7), np.arange(12, 34, 1.5),
+                                   np.arange(34, 104, 0.4), np.arange(104, 112, 1.0),
                                    np.linspace(112, HALF, 50)], 3))
     return np.r_[-ys[::-1], ys[1:]]
 

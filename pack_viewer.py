@@ -103,7 +103,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(SRC, "assembly", "*.stl"))):
         name = os.path.basename(f)[:-4]
         tm = trimesh.load(f)
-        v, fc = pack(tm, 30000 if name.startswith("C") else 14000)
+        v, fc = pack(tm, 70000 if name.startswith("C3") else 30000 if name.startswith("C") else 14000)
         parts.append(dict(name=name, kind="part", color=COL[name[0]],
                           explode=EXPLODE.get(name, (0, 0, 0)), nv=len(v), nf=len(fc)))
         blobs += [v.tobytes(), fc.tobytes()]

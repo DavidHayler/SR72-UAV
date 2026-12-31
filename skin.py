@@ -5,7 +5,7 @@ import trimesh
 from manifold3d import Manifold, Mesh
 import geom as g
 
-N_AF = 90   # points per surface side
+N_AF = len(g.skin_u())   # points per surface side (see geom.skin_u)
 
 
 def to_manifold(verts, faces):
@@ -44,7 +44,7 @@ def loft(rows, U, L):
 
 def outer_rows():
     ys = g.span_stations()
-    rows = np.array([g.station_points(y, N_AF) for y in ys])
+    rows = np.array([g.station_points(y, u=g.skin_u()) for y in ys])
     n = N_AF
     U = [n - 1 - k for k in range(n)]          # upper: TE..LE stored first
     L = [n - 1] + [n - 1 + k for k in range(1, n)]
@@ -70,14 +70,16 @@ def _normals(rows):
 
 
 @functools.lru_cache(None)
-def inner(t, gmin=0.6, m=70, ymax=None):
+def inner(t, gmin=0.6, m=None, ymax=None):
     """Solid bounded by the outer skin offset inward by t (true 3-D normal
     offset). Where the airfoil is thinner than ~2t the cavity is clipped."""
     ys, rows, U, L = outer_rows()
     nrm = _normals(rows)
     off = rows - t * nrm
     n = N_AF
-    u = g.cos_space(n)
+    u = g.skin_u()
+    su = (u - u[0]) / (u[-1] - u[0])     # same spacing as the outer skin
+    m = len(u)
     lim = (g.HALF - max(t, 1.2)) if ymax is None else ymax
     out_rows = []
     for j, y in enumerate(ys):
@@ -95,7 +97,7 @@ def inner(t, gmin=0.6, m=70, ymax=None):
         b = k0
         while b < n - 1 and gap[b + 1] > gmin:
             b += 1
-        uu = u[a] + (u[b] - u[a]) * g.cos_space(m)
+        uu = u[a] + (u[b] - u[a]) * su
         UP = np.c_[[np.interp(uu, u, up[:, c]) for c in range(3)]].T
         LO = np.c_[[np.interp(uu, u, lo[:, c]) for c in range(3)]].T
         out_rows.append((y, np.vstack([UP[::-1], LO])))

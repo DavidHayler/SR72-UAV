@@ -2,7 +2,7 @@ ABS/ASA hybrid Bambu Lab set: 2 print jobs on a Bambu Lab X1/P1S (256 x 256 mm p
 
 Job 01  [ABS/ASA]  tallest 248 mm  ≈242 g  (slice in Bambu Studio for time)
     C2 battery bay               on rear face x300           h 208.0  brim 10  ≈ 64.9 g  centre (101.1,101.3) rot 0°
-    C3 avionics tail             on front face x300          h 248.0  brim 10  ≈ 94.3 g  centre (223.6,132.5) rot 135°
+    C3 avionics tail             on front face x300          h 248.0  brim 10  ≈ 94.9 g  centre (223.6,132.5) rot 135°
     L1 outer front L             on rear face x425           h 180.0  brim 10  ≈ 23.4 g  centre (143.3,146.5) rot 255°
     R1 outer front R             on rear face x425           h 180.0  brim 10  ≈ 23.4 g  centre (106.8,228.1) rot 315°
     L2 outer rear L              on front face x425          h 165.0  brim 10  ≈ 24.9 g  centre ( 60.0, 56.1) rot 0°
@@ -20,4 +20,4 @@ Job 02  [ABS/ASA]  tallest 166 mm  ≈97 g  (slice in Bambu Studio for time)
     Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.3 g  centre ( 23.0,153.0) rot 0°
     Motor plate (M3)             on motor face               h   4.0  brim 3  ≈  1.3 g  centre (170.5,153.0) rot 0°
 
-Total ≈ 339 g of filament in parts (add ~5-10 % for brims and purge).
+Total ≈ 340 g of filament in parts (add ~5-10 % for brims and purge).
