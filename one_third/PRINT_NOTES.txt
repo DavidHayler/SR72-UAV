@@ -1,0 +1,50 @@
+SR-72 AT ONE THIRD SIZE - PRINT NOTES FOR THE BAMBU LAB P1S
+
+WHAT IT IS
+A display model, hollow inside. It is not a flyer: the motors, camera and battery don't fit at this size.
+Size: 196.4 mm long, 172.5 mm across the tips, 29.9 mm high.
+Two parts: 1 front body (136 mm tall on the plate) and 2 rear body (61 mm tall).
+
+FILES
+SR72_one_third_plate_P1S.3mf      both parts already standing on one plate
+SR72_third_1_front_body.stl       the same front part on its own
+SR72_third_2_rear_body.stl        the same rear part on its own
+Use the plate or the two STLs, not both. Keep the size at 100%: the parts are already one third.
+If Bambu Studio says the 3MF isn't from Bambu Lab and loads only the shapes, that's fine. Set the values below.
+
+SETTINGS
+Material       ABS/ASA hybrid, door and lid shut, temperatures as on the spool
+Nozzle         0.4 mm
+Layer height   0.16 mm
+Wall loops     2
+Wall generator Arachne (the thin trailing edges need this)
+Infill         15% gyroid
+Supports       off
+Brim           outer, 8 mm
+Filament       about 45 g, brim included
+Both parts stand on their joint face, so don't lay them flat.
+
+PUTTING IT TOGETHER
+1. Peel off the brims and sand the two joint faces lightly.
+2. Cut four 10 mm pieces of 1.75 mm filament as locating pins. The holes are drawn at 2.1 mm.
+3. Push the pins into the front part and try the rear part on dry.
+4. Glue with superglue or ABS glue, press together and let it set.
+
+WHAT CHANGED FROM THE FULL-SIZE SET
+Merged into the two parts: nose, battery bay, tail, outer wings, hatches, elevons, sharklets, motor plates.
+The hatch and elevons are now shallow lines on the surface. They don't open or move.
+The camera opening is now a shallow round hole.
+Left out: servo pockets, tube sleeves, battery and electronics mounts, screw and wiring holes, inner ribs.
+Trailing edges are 0.55 mm thick. A straight third would have been 0.27 mm, too thin to print.
+The sharklet blades are also slightly thicker near the tips. Nowhere is the outside more than 0.25 mm
+from an exact one-third copy.
+
+CHECKS DONE ON THE FILES
+Thinnest wall      0.55 mm, at the trailing edge. 0.84 mm is the thinnest in the front part.
+                   Measured at over 2 million points. Sharp corners and edge tips taper, as on any part.
+Solids             each STL is one closed solid
+Fit                the joint faces match, the pin holes line up and the parts don't overlap
+Supports           none needed, by a copy of Bambu Studio's own support rules
+Plate              fits with the 8 mm brims, clear of the front-left no-print corner
+Test slice         sliced in PrusaSlicer with the settings above, and every thin edge checked got printed lines
+NOT DONE           not opened in Bambu Studio, and not test printed

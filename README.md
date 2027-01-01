@@ -16,6 +16,7 @@ Length 589 mm from the flat nose face to the sharklet tips · wing span 450 mm (
 | [`print_jobs/abs_asa_bambu/`](print_jobs/abs_asa_bambu/) | The same parts placed on **2 Bambu plates** (`job_01.3mf`, `job_02.3mf`), with layout sheets (`job_NN.png`, `bed_layouts.pdf`) and `jobs.txt` |
 | `abs_asa_bambu/*_report.txt`, `parts_info.json`, `tubes.json` | Support check, mass/CG budget, build report, carbon tube positions |
 | `abs_asa_bambu/assembly/` | The same parts in aircraft coordinates (x aft from the design nose tip, y right, z up), for checking fits |
+| [`one_third/`](one_third/) | **Display model at one third size** (196 mm long, 2 parts on one P1S plate, no supports). It doesn't fly: the motors, camera and battery don't fit. Start with [`PRINT_NOTES.txt`](one_third/PRINT_NOTES.txt) |
 
 ## Design source
 
