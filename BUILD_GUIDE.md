@@ -1,6 +1,6 @@
 # SR-72 Lifting-Body UAV: build guide
 
-**Printer:** Bambu Lab X1 / X1C / P1S (256 × 256 mm plate, 250 mm print height). **Material:** ABS/ASA hybrid. **Parts:** 17 STLs in `abs_asa_bambu/stl/`, or two ready plates in `print_jobs/abs_asa_bambu/`. No part needs support (supports off).
+**Printer:** Bambu Lab X1 / X1C / P1S (256 × 256 mm plate, 250 mm print height). **Material:** ABS/ASA hybrid. **Parts:** 17 STLs in `abs_asa_bambu/stl/`, or two ready plates in `print_jobs/abs_asa_bambu/`. No part needs support (supports off). This is checked with a copy of Bambu Studio's own support-detection rules.
 
 Positions in this guide are measured from the design nose tip (x, aft) and the centreline (y, outboard). The printed nose is cut off flat for the camera, so **the flat nose face is at x = 18 mm**. On the real aircraft, measure from the nose face and subtract 18: the target CG at x = 261 mm is **243 mm behind the nose face**.
 
@@ -90,17 +90,30 @@ The pack is the weight that balances the aircraft. Choose it by **weight**, not 
 | Hatch front (with nose hook) / rear | 70–272 / 272–360 | split face x = 272 | 202 / 88 mm |
 | Motor plate × 2 (M3 16×16/16×19; an M2 12×12/16×16 version is also in the folder for small motors) | – | motor face | 4 mm |
 
-- **Plate 1** (`job_01.3mf`, about 243 g): C2, C3, L1, R1, L2, hatch front, hatch rear.
-- **Plate 2** (`job_02.3mf`, about 98 g): R2, C1, both sharklet blades, both elevons, both sharklet roots, 2 motor plates.
-- About **342 g** of filament in parts; allow 5–10 % more for brims and purge, so one 1 kg spool is plenty.
+- **Plate 1** (`job_01.3mf`, about 245 g): C2, C3, L1, R1, L2, hatch front, hatch rear.
+- **Plate 2** (`job_02.3mf`, about 99 g): R2, C1, both sharklet blades, both elevons, both sharklet roots, 2 motor plates.
+- About **344 g** of filament in parts; allow 5–10 % more for brims and purge, so one 1 kg spool is plenty.
 - **Glue flanges on both faces of every joint:** x = 92 mm (879 / 882 mm²), x = 300 mm (1,760 / 1,765 mm²) and x = 425 mm on each panel (1,107 / 988 mm²). The face a piece stands on gets a flat flange. The top face gets a flange that is its own gusset: it is built up layer by layer, each layer reaching at most 0.08 mm per 0.1 mm past the one below (about 39° from vertical), so nothing under it hangs. Where the skin already leans inwards (the front of C2, which prints nose up) the flange simply comes out thinner rather than overhanging, and under the hatch, where the skin is cut away, there is no flange.
-- **Support check** (`abs_asa_bambu/printcheck_report.txt`): no supports needed. The worst spots are a few 1–2 mm bridges.
+- **Bambu support check** (`abs_asa_bambu/bambu_support_report.txt`, script `tools/bambu_support_check.py`): every part is sliced into 0.2 mm layers and run through the same overhang rules Bambu Studio uses for tree (auto) supports, copied from its source code, at your 30° threshold. Those rules:
+    - Bambu adds 1° to the threshold, so any surface flatter than 31° counts.
+    - It skips anything thinner than one 0.42 mm line, then drops small overhangs.
+    - It always supports "sharp tails" (islands that start in mid-air).
+    - It prints bridges up to 10 mm without support.
+  Result: **no part needs support.** The only area flagged is a 4.2 mm bridge across the top of each elevon, under the 10 mm limit. (`printcheck_report.txt` is the older, stricter check and shows the same few 1–2 mm bridges.)
 - **Support-free details (31 Dec 2026):** every feature that used to need support in a slicer at a 30° threshold now has a 45° (or steeper) underside:
     - lattice ribs stop short of the rounded leading edge, and every rib end (at the leading edge, the hatch opening, the hatch magnets and joint gaps) tapers out at 45° instead of ending square;
     - round holes and bosses that lie across the print direction are teardrops pointing up: hatch magnets, motor-wire exits, the VTX antenna hole and the FC/VTX deck mounting holes;
     - the battery-strap tunnels have pointed ends and the FC/VTX deck plates have 45° chamfered ends;
     - the 3 mm rear carbon-tube sleeves used to start in mid-air in C3 (52 mm above the bed). A tapered foot now carries each sleeve down to the x = 300 mm bed face. The 6 mm main spar sleeve already runs to the bed face or ends at the top in every part.
   If you downloaded the STLs before then, download them all again. Supports seen on the old files (under the top flange of C2, along the leading edge and lip of L1/R1, inside C3) are fixed in these.
+- **Bambu-rule fixes (1 Jan 2027):** these spots passed a generic 45° check but would still have got supports from Bambu's sharp-tail rule:
+    - **Motor firewall (C3, both pods):** the block's pyramid points forward into the pod, which is downward as C3 prints. The 10 mm shaft hole used to run 20 mm deep and cut the point into four loose tips inside the closed pod. The hole is now 13 mm deep, which still clears the motor shaft and circlip, and a 45° strut carries the pyramid's point down to the pod's lower wall. The screw holes are unchanged.
+    - **VTX deck (C2):** its rear end prints lowest and was a knife edge 5 mm above the webs. The chamfer is flipped, and seven 45° fins carry the edge, leaving 5 mm bridges between them.
+    - **FC deck wiring hole:** now a diamond, pointed both ways, because it straddles the C2/C3 joint.
+    - **Sharklet roots:** the carbon-tube sleeve's inner end hung 5 mm off the wall. A tapered strut now carries on down the tube line into the skin.
+    - **L2 / R2:** the hinge wall now runs 1 mm past each end of the elevon cut-out, and a small 45° brace near the tip carries a wall that started in mid-air.
+    - **Hatch edges (C2, C3):** a few scraps thinner than one printed line (about 1 mm³ each), which the printer couldn't lay down anyway, are removed.
+  **Download C2, C3, L2, R2, both sharklet roots and both plate files again.** This adds 2 g in all, and the balance point moves 1 mm aft.
 - **One piece each:** every STL is a single connected solid with nothing loose. The only spots that start in mid-air are the points of a few 45° cones (each under 0.25 mm²), which print as a dot that the 45° walls grow from.
 - **Smooth motor pods:** the pods fair into the body with no steps or facets. Up to 31 Dec 2026 the inboard side of each pod had a sawtooth up to 6.6 mm deep; C3 now has a wider blend and a finer surface mesh there, so what's left is under 0.2 mm (less than one layer). If you downloaded C3 before then, download it again.
 - **Built-in strength fixes:** C2 and C3 have a double-thickness skin (0.9 mm) for the 20 mm next to the x = 300 mm joint, and the front hatch has a hook under its nose that holds its front edge down at speed.

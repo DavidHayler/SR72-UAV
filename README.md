@@ -22,7 +22,8 @@ Length 589 mm from the flat nose face to the sharklet tips · wing span 450 mm (
 | Path | What |
 |---|---|
 | `geom.py` | All dimensions: planform, airfoils, thickness, washout, blended pods |
-| `build.py` | Generates every part. `python3 build.py` writes to `build_out/` (not committed). The committed `abs_asa_bambu/` parts also carry hand edits that `build.py` doesn't make (hooked front hatch, C2/C3 joint doublers), so **don't overwrite `abs_asa_bambu/` with a fresh build**; copy across only the parts you changed |
+| `tools/bambu_support_check.py` | Checks STLs with Bambu Studio's own support rules (tree auto, 30°). `python3 tools/bambu_support_check.py abs_asa_bambu/stl/*.stl` |
+| `build.py` | Generates every part. `python3 build.py` writes to `build_out/` (not committed). The committed `abs_asa_bambu/` parts also carry hand edits that `build.py` doesn't make (hooked front hatch, C2/C3 joint doublers, an L2/R2 tip brace, scraps removed at the hatch edges), so **don't overwrite `abs_asa_bambu/` with a fresh build**; copy across only the parts you changed |
 | `aero_check.py` | Vortex-lattice neutral point / trim study |
 | `mass_cg.py` | Slicer-style mass estimate and CG budget |
 | `printcheck.py` | Slicer-style support check of every STL |

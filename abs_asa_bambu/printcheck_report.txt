@@ -1,5 +1,7 @@
 C1_nose_camera                 unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
-C2_battery_bay                 unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
+C2_battery_bay                 unsupported     4.4 mm2 in   2 features; widest unsupported span  1.0 mm
+      z= 196.5  area    2.2 mm2  span<=  1.0 mm  length   2.0 mm  at (38,1)
+      z= 196.5  area    2.2 mm2  span<=  1.0 mm  length   2.0 mm  at (1,38)
 C3_avionics_tail               unsupported     0.0 mm2 in   0 features; widest unsupported span  0.0 mm
 E_elevon_L                     unsupported    56.5 mm2 in   1 features; widest unsupported span  2.0 mm
       z=  95.1  area   56.5 mm2  span<=  2.0 mm  length  17.1 mm  at (16,13)

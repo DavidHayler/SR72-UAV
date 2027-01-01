@@ -19,7 +19,9 @@ import geom as g
 import skin
 
 # default output is a scratch folder: abs_asa_bambu/ also carries hand edits that
-# build.py does not make (hooked front hatch, C2/C3 joint doublers, loose-bit cleanup)
+# build.py does not make (hooked front hatch, C2/C3 joint doublers, loose-bit cleanup,
+# and from 1 Jan 2027: a 45-deg brace near the L2/R2 tip and sub-line-width scraps
+# removed at the C2/C3 hatch edges, found with tools/bambu_support_check.py)
 OUT_DIR = os.environ.get("SR72_OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_out"))
 # ------------------------------------------------------------- material
 # SR72_MATERIAL=lwpla   foamed LW-PLA, 2 x 0.4 perimeters            (default)
@@ -473,7 +475,11 @@ def build():
         adds.append(rail ^ OUT)
 
     # -------------------------------------------------- avionics decks
-    def deck(xr, half_w, ztop, centres, web_t=3.0, lighten=False):
+    def deck(xr, half_w, ztop, centres, web_t=3.0, lighten=False, fin_end=False):
+        """fin_end: the x1 end prints lowest (a deck in C2, which prints nose up)
+        and sits inside the part, not on the bed. Its chamfer is flipped so
+        the end's bottom edge is lowest, and 45-deg fins every 6.5 mm carry
+        that edge (5 mm bridges, which the slicer prints without support)."""
         x0, x1 = xr
         parts = []
         for yr in (-half_w + 4, 0.0, half_w - 4):
@@ -496,7 +502,15 @@ def build():
                         xc += 2 * ax + 1.6
             parts.append(web)
         # plate with 45-deg chamfered ends: a square end hangs between the webs
-        dk = prism_xz([(x0, ztop - 2.5), (x1, ztop - 2.5), (x1 + 2.5, ztop), (x0 - 2.5, ztop)], -half_w, half_w)
+        if fin_end:
+            dk = prism_xz([(x0, ztop - 2.5), (x1 + 2.5, ztop - 2.5), (x1, ztop), (x0 - 2.5, ztop)], -half_w, half_w)
+            zb = -45.0
+            H = ztop - 2.5 - zb
+            for yr in np.linspace(-half_w + 0.6, half_w - 0.6, 7):
+                parts.append(prism_xz([(x1 - 6.0, zb), (x1 + 2.5 + H, zb), (x1 + 2.5, ztop - 2.5), (x1 - 6.0, ztop - 2.5)],
+                                      yr - 0.6, yr + 0.6) ^ OUT)
+        else:
+            dk = prism_xz([(x0, ztop - 2.5), (x1, ztop - 2.5), (x1 + 2.5, ztop), (x0 - 2.5, ztop)], -half_w, half_w)
         for xc in centres:
             for pitch, r in [(30.5, 1.4), (25.5, 0.9), (20.0, 0.9)]:
                 for sx in (-1, 1):
@@ -507,14 +521,16 @@ def build():
                                         for a in np.linspace(0, 2 * np.pi, 20, endpoint=False)
                                         for z in (ztop - 5, ztop + 1)] +
                                        [[hx + up_ * r * 1.414, hy, z] for z in (ztop - 5, ztop + 1)])   # teardrop
-            up_ = -1.0 if xc < g.X_CUTS[1] + 28 else 1.0
+            # wiring hole: a diamond, pointed both ways along x, so it has a 45-deg
+            # roof whichever part it lands in (the FC one straddles the C2/C3 joint)
             dk = dk - hull([[xc + 6.0 * np.cos(a), 6.0 * np.sin(a), z] for a in np.linspace(0, 2 * np.pi, 32, endpoint=False)
-                            for z in (ztop - 5, ztop + 1)] + [[xc + up_ * 6.0 * 1.414, 0, z] for z in (ztop - 5, ztop + 1)])   # wiring hole
+                            for z in (ztop - 5, ztop + 1)] + [[xc + sx * 6.0 * 1.414, 0, z] for sx in (-1, 1) for z in (ztop - 5, ztop + 1)])
         parts.append(dk ^ OUT)
         return union(parts)
 
     adds.append(deck(DECK_X, DECK_Y, DECK_Z, [FC_X], web_t=1.2, lighten=True))   # flight controller
-    adds.append(deck(VTX_DECK_X, 20.0, VTX_DECK_Z, [VTX_X]))     # Walksnail VTX
+    adds.append(deck(VTX_DECK_X, 20.0, VTX_DECK_Z, [VTX_X],      # Walksnail VTX
+                     fin_end=VTX_DECK_X[1] < g.X_CUTS[1] + 28 - 5))
 
     # -------------------------------------------------- spars (sleeve + shear web)
     def spar_line(sy):
@@ -626,7 +642,9 @@ def build():
         Y0, Y1 = g.ELEVON_Y0, g.ELEVON_Y1
         EG = 2.5   # spanwise end gap: a swept hinge moves the elevon ends sideways
         cut = region(-0.6, 300, Y0 - EG, Y1 + EG, False)
-        panel_walls = (region(-1.6, -0.6, Y0 - EG, Y1 + EG, False) +
+        # hinge wall runs 1 mm past each end wall: the hinge is swept, so an end
+        # wall's lowest edge (the panels print x-up) would otherwise hang
+        panel_walls = (region(-1.6, -0.6, Y0 - EG - 1, Y1 + EG + 1, False) +
                        region(-0.6, 300, Y0 - EG - 1, Y0 - EG, False) +
                        region(-0.6, 300, Y1 + EG, Y1 + EG + 1, False)) ^ OUT
         el_region = region(0.0, 300, Y0, Y1, True)
@@ -677,7 +695,10 @@ def build():
     # -------------------------------------------------- motor firewall holes
     for sy in (1, -1):
         c = np.array([g.FIREWALL_X, sy * g.MOTOR_Y, NAC_ZC])
-        subs.append(cyl(c + [-20, 0, 0], c + [1, 0, 0], 5.0))                # shaft / circlip
+        # shaft / circlip: 13 mm deep, so it stops short of the pyramid's apex
+        # (a deeper hole cut the apex into four loose tips that needed support)
+        subs.append(cyl(c + [-13, 0, 0], c + [1, 0, 0], 5.0))
+        adds.append(apex_strut(sy) ^ OUT)
         for k in range(4):
             ang = np.radians(22.5 + 90 * k)
             p = c + [0, MOTOR_PLATE_ATTACH_R * np.cos(ang), MOTOR_PLATE_ATTACH_R * np.sin(ang)]
@@ -767,7 +788,16 @@ def build():
     dn_r /= np.linalg.norm(dn_r)
     t_in = 14.0                                                 # tube length inside the root
     sleeve = teardrop_cyl(tA - t_in * tdir - 2 * tdir, tA + 2 * tdir, r_t + 0.8, dn_r) ^ root_o
-    root = ((root + sleeve) ^ box(SAD_X0, BIG, -BIG, BIG, -BIG, BIG)) + wrap + collar
+    # the sleeve's inner end hung in mid-air ~5 mm from the wall: a tapered strut
+    # carries on down the tube line into the root skin (59 deg, prints unsupported)
+    sA, sB = tA - (t_in + 2) * tdir, tA - 44.0 * tdir
+    e1_, e2_ = _frame(tdir)
+    rs_ = r_t + 0.8
+    strut = hull([sA + rs_ * (np.cos(t) * e1_ + np.sin(t) * e2_) for t in np.linspace(0, 2 * np.pi, 24, endpoint=False)]
+                 + [sA + 1.414 * rs_ * dn_r]
+                 + [sB + 1.5 * (np.cos(t) * e1_ + np.sin(t) * e2_) for t in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
+                 + [sB + 1.414 * 1.5 * dn_r]) ^ root_o
+    root = ((root + sleeve + strut) ^ box(SAD_X0, BIG, -BIG, BIG, -BIG, BIG)) + wrap + collar
     if PLAN and PLAN.get("shark"):
         # root split at x = SPLIT_2H["shark"]: flat flange on the upper piece's
         # bed face, 45-deg stepped flange under the lower piece's top face
@@ -904,12 +934,21 @@ def teardrop_cyl(A, B, r, down):
 
 def firewall_closure(sy):
     """Solid block closing the blunt pod end; 45-deg faces toward the cavity
-    (no bridging when C4 prints x-up). Doubles as the motor firewall."""
+    (no bridging when the tail prints x-up). Doubles as the motor firewall.
+    Its apex points into the cavity, i.e. down in print: see apex_strut()."""
     X, yc, zc, H = g.FIREWALL_X + 1.0, sy * g.MOTOR_Y, NAC_ZC, 22.0
     y0, y1 = yc - 22.0, yc + 22.0
     pts = [[X, yy, zz] for yy in (y0, y1) for zz in (zc - 21.0, zc + 21.0)]
     pts += [[X - H, yy, zc] for yy in (min(y0, y1) + H, max(y0, y1) - H)]
     return hull(pts)
+
+
+def apex_strut(sy):
+    """A pyramid apex pointing down in print starts as a loose point in
+    mid-air inside the closed pod. This 45-deg strut carries it to the pod's
+    lower wall, so every layer stands on the one below."""
+    ap = np.array([g.FIREWALL_X + 1.0 - 22.0, sy * g.MOTOR_Y, NAC_ZC])
+    return cyl(ap + [1.0, 0, 1.0], ap + [-22.0, 0, -22.0], 1.6, 16)
 
 
 def sharklet_rows(n=90):

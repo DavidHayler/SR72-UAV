@@ -1,22 +1,22 @@
 C1_nose_camera                 78.1 x   78.1 x   74.0 mm  fits Bambu X1/P1S: YES  vol   32.5 cm3  PLA   40.3 g  overhang>45deg   504.3 mm2  NoError
-C2_battery_bay                175.6 x  175.6 x  208.0 mm  fits Bambu X1/P1S: YES  vol   65.2 cm3  PLA   80.9 g  overhang>45deg   736.2 mm2  NoError
-C3_avionics_tail              176.6 x  176.6 x  248.0 mm  fits Bambu X1/P1S: YES  vol  103.0 cm3  PLA  127.7 g  overhang>45deg    86.9 mm2  NoError
-R1_outer_front_R              102.3 x  103.1 x  180.0 mm  fits Bambu X1/P1S: YES  vol   23.6 cm3  PLA   29.3 g  overhang>45deg     0.0 mm2  NoError
-L1_outer_front_L              103.1 x  102.3 x  180.0 mm  fits Bambu X1/P1S: YES  vol   23.6 cm3  PLA   29.3 g  overhang>45deg     0.0 mm2  NoError
-R2_outer_rear_R                95.2 x   95.1 x  165.0 mm  fits Bambu X1/P1S: YES  vol   25.2 cm3  PLA   31.2 g  overhang>45deg   826.1 mm2  NoError
-L2_outer_rear_L                95.1 x   95.2 x  165.0 mm  fits Bambu X1/P1S: YES  vol   25.2 cm3  PLA   31.2 g  overhang>45deg   826.1 mm2  NoError
+C2_battery_bay                175.6 x  175.6 x  208.0 mm  fits Bambu X1/P1S: YES  vol   65.7 cm3  PLA   81.5 g  overhang>45deg   721.8 mm2  NoError
+C3_avionics_tail              176.6 x  176.6 x  248.0 mm  fits Bambu X1/P1S: YES  vol  103.9 cm3  PLA  128.8 g  overhang>45deg    86.9 mm2  NoError
+R1_outer_front_R              102.3 x  103.1 x  180.0 mm  fits Bambu X1/P1S: YES  vol   23.4 cm3  PLA   29.0 g  overhang>45deg     0.0 mm2  NoError
+L1_outer_front_L              103.1 x  102.3 x  180.0 mm  fits Bambu X1/P1S: YES  vol   23.4 cm3  PLA   29.0 g  overhang>45deg     0.0 mm2  NoError
+R2_outer_rear_R                95.2 x   95.1 x  165.0 mm  fits Bambu X1/P1S: YES  vol   25.1 cm3  PLA   31.1 g  overhang>45deg   826.2 mm2  NoError
+L2_outer_rear_L                95.1 x   95.2 x  165.0 mm  fits Bambu X1/P1S: YES  vol   25.1 cm3  PLA   31.1 g  overhang>45deg   826.2 mm2  NoError
 E_elevon_R                     75.0 x   75.8 x   96.0 mm  fits Bambu X1/P1S: YES  vol    8.9 cm3  PLA   11.0 g  overhang>45deg    93.5 mm2  NoError
 E_elevon_L                     75.8 x   75.0 x   96.0 mm  fits Bambu X1/P1S: YES  vol    8.9 cm3  PLA   11.0 g  overhang>45deg    93.5 mm2  NoError
 H1_hatch_front                 50.3 x   50.3 x  201.6 mm  fits Bambu X1/P1S: YES  vol    7.1 cm3  PLA    8.8 g  overhang>45deg    11.9 mm2  NoError
 H2_hatch_rear                  48.4 x   48.4 x   87.6 mm  fits Bambu X1/P1S: YES  vol    2.8 cm3  PLA    3.4 g  overhang>45deg    10.9 mm2  NoError
-S_sharklet_root_R              39.7 x   39.6 x  165.6 mm  fits Bambu X1/P1S: YES  vol   10.7 cm3  PLA   13.3 g  overhang>45deg    50.4 mm2  NoError
+S_sharklet_root_R              39.7 x   39.6 x  165.6 mm  fits Bambu X1/P1S: YES  vol   11.1 cm3  PLA   13.8 g  overhang>45deg    30.7 mm2  NoError
 T_sharklet_blade_R            103.3 x  104.3 x   50.0 mm  fits Bambu X1/P1S: YES  vol   19.8 cm3  PLA   24.6 g  overhang>45deg     0.0 mm2  NoError
-S_sharklet_root_L              39.6 x   39.7 x  165.6 mm  fits Bambu X1/P1S: YES  vol   10.7 cm3  PLA   13.3 g  overhang>45deg    50.4 mm2  NoError
+S_sharklet_root_L              39.6 x   39.7 x  165.6 mm  fits Bambu X1/P1S: YES  vol   11.1 cm3  PLA   13.8 g  overhang>45deg    30.7 mm2  NoError
 T_sharklet_blade_L            104.3 x  103.3 x   50.0 mm  fits Bambu X1/P1S: YES  vol   19.8 cm3  PLA   24.6 g  overhang>45deg     0.0 mm2  NoError
 M_motor_plate_M3_16x16_16x19   35.0 x   35.0 x    4.0 mm  fits Bambu X1/P1S: YES  vol    2.9 cm3  PLA    3.6 g  overhang>45deg     0.0 mm2  NoError
 M_motor_plate_M2_12x12_16x16   35.0 x   35.0 x    4.0 mm  fits Bambu X1/P1S: YES  vol    3.2 cm3  PLA    4.0 g  overhang>45deg     0.0 mm2  NoError
 
-loose bits removed (mm3): {"C2_battery_bay": 66.1, "C3_avionics_tail": 2.5}
+loose bits removed (mm3): {"C2_battery_bay": 66.1}
 
 {
  "ballast_cm3": 3.6166900560130477,
@@ -66,7 +66,7 @@ loose bits removed (mm3): {"C2_battery_bay": 66.1, "C3_avionics_tail": 2.5}
   71.0,
   223.0
  ],
- "sharklet_root_cm3": 10.724046165457041,
+ "sharklet_root_cm3": 11.109509701197961,
  "sharklet_blade_cm3": 19.814605322491687,
  "winglet_tubes": [
   [
